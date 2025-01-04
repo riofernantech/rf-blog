@@ -1,0 +1,228 @@
+   <div class="page-wrapper">
+      <!-- Page header -->
+      <div class="page-header d-print-none">
+        <div class="container-xl">
+          <div class="row g-2 align-items-center">
+            <div class="col">
+              <h2 class="page-title">
+                Buat Postingan
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Page body -->
+      <div class="page-body">
+        <div class="container-xl">
+          <div class="row row-cards">
+
+            <div class="col-md-6 order-md-first">
+              <div class="card">
+                <div class="card-body">
+                  <img id="thumbnail-preview" src="/assets/image/thumbnail/default.png" class="object-fit-contain border rounded mb-2" width="250" height="150">
+                  <div class="mb-3">
+                    <div class="form-label">Thumbnail</div>
+                    <div class="markdown text-secondary">Kamu bisa menambakan Thumbnail, jika tidak maka thumbnail akan
+                      menjadi default
+                    </div>
+                    <input id="thumbnail" type="file" class="form-control" style="width: 60%;" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 order-first">
+              <div class="card">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <label class="form-label">Judul</label>
+                    <input id="title" type="text" class="form-control" placeholder="Judul postingan" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Pilih Kategori</label>
+                    <select type="text" class="form-select category_id" id="select-users" value="">
+                      <?php foreach($model["categories"] as $category): ?>
+                          <option value="<?= $category["id"]; ?>"> <?= $category["name"]; ?> </option>
+                      <?php endforeach; ?>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <label class="form-label">Deskripsi</label>
+                    <form method="post">
+                      <textarea id="tinymce-mytextarea">Hallo! buat postingan disini</textarea>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <span class="mt-2" id="loader"></span>
+
+            <div class="mt-5 d-flex col-11 justify-content-end gap-3 mx-auto">
+              <a href=" #" class="btn btn-primary">Batal</a>
+              <button id="submit-draft" type="submit" class="btn btn-secondary">Simpan ke Draft</button>
+              <button id="submit" type="submit" class="btn btn-success">Posting</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <footer class="footer footer-transparent d-print-none">
+        <div class="container-xl">
+          <div class="row text-center align-items-center flex-row-reverse">
+            <div class="col-lg-auto ms-lg-auto">
+              <ul class="list-inline list-inline-dots mb-0">
+                <li class="list-inline-item"><a href="https://tabler.io/docs" target="_blank" class="link-secondary"
+                    rel="noopener">Documentation</a></li>
+                <li class="list-inline-item"><a href="./license.html" class="link-secondary">License</a></li>
+                <li class="list-inline-item"><a href="https://github.com/tabler/tabler" target="_blank"
+                    class="link-secondary" rel="noopener">Source code</a></li>
+                <li class="list-inline-item">
+                  <a href="https://github.com/sponsors/codecalm" target="_blank" class="link-secondary" rel="noopener">
+                    <!-- Download SVG icon from http://tabler-icons.io/i/heart -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon text-pink icon-filled icon-inline" width="24"
+                      height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+                    </svg>
+                    Sponsor
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+              <ul class="list-inline list-inline-dots mb-0">
+                <li class="list-inline-item">
+                  Copyright &copy; 2023
+                  <a href="." class="link-secondary">Tabler</a>.
+                  All rights reserved.
+                </li>
+                <li class="list-inline-item">
+                  <a href="./changelog.html" class="link-secondary" rel="noopener">
+                    v1.0.0-beta20
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Tabler Core -->
+  <script src="/assets/alertify/alertify.min.js"></script>
+  <script src="/assets/tinymce/tinymce.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="/assets/js/tinymce.init.js"></script>
+  <script src="/assets/js/tabler.min.js?1692870487" defer></script>
+  <script src="/assets/js/demo.min.js?1692870487" defer></script>
+  <script src="/assets/js/tom-select.base.min.js" defer></script>
+
+  <script>
+    // @formatter:off
+    document.addEventListener("DOMContentLoaded", function () {
+      var el;
+      window.TomSelect && (new TomSelect(el = document.getElementById('select-users'), {
+        copyClassesToDropdown: false,
+        dropdownParent: 'body',
+        controlInput: '<input>',
+        render: {
+          item: function (data, escape) {
+            if (data.customProperties) {
+              return '<div><span class="dropdown-item-indicator">' + data.customProperties + '</span>' + escape(data.text) + '</div>';
+            }
+            return '<div>' + escape(data.text) + '</div>';
+          },
+          option: function (data, escape) {
+            if (data.customProperties) {
+              return '<div><span class="dropdown-item-indicator">' + data.customProperties + '</span>' + escape(data.text) + '</div>';
+            }
+            return '<div>' + escape(data.text) + '</div>';
+          },
+        },
+      }));
+    });
+    // @formatter:on
+  </script>
+  <script>
+    document.getElementById("loader").style.display = "none";
+    let thumbInput = document.getElementById("thumbnail");
+    let thumbPreview = document.getElementById("thumbnail-preview");
+   
+   
+    thumbInput.onchange = evt => { 
+      const [file] = thumbInput.files;
+      if (file) { thumbPreview.src = URL.createObjectURL(file) }
+    }
+    
+    document.getElementById("submit").addEventListener("click", () => { 
+      save(1);
+    });
+    
+    document.getElementById("submit-draft").addEventListener("click", () => { 
+      save(0);
+    });
+    
+    async function save(status) {
+        document.getElementById("loader").style.display = "inline-block";
+        tinymce.activeEditor.uploadImages();
+        alertify.set('notifier','position', 'top-center');
+       
+        // Ambil data dari input
+        let titleValue = document.getElementById("title").value;
+        let statusValue = status;
+        let thumbnailValue = document.getElementById("thumbnail");
+        let categoryValue = document.querySelector(".category_id").value;
+        // Ambil konten dari TinyMCE secara async
+        let bodyContent = await new Promise(resolve => {
+          resolve(tinymce.activeEditor.getContent());
+        });
+
+        // Buat objek FormData untuk mengirim data ke server
+        let formData = new FormData();
+        formData.append("title", titleValue);
+        formData.append("body", bodyContent);
+        formData.append("status", statusValue);
+        formData.append("thumbnail", thumbnailValue.files[0]);
+        formData.append("category_id", categoryValue);
+
+        // Kirim permintaan Ajax
+        let xhr = new XMLHttpRequest();
+        xhr.open("POST", "http://localhost:8000/api/post/add", true);
+        xhr.onreadystatechange = function () {
+            if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200 ) {
+                // Permintaan Ajax selesai, tanggapi respons dari server
+                let response = JSON.parse(xhr.responseText);
+                if ( response.code == 200  ) {
+                  document.getElementById("loader").style.display = "none";
+                  alertify.success('Post ditambahkan');  
+                  console.log(response);
+                  setTimeout(() => {
+                    window.location.reload();
+                  }, 1000)
+                } else {
+                  document.getElementById("loader").style.display = "none";
+                  alertify.error(response.data);
+                  console.log(response);
+                }
+            } else {
+              // alertify.error('Error');
+            }
+        };
+        xhr.send(formData);
+    }
+  
+
+  </script>
+  
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<?php
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use App\App\Router;
+use App\Controller\HomeController;
+use App\Controller\AuthController;
+use App\Controller\UserController;
+use App\Controller\PostController;
+use App\Controller\CommentController;
+use App\Controller\DashboardController;
+use App\Middleware\MustLoginMiddleware;
+use App\Middleware\MustNotLoginMiddleware;
+
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
+$dotenv->load();
+
+// ***
+// all route bellow are return html for response
+// ***
+
+// public view guest 
+Router::get('/', HomeController::class, 'index', []);
+Router::get('/category/([0-9a-z\-]+)', HomeController::class, 'showByCategory', []);
+Router::get('/search/([0-9a-zA-Z]*)', HomeController::class, 'showBySearch', []);
+Router::get('/show/([0-9]+)/([0-9a-z\-]+)', HomeController::class, 'show', []);
+
+// user auth view 
+Router::get('/users/register', AuthController::class, 'register', [MustNotLoginMiddleware::class]);
+Router::get('/users/login', AuthController::class, 'login', [MustNotLoginMiddleware::class]);
+Router::get('/users/logout', AuthController::class, 'logout', []);
+
+// dashboard view
+Router::get('/dashboard', DashboardController::class, 'index', [MustLoginMiddleware::class]);
+Router::get('/dashboard/post/page/([1-9]+)', DashboardController::class, 'viewAllPost', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/postdraft/page/([1-9]+)', DashboardController::class, 'viewAllDraft', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/post/create', DashboardController::class, 'viewCreatePost', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/post/edit/([0-9]+)', DashboardController::class, 'viewEditPost', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/profile/edit', DashboardController::class, 'viewEditProfile', [MustLoginMiddleware::class]);
+Router::get('/dashboard/profile/editpassword', DashboardController::class, 'viewEditPassword', [MustLoginMiddleware::class]);
+
+// notfound page
+Router::get('/notfound', HomeController::class, 'notFound', []);
+
+// ***
+// all route below are return array json for response
+// ***
+
+// post serve
+Router::get('/api/page/([1-9]+)', PostController::class, 'getAll', []);
+Router::get('/api/page/([1-9]+)/([1-9]+)', PostController::class, 'getAllByUser', []);
+Router::get('/api/category/([0-9a-z\-]+)/page/([1-9]+)', PostController::class, 'getAllByCategory', []);
+Router::get('/api/search/([0-9a-zA-Z]*)/page/([1-9]+)', PostController::class, 'getAllBySearch', []);
+Router::post('/api/post/add', PostController::class, 'postAdd', [MustLoginMiddleware::class]);
+Router::post('/api/post/update', PostController::class, 'postUpdate', [MustLoginMiddleware::class]);
+Router::post('/api/post/updatestatus', PostController::class, 'postUpdateStatus', [MustLoginMiddleware::class]);
+Router::post('/api/post/delete', PostController::class, 'postDelete', [MustLoginMiddleware::class]);
+Router::post('/api/tinymce/upload/image', PostController::class, 'tinymceImageUpload', [MustLoginMiddleware::class]);
+
+// user serve
+Router::post('/api/users/register', UserController::class, 'postRegister', [MustNotLoginMiddleware::class]);
+Router::post('/api/users/login', UserController::class, 'postLogin', [MustNotLoginMiddleware::class]);
+Router::post('/api/user/edit', UserController::class, 'postUpdate', [MustLoginMiddleware::class]);
+Router::post('/api/user/editpassword', UserController::class, 'postUpdatePassword', [MustLoginMiddleware::class]);
+
+// comment serve
+Router::post('/api/comment/add', CommentController::class, 'postAdd', [MustLoginMiddleware::class]);
+Router::post('/api/comment/delete', CommentController::class, 'postDelete', [MustLoginMiddleware::class]);
+
+
+Router::run();
+

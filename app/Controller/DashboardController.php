@@ -1,0 +1,168 @@
+<?php
+
+namespace App\Controller;
+
+use App\App\View;
+use App\Config\Database;
+use App\Exception\ValidationException;
+use App\Repository\UserRepository;
+use App\Repository\SessionRepository;
+use App\Repository\PostRepository;
+use App\Repository\CategoryRepository;
+use App\Model\Posts\PostAddRequest;
+use App\Model\Posts\PostUpdateRequest;
+use App\Model\Posts\PostDeleteRequest;
+use App\Service\SessionService;
+use App\Service\PostService;
+use App\Service\CategoryService;
+
+class DashboardController
+{
+  private SessionService $sessionService;
+  private PostService $postService;
+  private CategoryService $categoryService;
+  
+  private $dataPerPage;
+
+  public function __construct()
+  {
+    $connection = Database::getConnection();
+
+    $userRepository = new UserRepository($connection);
+    $sessionRepository = new SessionRepository($connection);
+    $this->sessionService = new SessionService($sessionRepository, $userRepository);
+
+    $postRepository = new PostRepository($connection);
+    $this->postService = new PostService($postRepository);
+    
+    $categoryRepository = new CategoryRepository($connection);
+    $this->categoryService = new CategoryService($categoryRepository);
+    
+    $this->dataPerPage = $_ENV["DATA_DASHBOARD_PER_PAGE"];
+  }
+
+  // ***
+  // view dashboard
+  // ***
+  public function index()
+  {
+    $status = 1;
+    
+    $data["user"] = $this->sessionService->current();
+    $data["title"] = "Dashboard";
+    $data["totalposts"] = $this->postService->countTotalUserPosts($data["user"]->id, $status);
+    
+    View::render("dashboard/header", $data);
+    View::render("dashboard/index", $data);
+  }
+
+  // ***
+  // view dashboard list posts
+  // ***
+  public function viewAllPost(int $page)
+  {
+    $limit = $this->dataPerPage;
+    $status = 1;
+    
+    try {
+      $data["page"] = $page;
+      $data["user"] = $this->sessionService->current();
+      $data["totalpages"] = $this->postService->countTotalPagesUser($data["user"]->id, $status, $limit);
+      $data["posts"] = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit);
+      View::render("dashboard/header", $data);
+      View::render("dashboard/post/index", $data);
+    } catch (ValidationException $exception) {
+      $data["error"] = $exception->getMessage();
+      View::render("dashboard/header", $data);
+      View::render("dashboard/post/index", $data);
+    }
+  }
+  
+  // ***
+  // view dashboard list drafts
+  // ***
+  public function viewAllDraft(int $page)
+  {
+    $limit = $this->dataPerPage;
+    $status = 0;
+    
+    try {
+      $data["page"] = $page;
+      $data["user"] = $this->sessionService->current();
+      $data["posts"] = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit);
+      $data["totalpages"] = $this->postService->countTotalPagesUser($data["user"]->id, $status, $limit);
+      View::render("dashboard/header", $data);
+      View::render("dashboard/post/draft", $data);
+    } catch (ValidationException $exception) {
+      $data["error"] = $exception->getMessage();
+      View::render("dashboard/header", $data);
+      View::render("dashboard/post/draft", $data);
+    }
+  }
+  
+  // ***
+  // view dashboard form create post
+  // ***
+  public function viewCreatePost()
+  {
+    try {
+      $data["user"] = $this->sessionService->current();
+      $data["title"] = "Create Post";
+      $data["categories"] = $this->categoryService->showAll();
+      View::render("dashboard/header", $data);
+      View::render("dashboard/post/create", $data);
+    } catch (ValidationException $exception) {
+      $data["error"] = $exception->getMessage();
+      View::render("dashboard/header", $data);
+      View::render("dashboard/post/create", $data);
+    }
+  }
+
+  // ***
+  // view dashboard form edit post
+  // ***
+  public function viewEditPost(int $id)
+  {
+    try {
+      $data["user"] = $this->sessionService->current();
+      $data["title"] = "Edit Post";
+      $data["post"] = $this->postService->showByIdAndUser($id, $data["user"]->id);
+      $data["categories"] = $this->categoryService->showAll();
+      View::render("dashboard/header", $data);
+      View::render("dashboard/post/edit", $data);
+    } catch (ValidationException $exception) {
+      view::redirect("/dashboard");
+    }
+  }
+  
+  
+  
+  // profile section
+  public function viewEditProfile()
+  {
+    try {
+      $data["title"] = "Edit Profile";
+      $data["user"] = $this->sessionService->current();
+      View::render("dashboard/header", $data);
+      View::render("dashboard/profile/index", $data);
+    } catch (ValidationException $exception) {
+      $data["error"] = $exception->getMessage();
+      View::render("dashboard/header", $data);
+      View::render("dashboard/profile/index", $data);
+    }
+  }
+  
+  public function viewEditPassword()
+  {
+    try {
+      $data["title"] = "Edit Profile";
+      $data["user"] = $this->sessionService->current();
+      View::render("dashboard/header", $data);
+      View::render("dashboard/profile/password", $data);
+    } catch (ValidationException $exception) {
+      $data["error"] = $exception->getMessage();
+      View::render("dashboard/header", $data);
+      View::render("dashboard/profile/password", $data);
+    }
+  }
+}

@@ -1,0 +1,266 @@
+  <div class="page-wrapper">
+      <!-- Page header -->
+      <div class="page-header d-print-none">
+        <div class="container-xl">
+          <div class="row g-2 align-items-center">
+            <div class="col">
+              <h2 class="page-title">
+                Postingan
+              </h2>
+              <div class="page-pretitle mt-2">
+                Daftar postingan kamu yang telah di publikasi, kamu bisa memgelola dengan menu pilihan
+              </div>
+            </div>
+            <!-- Page title actions -->
+            <div class="col-auto ms-auto">
+              <div class="btn-list">
+                <a href="/dashboard/post/create" class="btn btn-primary">
+                  <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
+                    stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M12 5l0 14" />
+                    <path d="M5 12l14 0" />
+                  </svg>
+                  Buat Postingan
+                </a>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Page body -->
+      <div class="page-body">
+        <div class="container-xl">
+          <div class="row row-cards">
+
+            <div class="col-12">
+              <div class="card">
+                <div class="pb-8 table-responsive">
+                  <table class="table table-vcenter text-nowrap card-table">
+                    <thead>
+                      <tr>
+                        <th>Thumbnail</th>
+                        <th>Judul</th>
+                        <th>Tanggal</th>
+                        <th class="w-1"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    <?php if(isset($model["posts"])): ?>
+                      <?php foreach ($model["posts"] as $post) : ?>
+                        <tr>
+                          <td data-label="Thumbnail">
+                            <div class="d-flex py-1 align-items-center">
+                              <span class="avatar me-2" style="background-image: url(/assets/image/thumbnail/<?= $post["thumbnail"]; ?>)"></span>
+                            </div>
+                          </td>
+                          <td data-label="Title">
+                            <div class="font-weight-medium text-wrap" style="width: 200px;">
+                              <?= $post["title"]; ?>
+                            </div>
+                          </td>
+                          <td class="text-secondary" data-label="Role">
+                            <?= $post["date"]; ?>
+                          </td>
+                          <td>
+                            <div class="dropdown">
+                              <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Pilihan
+                              </button>
+                              <ul class="dropdown-menu">
+                                <li><button class="dropdown-item" onclick="updateStatus(<?= $post["id"]; ?>)">Pindah ke Draft</button></li>
+                                <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
+                                <li><button class="dropdown-item" onclick="deletePost(<?= $post["id"]; ?>)">Hapus</button></li>
+                              </ul>
+                            </div>
+                          </td>
+                        </tr> 
+                      <?php endforeach; ?>
+                    <?php endif; ?>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <?php if (isset($model["error"])) : ?>
+                <div class="mx-auto alert alert-danger" role="alert">
+                    <?= $model["error"] ; ?>
+                </div>
+            <?php endif; ?>
+            
+            <div class="col-12">
+                <div class="card">
+                  <div class="card-body col-5 mx-auto">
+                    <ul class="pagination">
+                      <!-- if page > 1 -->
+                      <?php if($model["page"] > 1): ?>
+                        <li class="page-item">
+                          <a class="page-link" href="/dashboard/post/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="/dashboard/post/page/<?= $model["page"] - 1; ?> "><?= $model["page"] - 1; ?></a></li>
+                      <?php else: ?>
+                        <li class="page-item disabled">
+                          <a class="page-link" href="/dashboard/post/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
+                        </li>
+                      <?php endif; ?>
+                     
+                      <li class="page-item active"><a class="page-link" href="/dashboard/post/page/<?= $model["page"]; ?> "><?= $model["page"]; ?></a></li>
+                     
+                      <!-- if page < totalpages -->
+                      <?php if($model["page"] < $model["totalpages"]): ?>
+                        <li class="page-item"><a class="page-link" href="/dashboard/post/page/<?= $model["page"] + 1; ?> "><?= $model["page"] + 1; ?></a></li>
+                        <li class="page-item">
+                          <a class="page-link" href="/dashboard/post/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
+                        </li>
+                      <?php else: ?>
+                        <li class="page-item disabled">
+                          <a class="page-link" href="/dashboard/post/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
+                        </li>
+                      <?php endif; ?>
+                      
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Remove the container if you want to extend the Footer to full width. -->
+<div class="my-5" style="background-color:#262626;">
+
+  <div class="text-lg-start text-white col-12">
+    <!-- Grid container -->
+    <div class="container p-4">
+      <!--Grid row-->
+      <div class="row mt-4">
+        <!--Grid column-->
+        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase">Tentang</h5>
+          <p>Situs yang membahas tentang pengetahuan dunia website yang meliputi informasi umum, source code, programming, WordPress dan lain sebagainya yang bisa Anda nikmati secara gratis.</p>
+        </div>
+        <!--Grid column-->
+
+        <!--Grid column-->
+        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase">Connect</h5>
+
+          <ul class="list-unstyled">
+            <li>
+              <a href="#!" class="text-white"><i class="fas fa-shipping-fast fa-fw fa-sm me-2"></i>Supply</a>
+            </li>
+            <li>
+              <a href="#!" class="text-white"><i class="fas fa-backspace fa-fw fa-sm me-2"></i>Returns</a>
+            </li>
+            <li>
+              <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Regulations</a>
+            </li>
+            <li>
+              <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Privacy policy</a>
+            </li>
+          </ul>
+        </div>
+        <!--Grid column-->
+      </div>
+      <!--Grid row-->
+    </div>
+    <!-- Grid container -->
+
+    <!-- Copyright -->
+    <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
+      © 2024 Copyright:
+      <a class="text-white" href="https://mdbootstrap.com/">RioFernando</a>
+    </div>
+    <!-- Copyright -->
+  </div>
+
+</div>
+<!-- End of .container -->
+  <!-- Libs JS -->
+  <!-- Tabler Core -->
+  <script src="/assets/js/tabler.min.js?1692870487" defer></script>
+  <script src="/assets/js/demo.min.js?1692870487" defer></script>
+  <script src="/assets/alertify/alertify.min.js"></script>
+
+  <script type="text/javascript" charset="utf-8">
+            
+            alertify.set('notifier','position', 'top-center');
+            
+            function updateStatus(postId) {
+                let draft = 0;
+                // Buat objek FormData untuk mengirim data ke server
+                let formData = new FormData();
+                formData.append("id", postId);
+                formData.append("status", draft);
+
+                // Kirim permintaan Ajax
+                let xhr = new XMLHttpRequest();
+                xhr.open("POST", "http://localhost:8000/api/post/updatestatus", true);
+                xhr.onreadystatechange = function () {
+                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+                        // Permintaan Ajax selesai, tanggapi respons dari server
+                        let response = JSON.parse(xhr.responseText);
+                        
+                        if ( response.code == 200 ) {
+                            console.log(response);
+                            alertify.success('Post Dipindah ke Draft');
+                            setTimeout(() => {
+                              window.location.reload();
+                            }, 1000)
+                        } else {
+                            console.log(response);
+                            alertify.error(response.data);
+                        }
+                        
+                    } else {
+                        //alert("error");
+                    }
+                };
+                xhr.send(formData);
+            }
+           
+            function deletePost(postId) {
+                // Buat objek FormData untuk mengirim data ke server
+                let formData = new FormData();
+                formData.append("id", postId);
+
+                // Kirim permintaan Ajax
+                let xhr = new XMLHttpRequest();
+                xhr.open("POST", "http://localhost:8000/api/post/delete", true);
+                xhr.onreadystatechange = function () {
+                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+                        // Permintaan Ajax selesai, tanggapi respons dari server
+                        let response = JSON.parse(xhr.responseText);
+                        
+                        if ( response.code == 200 ) {
+                            console.log(response);
+                            alertify.success('Post diHapus');
+                            setTimeout(() => {
+                              window.location.reload();
+                            }, 1000)
+                        } else {
+                            console.log(response);
+                            alertify.error(response.data);
+                        }
+                        
+                    } else {
+                        //alert("error");
+                    }
+                };
+                xhr.send(formData);
+            }
+            
+          
+  </script>
+
+</body>
+
+</html>
