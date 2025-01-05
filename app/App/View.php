@@ -7,10 +7,9 @@ class View
   
     //public static function pagination(int $totalPages)
     
-    private string $baseUrl = "localhost:8000";
-
     public static function render(string $view, $model = [])
     {
+        $baseUrl = $_ENV["BASE_URL"];
         require __DIR__ . '/../View/' . $view . '.php';
     }
 
