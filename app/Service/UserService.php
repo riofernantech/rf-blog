@@ -40,7 +40,6 @@ class UserService
 
   public function register(UserRegisterRequest $request): UserRegisterResponse
   {
-    self::requestRegisterValidate($request);
 
     if ($request->password != $request->confirm_password) {
       throw new ValidationException("Confirm password tidak sesuai");
@@ -182,23 +181,6 @@ class UserService
   // ***
   // request validation
   // ***
-  
-  private function requestRegisterValidate(UserRegisterRequest $request)
-  {
-    if ($request->name == null || $request->password == null) {
-      throw new ValidationException("Name, Password tidak boleh kosong");
-    }
-    if (trim($request->name) == "" || trim($request->password) == "") {
-      throw new ValidationException("Name, Password tidak boleh kosong");
-    }
-    // if avatar is send
-    if ( Helper::is_requestImageExist($request->avatar) && $request->avatar != null ) {
-      $result = Helper::imageUploadValidation($request->avatar);
-      if ($result["result"] == false) {
-        throw new ValidationException($result["message"]);
-      }
-    }
-  }
 
   private function requestLoginValidate(UserLoginRequest $request)
   {

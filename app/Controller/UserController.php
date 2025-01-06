@@ -35,12 +35,9 @@ class UserController
   public function postRegister()
   {
     $request = new UserRegisterRequest();
-    $request->name = $_POST["name"];
-    $request->password = $_POST["password"];
-    $request->confirm_password = $_POST["confirm_password"];
-    $request->avatar = $_FILES["avatar"];
     
     try {
+      $request->validate();
       $user = $this->userService->register($request);
       view::renderJson($user, 200);
     } catch (ValidationException $exception) {
