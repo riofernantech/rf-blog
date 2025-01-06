@@ -35,7 +35,7 @@ class UserController
   public function postRegister()
   {
     $request = new UserRegisterRequest();
-    
+
     try {
       $request->validate();
       $user = $this->userService->register($request);
@@ -48,10 +48,9 @@ class UserController
   public function postLogin()
   {
     $request = new UserLoginRequest();
-    $request->name = $_POST["name"];
-    $request->password = $_POST["password"];
     
     try {
+      $request->validate();
       $user = $this->userService->login($request);
       $this->sessionService->create($user->user->id);
       view::renderJson($user, 200);
@@ -66,10 +65,9 @@ class UserController
 
     $request = new UserUpdateRequest();
     $request->id = $user->id;
-    $request->name = $_POST["name"];
-    $request->avatar = $_FILES["avatar"];
 
     try {
+      $request->validate();
       $user = $this->userService->updateProfile($request);
       view::renderJson($user, 200);
     } catch (ValidationException $exception) {
@@ -83,10 +81,9 @@ class UserController
 
     $request = new UserPasswordUpdateRequest();
     $request->id = $user->id;
-    $request->oldPassword = $_POST["old_password"];
-    $request->newPassword = $_POST["new_password"];
-
+       
     try {
+      $request->validate();
       $user = $this->userService->updatePassword($request);
       view::renderJson($user, 200);
     } catch (ValidationException $exception) {

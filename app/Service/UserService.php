@@ -68,7 +68,6 @@ class UserService
 
   public function login(UserLoginRequest $request): UserLoginResponse
   {
-    self::requestLoginValidate($request);
 
     $user = $this->userRepository->findByName($request->name);
 
@@ -87,7 +86,6 @@ class UserService
 
   public function updateProfile(UserUpdateRequest $request): UserUpdateResponse 
   {
-    self::requestUpdateValidate($request);
 
     try {
       Database::beginTransaction();
@@ -101,7 +99,7 @@ class UserService
      // if name not change
       if ($request->name == $user->name)
       {
-          if (Helper::is_requestImageExist($request->avatar)) {
+          if ($request->avatar) {
             Helper::deleteImage([
               "path" => "avatar",
               "name" => $user->avatar
@@ -125,7 +123,7 @@ class UserService
             throw new ValidationException("Nama telah digunakan");
           } else {
             $user->name = $request->name;
-            if (Helper::is_requestImageExist($request->avatar)) {
+            if ($request->avatar) {
               Helper::deleteImage([
                 "path" => "avatar",
                 "name" => $user->avatar
@@ -148,7 +146,6 @@ class UserService
   
   public function updatePassword(UserPasswordUpdateRequest $request): UserPasswordUpdateResponse
     {
-        $this->requestUserPasswordUpdateValidate($request);
 
         try {
             Database::beginTransaction();
@@ -176,41 +173,5 @@ class UserService
         }
     }
 
-
-
-  // ***
-  // request validation
-  // ***
-
-  private function requestLoginValidate(UserLoginRequest $request)
-  {
-    if ($request->name == null || $request->password == null) {
-      throw new ValidationException("Nama, Password tidak boleh kosong");
-    }
-    if (trim($request->name) == "" || trim($request->password) == "") {
-      throw new ValidationException("Nama, Password tidak boleh kosong");
-    }
-  }
-  
-  private function requestUpdateValidate(UserUpdateRequest $request)
-  {
-    if ($request->id == null || $request->name == null || trim($request->id) == "" || trim($request->name) == "" ) {
-      throw new ValidationException("Nama tidak boleh kosong");
-    }
-    // if avatar update is send
-    if ( Helper::is_requestImageExist($request->avatar) && $request->avatar != null) {
-      $result = Helper::imageUploadValidation($request->avatar);
-      if ($result["result"] == false) {
-        throw new ValidationException($result["message"]);
-      }
-    }
-  }
-  
-  private function requestUserPasswordUpdateValidate(UserPasswordUpdateRequest $request)
-  {
-    if ($request->id == null || $request->oldPassword == null || $request->newPassword == null || trim($request->id) == "" || trim($request->oldPassword) == "" || trim($request->newPassword) == "") {
-        throw new ValidationException("Password tidak boleh kosong");
-    }
-  }
   
 }
