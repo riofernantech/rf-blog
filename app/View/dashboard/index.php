@@ -83,59 +83,60 @@
           </div>
         </div>
       </div>
-<!-- Remove the container if you want to extend the Footer to full width. -->
-<div class="my-5 footer footer-transparent" style="">
-
-  <div class="text-lg-start text-dark col-12">
-    <!-- Grid container -->
-    <div class="container p-4">
-      <!--Grid row-->
-      <div class="row mt-4">
-        <!--Grid column-->
-        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
-          <h5 class="text-uppercase">Tentang</h5>
-          <p>Situs yang membahas tentang pengetahuan dunia website yang meliputi informasi umum, source code, programming, WordPress dan lain sebagainya yang bisa Anda nikmati secara gratis.</p>
-        </div>
-        <!--Grid column-->
-
-        <!--Grid column-->
-        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
-          <h5 class="text-uppercase">Connect</h5>
-
-          <ul class="list-unstyled">
-            <li>
-              <a href="#!" class="text-white"><i class="fas fa-shipping-fast fa-fw fa-sm me-2"></i>Supply</a>
-            </li>
-            <li>
-              <a href="#!" class="text-white"><i class="fas fa-backspace fa-fw fa-sm me-2"></i>Returns</a>
-            </li>
-            <li>
-              <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Regulations</a>
-            </li>
-            <li>
-              <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Privacy policy</a>
-            </li>
-          </ul>
-        </div>
-        <!--Grid column-->
-      </div>
-      <!--Grid row-->
-    </div>
-    <!-- Grid container -->
-
-    <!-- Copyright -->
-    <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
-      © 2024 Copyright:
-      <a class="text-white" href="https://mdbootstrap.com/">RioFernando</a>
-    </div>
-    <!-- Copyright -->
-  </div>
-
-</div>
-<!-- End of .container -->
     </div>
   </div>
   
+  <!-- Remove the container if you want to extend the Footer to full width. -->
+<div class="my-5" style="background-color:#262626;">
+
+<div class="text-lg-start text-white col-12">
+  <!-- Grid container -->
+  <div class="container p-4">
+    <!--Grid row-->
+    <div class="row mt-4">
+      <!--Grid column-->
+      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase">Tentang</h5>
+        <p>Situs yang membahas tentang pengetahuan dunia website yang meliputi informasi umum, source code, programming, WordPress dan lain sebagainya yang bisa Anda nikmati secara gratis.</p>
+      </div>
+      <!--Grid column-->
+
+      <!--Grid column-->
+      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase">Connect</h5>
+
+        <ul class="list-unstyled">
+          <li>
+            <a href="#!" class="text-white"><i class="fas fa-shipping-fast fa-fw fa-sm me-2"></i>Supply</a>
+          </li>
+          <li>
+            <a href="#!" class="text-white"><i class="fas fa-backspace fa-fw fa-sm me-2"></i>Returns</a>
+          </li>
+          <li>
+            <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Regulations</a>
+          </li>
+          <li>
+            <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Privacy policy</a>
+          </li>
+        </ul>
+      </div>
+      <!--Grid column-->
+    </div>
+    <!--Grid row-->
+  </div>
+  <!-- Grid container -->
+
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
+    © 2024 Copyright:
+    <a class="text-white" href="https://mdbootstrap.com/">RioFernando</a>
+  </div>
+  <!-- Copyright -->
+</div>
+
+</div>
+<!-- End of .container -->
+   
   <!-- Tabler Core -->
   <script src="/assets/js/tabler.min.js?1692870487" defer></script>
   <script src="/assets/js/demo.min.js?1692870487" defer></script>

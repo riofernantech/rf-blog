@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <title>Dashboard - Tabler - Premium and Open Source dashboard template with responsive and high quality UI.</title>
+  <title>Dashboard</title>
   <!-- CSS files -->
   <link href="/assets/alertify/css/alertify.min.css" rel="stylesheet" />
   <link href="/assets/css/tabler.min.css?1692870487" rel="stylesheet" />
@@ -36,8 +36,8 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
-          <a href=".">
-            <img src="./static/logo.svg" width="110" height="32" alt="Tabler" class="navbar-brand-image">
+           <a href=".">
+              <div style="font-size:25px; font-weight:bold;"><span style="color:#4f7ccf;">RF</span>BLOG</div>
           </a>
         </h1>
         <div class="navbar-nav flex-row order-md-last">

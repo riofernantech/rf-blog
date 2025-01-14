@@ -99,15 +99,10 @@ class PostController
   {
     $user = $this->sessionService->current();
     $request = new PostAddRequest();
-
-    $request->title = $_POST["title"];
-    $request->body = $_POST["body"];
-    $request->status = $_POST["status"];
-    $request->thumbnail = $_FILES["thumbnail"];
-    $request->category_id = $_POST["category_id"];
     $request->user_id = $user->id;
 
     try {
+      $request->validate();
       $post = $this->postService->add($request);
       view::renderJson($post, 200);
     } catch (ValidationException $exception) {
@@ -122,16 +117,10 @@ class PostController
   {
     $user = $this->sessionService->current();
     $request = new PostUpdateRequest();
-
-    $request->id = $_POST["id"];
-    $request->title = $_POST["title"];
-    $request->status = $_POST["status"];
-    $request->body = $_POST["body"];
-    $request->thumbnail = $_FILES["thumbnail"];
-    $request->category_id = $_POST["category_id"];
     $request->user_id = $user->id;
 
     try {
+      $request->validate();
       $post = $this->postService->update($request);
       view::renderJson($post, 200);
     } catch (ValidationException $exception) {
@@ -146,12 +135,10 @@ class PostController
   {
     $user = $this->sessionService->current();
     $request = new PostUpdateStatusRequest();
-
-    $request->id = $_POST["id"];
-    $request->status = $_POST["status"];
     $request->user_id = $user->id;
 
     try {
+      $request->validate();
       $post = $this->postService->updateStatus($request);
       view::renderJson($post, 200);
     } catch (ValidationException $exception) {
@@ -167,11 +154,10 @@ class PostController
   {
     $user = $this->sessionService->current();
     $request = new PostDeleteRequest();
-
-    $request->id = $_POST["id"];
     $request->user_id = $user->id;
 
     try {
+      $request->validate();
       $post = $this->postService->delete($request);
       view::renderJson($post, 200);
     } catch (ValidationException $exception) {

@@ -162,7 +162,6 @@ class PostService
   // ***
   public function add(PostAddRequest $request): PostAddResponse
   {
-    self::requestPostValidate($request);
     
     try {
       Database::beginTransaction();
@@ -198,8 +197,6 @@ class PostService
   public function update(PostUpdateRequest $request): PostUpdateResponse
   {
     
-    self::requestPostValidate($request);
-    
     try {
       Database::beginTransaction();
       
@@ -208,7 +205,7 @@ class PostService
         throw new ValidationException("Post tidak tersedia");
       }
       
-      if (Helper::is_requestImageExist($request->thumbnail)) {
+      if ($request->thumbnail) {
         Helper::deleteImage([
           "path" => "thumbnail",
           "name" => $post->thumbnail
@@ -244,7 +241,6 @@ class PostService
   // ***
   public function updateStatus(PostUpdateStatusRequest $request): PostUpdateStatusResponse
   {
-    self::requestUpdateStatusValidate($request);
     
     try {
       Database::beginTransaction();
@@ -274,7 +270,6 @@ class PostService
   */
   public function delete(PostDeleteRequest $request): PostDeleteResponse
   {
-    self::requestDeleteValidate($request);
     
     try {
       Database::beginTransaction();
@@ -310,62 +305,8 @@ class PostService
   
   
   /* 
-  validate request
+  validate image tinymce editor
   */
-  private function requestPostValidate($request)
-  {
-    if (
-      $request->title == null ||
-      $request->body == null ||
-      $request->category_id == null ||
-      $request->user_id == null
-    ) {
-      throw new ValidationException("Title, Isi, kategori tidak boleh kosong");
-    }
-    
-    if (
-      trim($request->title) == "" ||
-      trim($request->body) == "" ||
-      trim($request->category_id) == "" ||
-      trim($request->user_id) == ""
-    ) {
-      throw new ValidationException("Title, Isi, kategori tidak boleh kosong");
-    }
-    
-    if ($request->status != 1 && $request->status != 0) {
-      throw new ValidationException("Masukan parameter dengan benar");
-    }
-    // if thumbnail is send
-    if ( Helper::is_requestImageExist($request->thumbnail) && $request->thumbnail != null ) {
-      $result = Helper::imageUploadValidation($request->thumbnail);
-      if ($result["result"] == FALSE) {
-        throw new ValidationException($result["message"]);
-      }
-    }
-  }
-  
-  private function requestUpdateStatusValidate(PostUpdateStatusRequest $request)
-  {
-    if ($request->user_id == null || $request->id == null) {
-      throw new ValidationException("Field tidak boleh kosong");
-    }
-    if (trim($request->user_id) == "" || trim($request->id) == "" ) {
-      throw new ValidationException("Field tidak boleh kosong");
-    }
-    if ($request->status !== 1 && $request->status !== 0) {
-      throw new ValidationException("Masukan parameter dengan benar");
-    }
-  }
-  
-  private function requestDeleteValidate(PostDeleteRequest $request)
-  {
-    if ($request->user_id == null || $request->id == null) {
-      throw new ValidationException("Field tidak boleh kosong");
-    }
-    if (trim($request->user_id) == "" || trim($request->id) == "") {
-      throw new ValidationException("Field tidak boleh kosong");
-    }
-  }
   
   public function tinymceImageUploadValidate()
   {
