@@ -43,7 +43,6 @@ class CommentService
   // ***
   public function add(CommentAddRequest $request): CommentAddResponse
   {
-    self::validateAddRequest($request);
     
     try {
       Database::beginTransaction();
@@ -72,7 +71,6 @@ class CommentService
   // ***
   public function delete(CommentDeleteRequest $request): CommentDeleteResponse
   {
-    self::validateDeleteRequest($request);
     
     try {
       Database::beginTransaction();
@@ -96,36 +94,5 @@ class CommentService
     
   }
   
-  private function validateAddRequest($request)
-  {
-    // if input null
-    if (
-      $request->body == null ||
-      $request->post_id == null ||
-      $request->user_id == null
-    ) {
-      throw new ValidationException("Field tidak boleh kosong");
-    }
-    // if input empty
-    if (
-      trim($request->body) == "" ||
-      trim($request->post_id) == "" ||
-      trim($request->user_id) == ""
-    ) {
-      throw new ValidationException("Field tidak boleh kosong");
-    }
-  }
-  
-  private function validateDeleteRequest($request)
-  {
-    if (
-      $request->id == null ||
-      $request->user_id == null ||
-      trim($request->id) == "" ||
-      trim($request->user_id) == ""
-    ) {
-      throw new ValidationException("request can not blank");
-    }
-  }
   
 }

@@ -37,12 +37,10 @@ class CommentController
   {
     $user = $this->sessionService->current();
     $request = new CommentAddRequest();
-
-    $request->body = $_POST["body"];
-    $request->post_id = $_POST["post_id"];
     $request->user_id = $user->id;
 
     try {
+      $request->validate();
       $comment = $this->commentService->add($request);
       view::renderJson($comment, 200);
     } catch (ValidationException $exception) {
@@ -51,17 +49,16 @@ class CommentController
   }
   
   // ***
-  // serve add comment
+  // serve delete comment
   // ***
   public function postDelete()
   {
     $user = $this->sessionService->current();
     $request = new CommentDeleteRequest();
-
-    $request->id = $_POST["id"];
     $request->user_id = $user->id;
 
     try {
+      $request->validate();
       $comment = $this->commentService->delete($request);
       view::renderJson($comment, 200);
     } catch (ValidationException $exception) {
