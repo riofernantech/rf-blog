@@ -66,6 +66,7 @@ class DashboardController
     
     try {
       $data["page"] = $page;
+      $data["title"] = "Posts";
       $data["user"] = $this->sessionService->current();
       $data["totalpages"] = $this->postService->countTotalPagesUser($data["user"]->id, $status, $limit);
       $data["posts"] = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit);
@@ -88,6 +89,7 @@ class DashboardController
     
     try {
       $data["page"] = $page;
+      $data["title"] = "Posts";
       $data["user"] = $this->sessionService->current();
       $data["posts"] = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit);
       $data["totalpages"] = $this->postService->countTotalPagesUser($data["user"]->id, $status, $limit);

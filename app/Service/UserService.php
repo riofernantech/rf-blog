@@ -76,8 +76,7 @@ class UserService
     }
 
     if (password_verify($request->password, $user->password)) {
-      $response = new UserLoginResponse();
-      $response->user = $user;
+      $response = new UserLoginResponse($user);
       return $response;
     } else {
       throw new ValidationException("Password salah");

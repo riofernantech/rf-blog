@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <title>RF Blog</title>
+  <title id="title"><?= $model["title"]; ?></title>
   <!-- CSS files -->
   <link href="/assets/css/mystyle.css" rel="stylesheet" />
   <link href="/assets/css/tabler.min.css?1692870487" rel="stylesheet" />
@@ -67,7 +67,7 @@
           </div>
           <div class="nav-item dropdown">
           <!-- is user login  -->  
-          <?php if($model == null) : ?>
+          <?php if($model["user"] == null) : ?>
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
               <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/default.png)"></span>
               <div class="d-none d-xl-block ps-2">
@@ -79,9 +79,9 @@
             </div>
           <?php else: ?>
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
-              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model->avatar; ?>)"></span>
+              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->avatar; ?>)"></span>
               <div class="d-none d-xl-block ps-2">
-                <div><?= $model->name; ?></div>
+                <div><?= $model["user"]->name; ?></div>
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
@@ -100,7 +100,7 @@
         <div class="navbar">
           <div class="container-xl">
             <ul class="navbar-nav">
-              <li class="nav-item active">
+              <li class="nav-item nav-home active" data-title="Home">
                 <a class="nav-link" href="/">
                   <span
                     class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/home -->
@@ -117,7 +117,7 @@
                   </span>
                 </a>
               </li>
-              <li class="nav-item dropdown">
+              <li class="nav-item nav-category dropdown" data-title="Category">
                 <a class="nav-link dropdown-toggle" href="#navbar-help" data-bs-toggle="dropdown"
                   data-bs-auto-close="outside" role="button" aria-expanded="false">
                   <span
@@ -152,3 +152,21 @@
         </div>
       </div>
     </header>
+
+    <script>
+      let title = document.getElementById("title").textContent;
+
+      let navHome = document.querySelector(".nav-home");
+      let navCategory = document.querySelector(".nav-category");
+
+      let navs = [navHome, navCategory];
+
+      navs.forEach((nav) => {
+        if (title == nav.getAttribute("data-title")) {
+          nav.classList.add("active");
+        } else {
+          nav.classList.remove("active");
+        }
+      });
+
+    </script>

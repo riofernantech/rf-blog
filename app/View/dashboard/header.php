@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <title>Dashboard</title>
+  <title id="title"><?= $model["title"]; ?></title>
   <!-- CSS files -->
   <link href="/assets/alertify/css/alertify.min.css" rel="stylesheet" />
   <link href="/assets/css/tabler.min.css?1692870487" rel="stylesheet" />
@@ -82,7 +82,7 @@
         <div class="navbar">
           <div class="container-xl">
             <ul class="navbar-nav">
-              <li class="nav-item active">
+              <li class="nav-item nav-dashboard active" data-title="Dashboard">
                 <a class="nav-link" href="/dashboard">
                   <span
                     class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/home -->
@@ -99,7 +99,7 @@
                   </span>
                 </a>
               </li>
-              <li class="nav-item dropdown">
+              <li class="nav-item nav-post dropdown" data-title="Posts">
                 <a class="nav-link dropdown-toggle" href="#navbar-help" data-bs-toggle="dropdown"
                   data-bs-auto-close="outside" role="button" aria-expanded="false">
                   <span
@@ -128,7 +128,7 @@
                   </a>
                 </div>
               </li>
-              <li class="nav-item">
+              <li class="nav-item nav-profile" data-title="Edit Profile">
                 <a class="nav-link" href="/dashboard/profile/edit">
                   <span
                     class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/home -->
@@ -151,4 +151,23 @@
         </div>
       </div>
     </header>
+
+    <script>
+      let title = document.getElementById("title").textContent;
+
+      let navDash = document.querySelector(".nav-dashboard");
+      let navpost = document.querySelector(".nav-post");
+      let navProfile = document.querySelector(".nav-profile");
+
+      let navs = [navDash, navpost, navProfile];
+
+      navs.forEach((nav) => {
+        if (title == nav.getAttribute("data-title")) {
+          nav.classList.add("active");
+        } else {
+          nav.classList.remove("active");
+        }
+      });
+
+    </script>
  

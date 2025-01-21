@@ -64,7 +64,7 @@
                           <line x1="4" y1="11" x2="20" y2="11" />
                           <rect x="8" y="15" width="2" height="2" />
                         </svg>
-                        <?= $model["post"]["date"]; ?>
+                        <?= date("d M Y", strtotime($model["post"]["date"])); ?>
                       </button>
                       <button type="button" class="btn btn-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"

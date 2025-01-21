@@ -46,11 +46,12 @@ class HomeController
   { 
     $limit = $this->dataPerPage;
     
+    $data["title"] = "Home";
     $data["user"] = $this->sessionService->current();
     $data["totalpages"] = $this->postService->countTotalPages($limit);
     $data["category"] = null;
     $data["search"] = null;
-    View::render("public/posts/header", $data["user"]);
+    View::render("public/posts/header", $data);
     View::render("public/posts/index", $data);
   }
   
@@ -67,11 +68,12 @@ class HomeController
   { 
     $limit = $this->dataPerPage;
     
+    $data["title"] = "Category";
     $data["user"] = $this->sessionService->current();
     $data["category"] = $category;
     $data["search"] = null;
     $data["totalpages"] = $this->postService->countTotalPagesCategory($category, $limit);
-    View::render("public/posts/header", $data["user"]);
+    View::render("public/posts/header", $data);
     View::render("public/posts/index", $data);
   }
   
@@ -83,11 +85,12 @@ class HomeController
   { 
     $limit = $this->dataPerPage;
     
+    $data["title"] = "Search";
     $data["user"] = $this->sessionService->current();
     $data["category"] = null;
     $data["search"] = $search;
     $data["totalpages"] = $this->postService->countTotalPagesSearch($search, $limit);
-    View::render("public/posts/header", $data["user"]);
+    View::render("public/posts/header", $data);
     View::render("public/posts/index", $data);
   }
 
@@ -98,10 +101,11 @@ class HomeController
   public function show($post_id, $post_slug)
   {
     try {
+      $data["title"] = "Show";
       $data["user"] = $this->sessionService->current();
       $data["post"] = $this->postService->showByIdAndSlug($post_id, $post_slug);
       $data["comments"] = $this->commentService->showByPost($data["post"]["id"]);
-      View::render("public/posts/header", $data["user"]);
+      View::render("public/posts/header", $data);
       View::render("public/posts/show", $data);
     } catch (ValidationException $exception) {
       view::redirect("/");

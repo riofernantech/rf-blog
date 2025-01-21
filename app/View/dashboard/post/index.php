@@ -71,9 +71,10 @@
                                 Pilihan
                               </button>
                               <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/show/<?= $post["id"]; ?>/<?= $post["slug"]; ?>">Tinjau</a></li>
                                 <li><button class="dropdown-item" onclick="updateStatus(<?= $post["id"]; ?>)">Pindah ke Draft</button></li>
                                 <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
-                                <li><button class="dropdown-item" onclick="deletePost(<?= $post["id"]; ?>)">Hapus</button></li>
+                                <li><button class="dropdown-item" style="color:red;" onclick="deletePost(<?= $post["id"]; ?>)">Hapus</button></li>
                               </ul>
                             </div>
                           </td>

@@ -51,8 +51,8 @@ class UserController
     
     try {
       $request->validate();
-      $user = $this->userService->login($request);
-      $this->sessionService->create($user->user->id);
+      $user = $this->userService->login($request)->toArray();
+      $this->sessionService->create($user["id"]);
       view::renderJson($user, 200);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 300);

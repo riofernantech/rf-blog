@@ -25,9 +25,20 @@
               <div class="page-pretitle">
                 Overview
               </div>
-              <h2 class="page-title">
-                Semua Post
-              </h2>
+              <?php if($model["category"] != null): ?>
+                 <h2 class="page-title">
+                   <?= $model["category"]; ?>
+                 </h2>
+              <?php elseif($model["search"] != null): ?>
+                  <h2 class="page-title">
+                    <?= $model["search"]; ?>
+                  </h2>  
+              <?php else: ?>
+                  <h2 class="page-title">
+                    Semua Post
+                  </h2>
+              <?php endif; ?> 
+              
             </div>
             <!-- Page title actions -->
 
@@ -141,7 +152,12 @@
 
             // load initial page
             infScroll.loadNextPage();
-            
+
+            function formatDate(date) {
+              const options = { year: 'numeric', month: 'long', day: 'numeric' };
+              return new Intl.DateTimeFormat('id-ID', options).format(new Date(date));
+            }
+   
             // make html code
             function generateHTML(data) {
               let content = ``;
@@ -178,7 +194,7 @@
                     </div>
                     <div>
                       <div class=" text-muted">
-                        <div>${data.date}</div>
+                        <div>${formatDate(data.date)}</div>
                       </div>
                     </div>
                     <!-- <div class="ml-auto">
