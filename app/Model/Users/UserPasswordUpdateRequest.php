@@ -29,15 +29,15 @@ class UserPasswordUpdateRequest
     private function validateNewPassword(?string $newPassword)
     {
         if (empty($newPassword)) {
-            throw new ValidationException("Password tidak boleh kosong");
+            throw new ValidationException("Password baru tidak boleh kosong");
         }
 
         if (strlen($newPassword) < 5) {
-            throw new ValidationException("Password minimal 20 karakter");
+            throw new ValidationException("Password baru minimal 5 karakter");
         }
 
         if (trim($newPassword) === '') {
-            throw new ValidationException("Password tidak boleh hanya berisi spasi");
+            throw new ValidationException("Password baru tidak boleh hanya berisi spasi");
         }
 
         $this->newPassword = $newPassword;

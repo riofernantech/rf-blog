@@ -58,8 +58,9 @@ class UserService
 
       $this->userRepository->save($user);
 
-      $response = new UserRegisterResponse();
-      $response->user = $user;
+      $user = $this->userRepository->findByName($user->name);
+
+      $response = new UserRegisterResponse($user);
       return $response;
     } catch (\Exception $e) {
       throw $e;
@@ -107,8 +108,7 @@ class UserService
             
             $this->userRepository->update($user);
             Database::commitTransaction();
-            $response = new UserUpdateResponse();
-            $response->user = $user;
+            $response = new UserUpdateResponse($user);
             return $response;
           } else {
             throw new ValidationException("Tidak ada yang diubah");
@@ -131,8 +131,7 @@ class UserService
             } 
             $this->userRepository->update($user);
             Database::commitTransaction();
-            $response = new UserUpdateResponse();
-            $response->user = $user;
+            $response = new UserUpdateResponse($user);
             return $response;
           }
       }
@@ -155,7 +154,7 @@ class UserService
             }
 
             if (!password_verify($request->oldPassword, $user->password)) {
-                throw new ValidationException("Old password salah");
+                throw new ValidationException("Password salah");
             }
 
             $user->password = password_hash($request->newPassword, PASSWORD_BCRYPT);
@@ -163,8 +162,7 @@ class UserService
 
             Database::commitTransaction();
 
-            $response = new UserPasswordUpdateResponse();
-            $response->user = $user;
+            $response = new UserPasswordUpdateResponse($user);
             return $response;
         } catch (\Exception $exception) {
             Database::rollbackTransaction();

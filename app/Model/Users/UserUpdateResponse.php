@@ -7,4 +7,17 @@ use App\Domain\User;
 class UserUpdateResponse
 {
     public User $user;
+
+    public function __construct(User $user)
+    {
+        $this->User = $user;
+    }
+
+    public function toArray(): array
+    {
+        return [
+            "name" => $this->User->name,
+            "avatar" => $this->User->avatar      
+        ];
+    }
 }

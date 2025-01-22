@@ -38,8 +38,8 @@ class UserController
 
     try {
       $request->validate();
-      $user = $this->userService->register($request);
-      view::renderJson($user, 200);
+      $user = $this->userService->register($request)->toArray();
+      view::renderJson($user, 201);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);
     }
@@ -68,7 +68,7 @@ class UserController
 
     try {
       $request->validate();
-      $user = $this->userService->updateProfile($request);
+      $user = $this->userService->updateProfile($request)->toArray();
       view::renderJson($user, 200);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);
@@ -84,7 +84,7 @@ class UserController
        
     try {
       $request->validate();
-      $user = $this->userService->updatePassword($request);
+      $user = $this->userService->updatePassword($request)->toArray();
       view::renderJson($user, 200);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);
