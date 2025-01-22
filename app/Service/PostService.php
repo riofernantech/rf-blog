@@ -180,8 +180,7 @@ class PostService
       
       $post->body = "";
       
-      $response = new PostAddResponse();
-      $response->post = $post;
+      $response = new PostAddResponse($post);
       
       Database::commitTransaction();
       return $response;
@@ -225,8 +224,7 @@ class PostService
       
       $post->body = "";
       
-      $response = new PostUpdateResponse();
-      $response->post = $post;
+      $response = new PostUpdateResponse($post);
       
       Database::commitTransaction();
       return $response;
@@ -254,8 +252,7 @@ class PostService
      
       $this->postRepository->updateStatus($post);
       
-      $response = new PostUpdateStatusResponse();
-      $response->post = $post;
+      $response = new PostUpdateStatusResponse($post);
       
       Database::commitTransaction();
       return $response;
@@ -291,8 +288,7 @@ class PostService
       
       $post->body = "";
       
-      $response = new PostDeleteResponse();
-      $response->post = $post;
+      $response = new PostDeleteResponse($post);
       
       Database::commitTransaction();
       return $response;
@@ -367,4 +363,3 @@ class PostService
   }
   
 }
-

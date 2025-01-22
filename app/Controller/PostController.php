@@ -103,8 +103,8 @@ class PostController
 
     try {
       $request->validate();
-      $post = $this->postService->add($request);
-      view::renderJson($post, 200);
+      $post = $this->postService->add($request)->toArray();
+      view::renderJson($post, 201);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);
     }
@@ -121,7 +121,7 @@ class PostController
 
     try {
       $request->validate();
-      $post = $this->postService->update($request);
+      $post = $this->postService->update($request)->toArray();
       view::renderJson($post, 200);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);
@@ -139,7 +139,7 @@ class PostController
 
     try {
       $request->validate();
-      $post = $this->postService->updateStatus($request);
+      $post = $this->postService->updateStatus($request)->toArray();
       view::renderJson($post, 200);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);
@@ -158,7 +158,7 @@ class PostController
 
     try {
       $request->validate();
-      $post = $this->postService->delete($request);
+      $post = $this->postService->delete($request)->toArray();
       view::renderJson($post, 200);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);
