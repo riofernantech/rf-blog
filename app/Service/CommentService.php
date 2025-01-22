@@ -55,8 +55,7 @@ class CommentService
       
       $this->commentRepository->save($comment);
       
-      $response = new CommentAddResponse();
-      $response->comment = $comment;
+      $response = new CommentAddResponse($comment);
       
       Database::commitTransaction();
       return $response;
@@ -82,8 +81,7 @@ class CommentService
       
       $this->commentRepository->deleteByIdAndUserId($comment);
       
-      $response = new CommentDeleteResponse();
-      $response->comment = $comment;
+      $response = new CommentDeleteResponse($comment);
       
       Database::commitTransaction();
       return $response;

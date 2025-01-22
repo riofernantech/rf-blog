@@ -41,7 +41,7 @@ class CommentController
 
     try {
       $request->validate();
-      $comment = $this->commentService->add($request);
+      $comment = $this->commentService->add($request)->toArray();
       view::renderJson($comment, 200);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);
@@ -59,7 +59,7 @@ class CommentController
 
     try {
       $request->validate();
-      $comment = $this->commentService->delete($request);
+      $comment = $this->commentService->delete($request)->toArray();
       view::renderJson($comment, 200);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);
