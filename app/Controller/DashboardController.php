@@ -91,8 +91,8 @@ class DashboardController
       $data["page"] = $page;
       $data["title"] = "Posts";
       $data["user"] = $this->sessionService->current();
-      $data["posts"] = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit);
       $data["totalpages"] = $this->postService->countTotalPagesUser($data["user"]->id, $status, $limit);
+      $data["posts"] = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit);
       View::render("dashboard/header", $data);
       View::render("dashboard/post/draft", $data);
     } catch (ValidationException $exception) {

@@ -32,37 +32,39 @@
                       </tr>
                     </thead>
                     <tbody>
-                      
-                    <?php foreach ($model["posts"] as $post) : ?>
-                      <tr>
-                        <td data-label="Thumbnail">
-                          <div class="d-flex py-1 align-items-center">
-                            <span class="avatar me-2" style="background-image: url(/assets/image/thumbnail/<?= $post["thumbnail"]; ?>)"></span>
-                          </div>
-                        </td>
-                        <td data-label="Title">
-                          <div class="font-weight-medium text-wrap" style="width: 200px;">
-                            <?= $post["title"]; ?>
-                          </div>
-                        </td>
-                        <td class="text-secondary" data-label="Role">
-                          <?= $post["date"]; ?>
-                        </td>
-                        <td>
-                          <div class="dropdown">
-                            <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                              aria-expanded="false">
-                              Pilihan
-                            </button>
-                            <ul class="dropdown-menu">
-                              <li><button class="dropdown-item" onclick="updateStatus(<?= $post["id"]; ?>)">Posting</button></li>
-                              <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
-                              <li><button class="dropdown-item" style="color:red;" onclick="deletePost(<?= $post["id"]; ?>)">Hapus</button></li>
-                          </ul>
-                          </div>
-                        </td>
-                      </tr> 
-                    <?php endforeach; ?>
+                    
+                    <?php if(isset($model["posts"])): ?>
+                      <?php foreach ($model["posts"] as $post) : ?>
+                        <tr>
+                          <td data-label="Thumbnail">
+                            <div class="d-flex py-1 align-items-center">
+                              <span class="avatar me-2" style="background-image: url(/assets/image/thumbnail/<?= $post["thumbnail"]; ?>)"></span>
+                            </div>
+                          </td>
+                          <td data-label="Title">
+                            <div class="font-weight-medium text-wrap" style="width: 200px;">
+                              <?= $post["title"]; ?>
+                            </div>
+                          </td>
+                          <td class="text-secondary" data-label="Role">
+                            <?= $post["date"]; ?>
+                          </td>
+                          <td>
+                            <div class="dropdown">
+                              <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Pilihan
+                              </button>
+                              <ul class="dropdown-menu">
+                                <li><button class="dropdown-item" onclick="updateStatus(<?= $post["id"]; ?>)">Posting</button></li>
+                                <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
+                                <li><button class="dropdown-item" style="color:red;" onclick="deletePost(<?= $post["id"]; ?>)">Hapus</button></li>
+                            </ul>
+                            </div>
+                          </td>
+                        </tr> 
+                      <?php endforeach; ?>
+                    <?php endif; ?>
                     
                     </tbody>
                   </table>
