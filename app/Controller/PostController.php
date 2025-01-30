@@ -41,9 +41,7 @@ class PostController
     $limit = $this->dataPerPage;
     
     try {
-      $data["posts"] = $this->postService->showAllWithPagination($page, $limit);
-      $data["totalpages"] = $this->postService->countTotalPages($limit);
-      $data["page"] = $page;
+      $data = $this->postService->showAllWithPagination($page, $limit)->toArray();
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);
@@ -56,8 +54,7 @@ class PostController
     $status = 1;
     
     try {
-      $data["posts"] = $this->postService->showByUserWithPagination($user_id, $status, $page, $limit);
-      $data["totalpages"] = $this->postService->countTotalPagesUser($user_id, $status, $limit);
+      $data = $this->postService->showByUserWithPagination($user_id, $status, $page, $limit);
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);
@@ -69,9 +66,7 @@ class PostController
     $limit = $this->dataPerPage;
     
     try {
-      $data["posts"] = $this->postService->showByCategoryWithPagination($category, $page, $limit);
-      $data["totalpages"] = $this->postService->countTotalPagesCategory($category, $limit);
-      $data["page"] = $page;
+      $data = $this->postService->showByCategoryWithPagination($category, $page, $limit)->toArray();
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);
@@ -83,9 +78,7 @@ class PostController
     $limit = $this->dataPerPage;
     
     try {
-      $data["posts"] = $this->postService->showBySearchWithPagination($search, $page, $limit);
-      $data["totalpages"] = $this->postService->countTotalPagesSearch($search, $limit);
-      $data["page"] = $page;
+      $data = $this->postService->showBySearchWithPagination($search, $page, $limit);
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);

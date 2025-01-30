@@ -278,7 +278,6 @@
             alertify.set('notifier','position', 'top-center');
             
             function addComment() {
-                //alertException.style.display = "none";
                 // Ambil data dari input teks
                 let postIdValue = document.getElementById("post-id").value;
                 let commentValue = document.getElementById("comment").value;
@@ -288,31 +287,34 @@
                 formData.append("post_id", postIdValue);
                 formData.append("body", commentValue);
 
-                //alertP.innerHTML = `<span class="loader mx-auto"></span>`;
-
                 // Kirim permintaan Ajax
                 let xhr = new XMLHttpRequest();
                 xhr.open("POST", "http://localhost:8000/api/comment/add", true);
                 xhr.onreadystatechange = function () {
+
                     if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200 ) {
                         // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        if ( response["code"] == 200  ) {
-                            alertify.success('Komen ditambahkan');  
-                            setTimeout(() => {
-                              location.reload();
-                              scrollToSection();
-                            }, 500)
-                            console.log(response);
-                        } else {
-                            alertify.error(response.data);
-                            console.log(response);
-                            //window.location.href = "/users/login";
+                        try {
+                          let response = JSON.parse(xhr.responseText);
+                          if ( response["code"] == 200  ) {
+                              alertify.success('Komen ditambahkan');  
+                              setTimeout(() => {
+                                location.reload();
+                                scrollToSection();
+                              }, 500)
+                          }             
+                        } catch (error) {
+                          alertify.error('login untuk komen');
+                          setTimeout(() => {
+                            window.location.href = "/users/login";
+                          }, 500)
                         }
+                        
                     } else {
                      // alertify.error('Error');
                     }
                 };
+
                 xhr.send(formData);
             }
             

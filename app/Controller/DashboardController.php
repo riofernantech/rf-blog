@@ -68,11 +68,14 @@ class DashboardController
       $data["page"] = $page;
       $data["title"] = "Posts";
       $data["user"] = $this->sessionService->current();
-      $data["totalpages"] = $this->postService->countTotalPagesUser($data["user"]->id, $status, $limit);
-      $data["posts"] = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit);
+      $result = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit)->toArray();
+      $data["totalpages"] = $result["totalpages"];
+      $data["posts"] = $result["posts"];
       View::render("dashboard/header", $data);
       View::render("dashboard/post/index", $data);
     } catch (ValidationException $exception) {
+      $data["totalpages"] = 0;
+      $data["posts"] = null;
       $data["error"] = $exception->getMessage();
       View::render("dashboard/header", $data);
       View::render("dashboard/post/index", $data);
@@ -91,11 +94,14 @@ class DashboardController
       $data["page"] = $page;
       $data["title"] = "Posts";
       $data["user"] = $this->sessionService->current();
-      $data["totalpages"] = $this->postService->countTotalPagesUser($data["user"]->id, $status, $limit);
-      $data["posts"] = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit);
+      $result = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit)->toArray();
+      $data["totalpages"] = $result["totalpages"];
+      $data["posts"] = $result["posts"];
       View::render("dashboard/header", $data);
       View::render("dashboard/post/draft", $data);
     } catch (ValidationException $exception) {
+      $data["totalpages"] = 0;
+      $data["posts"] = null;
       $data["error"] = $exception->getMessage();
       View::render("dashboard/header", $data);
       View::render("dashboard/post/draft", $data);

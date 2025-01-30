@@ -51,7 +51,10 @@ class SessionService
             return null;
         }
 
-        return $this->userRepository->findById($session->userId);
+        $user = $this->userRepository->findById($session->userId);
+        $user->password = "";
+
+        return $user;
     }
 
 }

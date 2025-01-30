@@ -48,16 +48,10 @@ class HomeController
     
     $data["title"] = "Home";
     $data["user"] = $this->sessionService->current();
-    $data["totalpages"] = $this->postService->countTotalPages($limit);
     $data["category"] = null;
     $data["search"] = null;
     View::render("public/posts/header", $data);
     View::render("public/posts/index", $data);
-  }
-  
-  public function notFound()
-  { 
-    View::render("public/notfound/error");
   }
   
   // ***
@@ -72,7 +66,6 @@ class HomeController
     $data["user"] = $this->sessionService->current();
     $data["category"] = $category;
     $data["search"] = null;
-    $data["totalpages"] = $this->postService->countTotalPagesCategory($category, $limit);
     View::render("public/posts/header", $data);
     View::render("public/posts/index", $data);
   }
@@ -89,7 +82,6 @@ class HomeController
     $data["user"] = $this->sessionService->current();
     $data["category"] = null;
     $data["search"] = $search;
-    $data["totalpages"] = $this->postService->countTotalPagesSearch($search, $limit);
     View::render("public/posts/header", $data);
     View::render("public/posts/index", $data);
   }
@@ -110,6 +102,11 @@ class HomeController
     } catch (ValidationException $exception) {
       view::redirect("/");
     }
+  }
+
+  public function notFound()
+  { 
+    View::render("public/notfound/error");
   }
   
 }

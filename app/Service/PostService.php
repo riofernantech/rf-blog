@@ -4,6 +4,10 @@ namespace App\Service;
 
 use App\Config\Database;
 use App\Domain\Post;
+use App\Model\Posts\PostShowAllResponse;
+use App\Model\Posts\PostShowByCategoryResponse;
+use App\Model\Posts\PostShowBySearchResponse;
+use App\Model\Posts\PostShowByUserResponse;
 use App\Model\Posts\PostAddRequest;
 use App\Model\Posts\PostAddResponse;
 use App\Model\Posts\PostUpdateRequest;
@@ -28,7 +32,7 @@ class PostService
   // ***
   // service to show post with pagination
   // ***
-  public function showAllWithPagination(int $page, int $limit)
+  public function showAllWithPagination(int $page, int $limit): PostShowAllResponse
   {
     $offset = ($page - 1) * $limit;
     try {
@@ -36,21 +40,32 @@ class PostService
       if ($posts == null) {
         throw new ValidationException("Data tidak ditemukan");
       }
-      return $posts;
+
+      $totalPosts = $this->postRepository->getTotalPosts();
+      $totalPages = ceil($totalPosts / $limit);
+      
+      $result = [
+        "posts" => $posts,
+        "totalpages" => $totalPages,
+        "page" => $page
+      ];
+
+      $response = new PostShowAllResponse($result);
+      return $response;
     } catch (\Exception $e) {
       throw $e;
     }
   }
   
-  public function countTotalPages(int $limit)
-  {
-    $totalPosts = $this->postRepository->getTotalPosts();
-    $totalPages = ceil($totalPosts / $limit);
+  // public function countTotalPages(int $limit)
+  // {
+  //   $totalPosts = $this->postRepository->getTotalPosts();
+  //   $totalPages = ceil($totalPosts / $limit);
     
-    return $totalPages;
-  }
+  //   return $totalPages;
+  // }
   
-  public function showByCategoryWithPagination(string $category, int $page, int $limit)
+  public function showByCategoryWithPagination(string $category, int $page, int $limit): PostShowByCategoryResponse
   {
     $offset = ($page - 1) * $limit;
     try {
@@ -58,21 +73,34 @@ class PostService
       if ($posts == null) {
         throw new ValidationException("Data tidak ditemukan");
       }
-      return $posts;
+
+      $totalPosts = $this->postRepository->getTotalPostsCategory($category);
+      $totalPages = ceil($totalPosts / $limit);
+
+      $result = [
+        "category" => $category,
+        "posts" => $posts,
+        "totalpages" => $totalPages,
+        "page" => $page
+      ];
+
+      $response = new PostShowByCategoryResponse($result);
+      return $response;
+
     } catch (\Exception $e) {
       throw $e;
     }
   }
   
-  public function countTotalPagesCategory(string $category, int $limit)
-  {
-    $totalPosts = $this->postRepository->getTotalPostsCategory($category);
-    $totalPages = ceil($totalPosts / $limit);
+  // public function countTotalPagesCategory(string $category, int $limit)
+  // {
+  //   $totalPosts = $this->postRepository->getTotalPostsCategory($category);
+  //   $totalPages = ceil($totalPosts / $limit);
     
-    return $totalPages;
-  }
+  //   return $totalPages;
+  // }
   
-  public function showBySearchWithPagination(string $search, int $page, int $limit)
+  public function showBySearchWithPagination(string $search, int $page, int $limit): PostShowBySearchResponse
   {
     $offset = ($page - 1) * $limit;
     try {
@@ -80,21 +108,33 @@ class PostService
       if ($posts == null) {
         throw new ValidationException("Data tidak ditemukan");
       }
-      return $posts;
+
+      $totalPosts = $this->postRepository->getTotalPostsSearch($search);
+      $totalPages = ceil($totalPosts / $limit);
+
+       $result = [
+        "search" => $search,
+        "posts" => $posts,
+        "totalpages" => $totalPages,
+        "page" => $page
+      ];
+
+      $response = new PostShowBySearchResponse($result);
+      return $response;
     } catch (\Exception $e) {
       throw $e;
     }
   }
   
-  public function countTotalPagesSearch(string $search, int $limit)
-  {
-    $totalPosts = $this->postRepository->getTotalPostsSearch($search);
-    $totalPages = ceil($totalPosts / $limit);
+  // public function countTotalPagesSearch(string $search, int $limit)
+  // {
+  //   $totalPosts = $this->postRepository->getTotalPostsSearch($search);
+  //   $totalPages = ceil($totalPosts / $limit);
     
-    return $totalPages;
-  }
+  //   return $totalPages;
+  // }
   
-  public function showByUserWithPagination(int $user_id, int $status, int $page, int $limit)
+  public function showByUserWithPagination(int $user_id, int $status, int $page, int $limit): PostShowByUserResponse
   {
     $offset = ($page - 1) * $limit;
     try {
@@ -102,18 +142,23 @@ class PostService
       if ($posts == null) {
         throw new ValidationException("Tidak ada postingan");
       }
-      return $posts;
+
+      $totalPosts = $this->postRepository->getTotalPostsUser($user_id, $status);
+      $totalPages = ceil($totalPosts / $limit);
+
+      $result = [
+        "user_id" => $user_id,
+        "posts" => $posts,
+        "totalpages" => $totalPages,
+        "page" => $page
+      ];
+
+      $response = new PostShowByUserResponse($result);
+      return $response;
+
     } catch (\Exception $e) {
       throw $e;
     }
-  }
-  
-  public function countTotalPagesUser(string $user_id, string $status, int $limit)
-  {
-    $totalPosts = $this->postRepository->getTotalPostsUser($user_id, $status);
-    $totalPages = ceil($totalPosts / $limit);
-    
-    return $totalPages;
   }
   
   public function countTotalUserPosts(string $user_id, string $status)

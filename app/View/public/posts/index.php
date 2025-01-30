@@ -58,7 +58,6 @@
             <p class="infinite-scroll-last">End of content</p>
             <p class="infinite-scroll-error">No more pages to load</p>
           </div>
-          <input id="totalpages" type="hidden" value="<?= $model["totalpages"]; ?>">
           <input id="category" type="hidden" value="<?= $model["category"]; ?>">
           <input id="search" type="hidden" value="<?= $model["search"]; ?>">
           
@@ -112,17 +111,21 @@
   <script type="text/javascript" charset="utf-8"> 
            
             let containerPost = document.getElementById("container-post");
-            let totalpages = document.getElementById("totalpages").value;
+            //let totalpages = document.getElementById("totalpages").value;
             let category = document.getElementById("category").value;
             let search = document.getElementById("search").value;
-            
-            console.log(totalpages)
-            console.log(category)
-            console.log(search)
-            let infScroll = new InfiniteScroll(containerPost, {
+
+            (async function init () {
+              let totalPages = await fetchTotalPages();
+
+              console.log(totalPages);
+              
+
+              let infScroll = new InfiniteScroll(containerPost, {
                 path: function() { 
-                  if ( this.loadCount < totalpages ) {
-                    let nextIndex = this.loadCount + 1;
+                  if ( this.loadCount < totalPages ) {
+                    let nextIndex = this.loadCount + 1; 
+                    
                     if (category) {
                       return `http://localhost:8000/api/category/${category}/page/${nextIndex}`;
                     }
@@ -136,22 +139,50 @@
                 checkLastPage: true,
                 status: ".page-load-status",
                 history: false
-            });
+              });
 
-            // use element to turn HTML string into elements
-            let proxyElem = document.createElement("div");
+              // use element to turn HTML string into elements
+              let proxyElem = document.createElement("div");
 
-            infScroll.on("load", function (body) {
-                //console.log(totalpages)
-                let content = generateHTML(body.data.posts);
-                // convert HTML string into elements
-                proxyElem.innerHTML = content;
-                // append item elements
-                containerPost.append( ...proxyElem.children );
-            });
+              infScroll.on("load", function (body) {               
+                  let content = generateHTML(body.data.posts);
+                  // convert HTML string into elements
+                  proxyElem.innerHTML = content;
+                  // append item elements
+                  containerPost.append( ...proxyElem.children );
+              });
 
-            // load initial page
-            infScroll.loadNextPage();
+              // load initial page
+              infScroll.loadNextPage();
+              
+            })()
+
+
+            async function fetchTotalPages() {
+              try {     
+                  let url;
+
+                  if (category) {
+                      url = `http://localhost:8000/api/category/${category}/page/1`;
+                  } else if (search) {
+                      url = `http://localhost:8000/api/search/${search}/page/1`;
+                  } else {
+                    url = `http://localhost:8000/api/page/1`;
+                  }
+
+                  const response = await fetch(url);
+                  const result = await response.json();
+                  
+                  if (result.code == 200) {
+                    return result.data.totalpages;
+                  } else {
+                    return 0;
+                  }
+              } catch (error) {
+                  console.error("Failed to fetch total pages:", error);
+              }
+            }
+           
 
             function formatDate(date) {
               const options = { year: 'numeric', month: 'long', day: 'numeric' };
