@@ -54,7 +54,7 @@ class PostController
     $status = 1;
     
     try {
-      $data = $this->postService->showByUserWithPagination($user_id, $status, $page, $limit);
+      $data = $this->postService->showByUserWithPagination($user_id, $status, $page, $limit)->toArray();
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);
@@ -78,7 +78,7 @@ class PostController
     $limit = $this->dataPerPage;
     
     try {
-      $data = $this->postService->showBySearchWithPagination($search, $page, $limit);
+      $data = $this->postService->showBySearchWithPagination($search, $page, $limit)->toArray();
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);

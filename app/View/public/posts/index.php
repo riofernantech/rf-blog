@@ -111,86 +111,67 @@
   <script type="text/javascript" charset="utf-8"> 
            
             let containerPost = document.getElementById("container-post");
-            //let totalpages = document.getElementById("totalpages").value;
             let category = document.getElementById("category").value;
             let search = document.getElementById("search").value;
+            let loader = document.querySelector(".page-load-status");
 
-            (async function init () {
-              let totalPages = await fetchTotalPages();
+            let currentPage = 1;
+            let isFetching = false;
 
-              console.log(totalPages);
-              
+            async function fetchPosts(page) {
+                
+                loader.style.display = "block";
+                
+                try {
+                    let url = `http://localhost:8000/api/page/${page}`;
 
-              let infScroll = new InfiniteScroll(containerPost, {
-                path: function() { 
-                  if ( this.loadCount < totalPages ) {
-                    let nextIndex = this.loadCount + 1; 
-                    
                     if (category) {
-                      return `http://localhost:8000/api/category/${category}/page/${nextIndex}`;
+                      url = `http://localhost:8000/api/category/${category}/page/${page}`;
                     }
+
                     if (search) {
-                      return `http://localhost:8000/api/search/${search}/page/${nextIndex}`;
+                      url = `http://localhost:8000/api/search/${search}/page/${page}`;
+                    } 
+
+                    const response = await fetch(url);
+                    
+                    if (!response.ok) {
+                        loader.style.display = "none";
+                        console.log('Error fetching data:', response.statusText);
+                        return [];
+                      }
+                      
+                    let data = await response.json();
+                    
+                    if ( data.code == 301) {
+                      loader.style.display = "none";
+                      return [];
                     }
-                    return `http://localhost:8000/api/page/${nextIndex}`;
-                  } 
-                },
-                responseBody: "json",
-                checkLastPage: true,
-                status: ".page-load-status",
-                history: false
-              });
+                    
+                    return data.data.posts; // array posts
 
-              // use element to turn HTML string into elements
-              let proxyElem = document.createElement("div");
-
-              infScroll.on("load", function (body) {               
-                  let content = generateHTML(body.data.posts);
-                  // convert HTML string into elements
-                  proxyElem.innerHTML = content;
-                  // append item elements
-                  containerPost.append( ...proxyElem.children );
-              });
-
-              // load initial page
-              infScroll.loadNextPage();
-              
-            })()
-
-
-            async function fetchTotalPages() {
-              try {     
-                  let url;
-
-                  if (category) {
-                      url = `http://localhost:8000/api/category/${category}/page/1`;
-                  } else if (search) {
-                      url = `http://localhost:8000/api/search/${search}/page/1`;
-                  } else {
-                    url = `http://localhost:8000/api/page/1`;
-                  }
-
-                  const response = await fetch(url);
-                  const result = await response.json();
-                  
-                  if (result.code == 200) {
-                    return result.data.totalpages;
-                  } else {
-                    return 0;
-                  }
-              } catch (error) {
-                  console.error("Failed to fetch total pages:", error);
-              }
+                } catch (error) {
+                    loader.style.display = "none";
+                    console.error('Error:', error);
+                    return [];
+                }
             }
-           
+
+            let card = document.createElement('div');
+
+            function renderPosts(posts) {
+                let content = generateCard(posts);
+                card.innerHTML = content;
+                containerPost.append( ...card.children );
+            }
 
             function formatDate(date) {
               const options = { year: 'numeric', month: 'long', day: 'numeric' };
               return new Intl.DateTimeFormat('id-ID', options).format(new Date(date));
             }
    
-            // make html code
-            function generateHTML(data) {
+            // make card html
+            function generateCard(data) {
               let content = ``;
               data.forEach(function (data) {
                 content += `<div class="mb-4 col-11 col-sm-5 col-md-5 col-lg-4 mx-auto">
@@ -241,7 +222,44 @@
               
               return content;
             }
-            
+
+            async function handleScroll() {
+                if (isFetching) return;
+
+                const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+                const buffer = 50; // Buffer threshold (200px sebelum akhir halaman)
+
+                if (scrollTop + clientHeight >= scrollHeight - buffer) {
+                    isFetching = true;
+                    const posts = await fetchPosts(currentPage);
+                    loader.style.display = "none";
+                    if (posts.length > 0) {
+                        renderPosts(posts);
+                        currentPage++;
+                        isFetching = false;
+                    } else {
+                        console.log('No more data.');
+                    }
+                }
+            }
+
+            window.addEventListener('scroll', handleScroll);
+
+            async function initInfiniteScroll() {
+                const posts = await fetchPosts(currentPage);
+                loader.style.display = "none";
+                if (posts.length > 0) {
+                    renderPosts(posts);
+                    currentPage++;
+                } else {
+                    console.log('No data found on first page.');
+                }
+            }
+
+            // start infinite scroll fist
+            initInfiniteScroll();
+
+
             function searchPath() {
                 let searchValue = document.getElementById("search-input").value;
                 if(searchValue == ""){
@@ -254,8 +272,7 @@
               event.preventDefault();
               window.location.href = searchPath();
             });
-   
-            
+          
   </script>
 
 

@@ -66,7 +66,7 @@
                         </svg>
                         <?= date("d M Y", strtotime($model["post"]["date"])); ?>
                       </button>
-                      <button type="button" class="btn btn-sm">
+                      <button type="button" class="btn btn-sm" onclick="scrollToCommentSection()">
                         <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
                           stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
                           stroke-linejoin="round">
@@ -76,7 +76,8 @@
                           <line x1="8" y1="12" x2="8" y2="12.01" />
                           <line x1="16" y1="12" x2="16" y2="12.01" />
                         </svg>
-                        Comment
+                        <?php echo $model["totalComments"]; ?>
+                        Komentar
                       </button>
                     </div>
                   </div>
@@ -132,6 +133,9 @@
               <h2 class="page-title">
                 Komentar
               </h2>
+
+              <div id="last-comment"></div>
+
               <div class="mt-3 mx-auto col-11 col-lg-8 col-xl-10 d-flex flex-column">
                 <div class="card-body scrollable" style="height: 25rem">
                   <div class="chat">
@@ -300,7 +304,7 @@
                               alertify.success('Komen ditambahkan');  
                               setTimeout(() => {
                                 location.reload();
-                                scrollToSection();
+                                scrollToCommentSection();
                               }, 500)
                           }             
                         } catch (error) {
@@ -341,7 +345,7 @@
                             alertify.success('Komen dihapus');
                             setTimeout(() => {
                               location.reload();
-                              scrollToSection();
+                              scrollToCommentSection();
                             }, 500)
                             console.log(response);
                         } else {
@@ -355,7 +359,7 @@
                 xhr.send(formData);
             }
             
-            function scrollToSection() {
+            function scrollToCommentSection() {
               anchorComment.scrollIntoView();
             }
             

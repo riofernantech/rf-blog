@@ -97,6 +97,7 @@ class HomeController
       $data["user"] = $this->sessionService->current();
       $data["post"] = $this->postService->showByIdAndSlug($post_id, $post_slug);
       $data["comments"] = $this->commentService->showByPost($data["post"]["id"]);
+      $data["totalComments"] = count($data["comments"]);
       View::render("public/posts/header", $data);
       View::render("public/posts/show", $data);
     } catch (ValidationException $exception) {
