@@ -35,7 +35,7 @@
                 <div class="card-body">
                   <div class="mb-3">
                     <label class="form-label">Judul</label>
-                    <input id="title" type="text" class="form-control" placeholder="Judul postingan" value="<?= $model["post"]->title; ?>" required>
+                    <input id="title-post" type="text" class="form-control" placeholder="Judul postingan" value="<?= $model["post"]->title; ?>" required>
                     <input id="post-status" type="hidden" name="status" value="<?= $model["post"]->status; ?>">
                     <input id="post-id" type="hidden" name="id" value="<?= $model["post"]->id; ?>">
                   </div>
@@ -178,7 +178,7 @@
        
         // Ambil data dari input
         let idValue = document.getElementById("post-id").value;
-        let titleValue = document.getElementById("title").value;
+        let titleValue = document.getElementById("title-post").value;
         let statusValue = document.getElementById("post-status").value;
         let thumbnailValue = document.getElementById("thumbnail");
         let categoryValue = document.querySelector(".category_id").value;

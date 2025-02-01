@@ -35,8 +35,8 @@ class PostAddRequest
             throw new ValidationException("Judul tidak boleh kosong");
         }
 
-        if (strlen($title) > 150) {
-            throw new ValidationException("Judul maksimal 150 karakter");
+        if (strlen($title) > 100) {
+            throw new ValidationException("Judul maksimal 100 karakter");
         }
 
         $this->title = $title;

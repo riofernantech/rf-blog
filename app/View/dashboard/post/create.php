@@ -35,7 +35,7 @@
                 <div class="card-body">
                   <div class="mb-3">
                     <label class="form-label">Judul</label>
-                    <input id="title" type="text" class="form-control" placeholder="Judul postingan" required>
+                    <input id="title-post" type="text" class="form-control" placeholder="Judul postingan" required>
                   </div>
                   <div class="mb-3">
                     <label class="form-label">Pilih Kategori</label>
@@ -176,7 +176,7 @@
         alertify.set('notifier','position', 'top-center');
        
         // Ambil data dari input
-        let titleValue = document.getElementById("title").value;
+        let titleValue = document.getElementById("title-post").value;
         let statusValue = status;
         let thumbnailValue = document.getElementById("thumbnail");
         let categoryValue = document.querySelector(".category_id").value;
@@ -200,7 +200,7 @@
             if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200 ) {
                 // Permintaan Ajax selesai, tanggapi respons dari server
                 let response = JSON.parse(xhr.responseText);
-                if ( response.code == 200  ) {
+                if ( response.code == 201  ) {
                   document.getElementById("loader").style.display = "none";
                   alertify.success('Post ditambahkan');  
                   console.log(response);
