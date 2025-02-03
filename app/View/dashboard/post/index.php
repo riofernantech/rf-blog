@@ -62,7 +62,7 @@
                             </div>
                           </td>
                           <td class="text-secondary" data-label="Role">
-                            <?= $post["date"]; ?>
+                            <?= date("d M Y", strtotime($post["created_at"])); ?>
                           </td>
                           <td>
                             <div class="dropdown">

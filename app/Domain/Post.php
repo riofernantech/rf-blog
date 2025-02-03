@@ -5,7 +5,8 @@ namespace App\Domain;
 class Post
 {
   public int $id;
-  public string $date;
+  public string $created_at;
+  public string $updated_at;
   public string $title;
   public int $status;
   public string $body;

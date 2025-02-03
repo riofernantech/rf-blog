@@ -25,7 +25,7 @@ class PostRepository
   public function findAllWithPagination(int $limit, int $offset): ?array
   {
       $statement = $this->connection->prepare("
-        SELECT posts.id, posts.date, posts.title, posts.status, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
+        SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
         FROM posts 
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
@@ -67,7 +67,7 @@ class PostRepository
   public function findByCategoryWithPagination(string $category, int $limit, int $offset): ?array
   {
       $statement = $this->connection->prepare("
-        SELECT posts.id, posts.date, posts.title, posts.status, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
+        SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
         FROM posts 
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
@@ -118,7 +118,7 @@ class PostRepository
   public function findBySearchWithPagination(string $search, int $limit, int $offset): ?array
   {
       $statement = $this->connection->prepare("
-        SELECT posts.id, posts.date, posts.title, posts.status, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
+        SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
         FROM posts 
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
@@ -160,7 +160,7 @@ class PostRepository
   public function findByUserIdWithPagination(int $user_id, string $status, int $limit, int $offset): ?array
   {
     $statement = $this->connection->prepare("
-      SELECT posts.id, posts.date, posts.title, posts.status, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name 
+      SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name 
       FROM posts
       JOIN category ON posts.category_id = category.id 
       WHERE posts.user_id = :user_id 
@@ -194,7 +194,8 @@ class PostRepository
       if ($row = $statement->fetch()) {
         $post = new Post();
         $post->id = $row['id'];
-        $post->date = $row['date'];
+        $post->created_at = $row['created_at'];
+        $post->updated_at = $row['updated_at'];
         $post->title = $row['title'];
         $post->status = $row['status'];
         $post->body = $row['body'];
@@ -213,7 +214,7 @@ class PostRepository
 
   public function findByIdAndSlug(int $id, string $slug, $relation = TRUE): ?array
   {
-    $statement = $this->connection->prepare("SELECT posts.id, posts.date, posts.title, posts.status, posts.body, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar FROM posts JOIN category ON posts.category_id = category.id JOIN users ON posts.user_id = users.id WHERE posts.id = ? AND slug LIKE ?");
+    $statement = $this->connection->prepare("SELECT posts.id, posts.created_at, posts.updated_at, posts.title, posts.status, posts.body, posts.thumbnail, posts.slug, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar FROM posts JOIN category ON posts.category_id = category.id JOIN users ON posts.user_id = users.id WHERE posts.id = ? AND slug LIKE ?");
     if ($relation == FALSE) {
       $statement = $this->connection->prepare("SELECT * FROM posts WHERE id = ? AND slug = ?");
     }
@@ -233,9 +234,10 @@ class PostRepository
   
   public function save(Post $post): Post
   {
-    $statement = $this->connection->prepare("INSERT INTO posts(date, title, status, body, thumbnail, slug, category_id, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    $statement = $this->connection->prepare("INSERT INTO posts(created_at, updated_at, title, status, body, thumbnail, slug, category_id, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
     $statement->execute([
-      $post->date, 
+      $post->created_at, 
+      $post->updated_at, 
       $post->title, 
       $post->status, 
       $post->body, 
@@ -250,9 +252,10 @@ class PostRepository
   public function update(Post $post): Post 
   {
     try {
-        $statement = $this->connection->prepare("UPDATE posts SET date = ?, title = ?, status = ?, body = ?, thumbnail = ?, slug = ?, category_id = ? WHERE posts.id = ? AND posts.user_id = ?");
+        $statement = $this->connection->prepare("UPDATE posts SET created_at = ?, updated_at = ?, title = ?, status = ?, body = ?, thumbnail = ?, slug = ?, category_id = ? WHERE posts.id = ? AND posts.user_id = ?");
         $statement->execute([
-          $post->date, 
+          $post->created_at, 
+          $post->updated_at, 
           $post->title, 
           $post->status, 
           $post->body, 

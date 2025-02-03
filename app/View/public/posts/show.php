@@ -34,7 +34,28 @@
               </div>
               <div class="card mb-3">
                 <div class="card-body">
-                  <span class="badge bg-blue-lt mb-1">
+
+                  <?php if ($model["post"]["updated_at"] != $model["post"]["created_at"]) : ?>
+
+                    <span class="badge bg-pink-lt mb-1">
+                      <svg style="height: 12px" xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
+                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M11 3l9 9a1.5 1.5 0 0 1 0 2l-6 6a1.5 1.5 0 0 1 -2 0l-9 -9v-4a4 4 0 0 1 4 -4h4" />
+                        <circle cx="9" cy="9" r="2" />
+                      </svg>
+                      <?= "diupdate " . date("d M Y", strtotime($model["post"]["updated_at"])); ?>
+                    </span>
+
+                  <?php endif; ?>
+
+
+                  <h1 class="text-capitalize mb-2">
+                    <?= $model["post"]["title"]; ?>
+                  </h1>
+
+                  <span class="badge bg-blue-lt mb-3">
                     <svg style="height: 12px" xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
                       viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
                       stroke-linejoin="round">
@@ -44,43 +65,39 @@
                     </svg>
                     <?= $model["post"]["category_name"]; ?>
                   </span>
-                  <h1 class="text-capitalize mb-3">
-                    <?= $model["post"]["title"]; ?>
-                  </h1>
-                  <div class="post-meta">
-                    <div>
+
+                  <span class="badge bg-blue-lt mb-3">
+                    <svg style="height: 12px" xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M11 3l9 9a1.5 1.5 0 0 1 0 2l-6 6a1.5 1.5 0 0 1 -2 0l-9 -9v-4a4 4 0 0 1 4 -4h4" />
+                      <circle cx="9" cy="9" r="2" />
+                    </svg>
+                    <?php echo $model["totalComments"]; ?>
+                    Komentar
+                  </span>
+
+                  <div class="post-meta d-flex">
+
+                    <div class="post-meta-1 col-8 d-flex gap-2">
                       <a href="#" class="btn btn-sm border-0 gap-2">
-                        <img src="/assets/image/avatar/<?= $model["post"]["user_avatar"]; ?>" alt="" width="30px" class="rounded-5" />
-                        <span><?= $model["post"]["user_name"]; ?></span>
+                        <img src="/assets/image/avatar/<?= $model["post"]["user_avatar"]; ?>" alt="" width="40px" class="rounded-5" />
                       </a>
-                      <button type="button" class="btn btn-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                          stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
-                          stroke-linejoin="round">
-                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                          <rect x="4" y="5" width="16" height="16" rx="2" />
-                          <line x1="16" y1="3" x2="16" y2="7" />
-                          <line x1="8" y1="3" x2="8" y2="7" />
-                          <line x1="4" y1="11" x2="20" y2="11" />
-                          <rect x="8" y="15" width="2" height="2" />
-                        </svg>
-                        <?= date("d M Y", strtotime($model["post"]["date"])); ?>
-                      </button>
-                      <button type="button" class="btn btn-sm" onclick="scrollToCommentSection()">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                          stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
-                          stroke-linejoin="round">
-                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                          <path d="M3 20l1.3 -3.9a9 8 0 1 1 3.4 2.9l-4.7 1" />
-                          <line x1="12" y1="12" x2="12" y2="12.01" />
-                          <line x1="8" y1="12" x2="8" y2="12.01" />
-                          <line x1="16" y1="12" x2="16" y2="12.01" />
-                        </svg>
-                        <?php echo $model["totalComments"]; ?>
-                        Komentar
-                      </button>
+                      <div class="post-meta-1-2 d-flex flex-column" style="font-weight:bold;">
+                        <span><?= $model["post"]["user_name"]; ?></span>
+                        <div style="font-size:11px;">
+                          <?= "Diterbitkan : " . date("d M Y", strtotime($model["post"]["created_at"])); ?>
+                        </div>
+                      </div> 
                     </div>
+
+                    <div class="post-meta-2 col-4">
+
+                    </div>
+
                   </div>
+
                   <hr class="my-3" />
                   <img src="/assets/image/thumbnail/<?= $model["post"]["thumbnail"]; ?>" class="img-fluid mb-2" />
 

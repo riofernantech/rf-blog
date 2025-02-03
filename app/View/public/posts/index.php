@@ -206,7 +206,7 @@
                     </div>
                     <div>
                       <div class=" text-muted">
-                        <div>${formatDate(data.date)}</div>
+                        <div>${formatDate(data.created_at)}</div>
                       </div>
                     </div>
                     <!-- <div class="ml-auto">

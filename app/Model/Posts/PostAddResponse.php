@@ -18,7 +18,8 @@ class PostAddResponse
         return [
             "title" => $this->Post->title,
             "slug" => $this->Post->slug,
-            "date" => $this->Post->date,
+            "created_at" => $this->Post->created_at,
+            "updated_at" => $this->Post->updated_at,
             "status" => $this->Post->status,      
             "body" => $this->Post->body,    
             "thumbnail" => $this->Post->thumbnail,      

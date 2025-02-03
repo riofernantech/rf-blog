@@ -57,14 +57,6 @@ class PostService
     }
   }
   
-  // public function countTotalPages(int $limit)
-  // {
-  //   $totalPosts = $this->postRepository->getTotalPosts();
-  //   $totalPages = ceil($totalPosts / $limit);
-    
-  //   return $totalPages;
-  // }
-  
   public function showByCategoryWithPagination(string $category, int $page, int $limit): PostShowByCategoryResponse
   {
     $offset = ($page - 1) * $limit;
@@ -92,14 +84,6 @@ class PostService
     }
   }
   
-  // public function countTotalPagesCategory(string $category, int $limit)
-  // {
-  //   $totalPosts = $this->postRepository->getTotalPostsCategory($category);
-  //   $totalPages = ceil($totalPosts / $limit);
-    
-  //   return $totalPages;
-  // }
-  
   public function showBySearchWithPagination(string $search, int $page, int $limit): PostShowBySearchResponse
   {
     $offset = ($page - 1) * $limit;
@@ -125,14 +109,6 @@ class PostService
       throw $e;
     }
   }
-  
-  // public function countTotalPagesSearch(string $search, int $limit)
-  // {
-  //   $totalPosts = $this->postRepository->getTotalPostsSearch($search);
-  //   $totalPages = ceil($totalPosts / $limit);
-    
-  //   return $totalPages;
-  // }
   
   public function showByUserWithPagination(int $user_id, int $status, int $page, int $limit): PostShowByUserResponse
   {
@@ -212,7 +188,8 @@ class PostService
       Database::beginTransaction();
       
       $post = new Post();
-      $post->date = date("Y-m-d");
+      $post->created_at = date("Y-m-d H:i:s");
+      $post->updated_at = date("Y-m-d H:i:s");
       $post->title = $request->title;
       $post->status = $request->status;
       $post->body = $request->body;
@@ -257,7 +234,7 @@ class PostService
         $post->thumbnail = Helper::generateImageName($request->thumbnail, "thumbnail");
       }
       
-      $post->date = date("Y-m-d");
+      $post->updated_at = date("Y-m-d H:i:s");
       $post->title = $request->title;
       $post->status = $request->status;
       $post->body = $request->body;
