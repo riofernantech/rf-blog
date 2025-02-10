@@ -1,4 +1,4 @@
-  <div class="page-wrapper">
+    <div class="page-wrapper">
       <!-- Page header -->
       <div class="page-header d-print-none">
         <div class="container-xl">
@@ -83,59 +83,47 @@
           </div>
         </div>
       </div>
+      <footer class="footer footer-transparent d-print-none">
+        <div class="container-xl">
+          <div class="row text-center align-items-center flex-row-reverse">
+            <div class="col-lg-auto ms-lg-auto">
+              <ul class="list-inline list-inline-dots mb-0">
+                <li class="list-inline-item">
+                  <a href="https://tabler.io/docs" target="_blank" class="link-secondary" rel="noopener">
+                   <span style="height:25px;" class="social social-app-facebook"></span>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="./license.html" class="link-secondary">
+                   <span style="height:25px;" class="social social-app-instagram"></span>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://github.com/tabler/tabler" target="_blank" class="link-secondary" rel="noopener">
+                   <span style="height:25px;" class="social social-app-github"></span>
+                  </a>
+                </li>
+                <!-- <li class="list-inline-item">
+                  <a href="https://github.com/sponsors/codecalm" target="_blank" class="link-secondary" rel="noopener">
+                    riofernando.my.id
+                  </a>
+                </li> -->
+              </ul>
+            </div>
+            <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+              <ul class="list-inline list-inline-dots mb-0">
+                <li class="list-inline-item">
+                  Copyright &copy; 2023
+                  <a href="." class="link-secondary">RFBlog</a>.
+                  All rights reserved.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   </div>
-  
-  <!-- Remove the container if you want to extend the Footer to full width. -->
-<div class="my-5" style="background-color:#262626;">
-
-<div class="text-lg-start text-white col-12">
-  <!-- Grid container -->
-  <div class="container p-4">
-    <!--Grid row-->
-    <div class="row mt-4">
-      <!--Grid column-->
-      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
-        <h5 class="text-uppercase">Tentang</h5>
-        <p>Situs yang membahas tentang pengetahuan dunia website yang meliputi informasi umum, source code, programming, WordPress dan lain sebagainya yang bisa Anda nikmati secara gratis.</p>
-      </div>
-      <!--Grid column-->
-
-      <!--Grid column-->
-      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
-        <h5 class="text-uppercase">Connect</h5>
-
-        <ul class="list-unstyled">
-          <li>
-            <a href="#!" class="text-white"><i class="fas fa-shipping-fast fa-fw fa-sm me-2"></i>Supply</a>
-          </li>
-          <li>
-            <a href="#!" class="text-white"><i class="fas fa-backspace fa-fw fa-sm me-2"></i>Returns</a>
-          </li>
-          <li>
-            <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Regulations</a>
-          </li>
-          <li>
-            <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Privacy policy</a>
-          </li>
-        </ul>
-      </div>
-      <!--Grid column-->
-    </div>
-    <!--Grid row-->
-  </div>
-  <!-- Grid container -->
-
-  <!-- Copyright -->
-  <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
-    © 2024 Copyright:
-    <a class="text-white" href="https://mdbootstrap.com/">RioFernando</a>
-  </div>
-  <!-- Copyright -->
-</div>
-
-</div>
-<!-- End of .container -->
    
   <!-- Tabler Core -->
   <script src="/assets/js/tabler.min.js?1692870487" defer></script>

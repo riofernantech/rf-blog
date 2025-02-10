@@ -15,6 +15,7 @@
   <!-- <link href="/assets/highlight/styles/default.css" rel="stylesheet" /> -->
   <link href="/assets/css/prism.css" rel="stylesheet" />
   
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/css/tabler-socials.min.css">
 
   <style>
     @import url('https://rsms.me/inter/inter.css');
@@ -44,7 +45,7 @@
           </a>
         </h1>
         <div class="navbar-nav flex-row order-md-last">
-          <div class="d-none d-md-flex">
+          <div class="d-flex">
             <a href="?theme=dark" class="nav-link px-0 hide-theme-dark" title="Enable dark mode"
               data-bs-toggle="tooltip" data-bs-placement="bottom">
               <!-- Download SVG icon from http://tabler-icons.io/i/moon -->

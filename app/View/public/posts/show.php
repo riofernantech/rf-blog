@@ -4,7 +4,7 @@
       <div class="content">
         <div class="container-xl">
           <div class="row row-cards">
-            <div class="col-lg-8 mx-auto">
+            <div class="col-lg-8 col-md-9 mx-auto">
               <div class="card mb-2">
                 <div class="card-body">
                   <ol class="breadcrumb breadcrumb-arrows" aria-label="breadcrumbs">
@@ -45,7 +45,7 @@
                         <path d="M11 3l9 9a1.5 1.5 0 0 1 0 2l-6 6a1.5 1.5 0 0 1 -2 0l-9 -9v-4a4 4 0 0 1 4 -4h4" />
                         <circle cx="9" cy="9" r="2" />
                       </svg>
-                      <?= "diupdate " . date("d M Y", strtotime($model["post"]["updated_at"])); ?>
+                      <?= "Diupdate " . date("d M Y", strtotime($model["post"]["updated_at"])); ?>
                     </span>
 
                   <?php endif; ?>
@@ -92,64 +92,75 @@
                       </div> 
                     </div>
 
-                    <div class="post-meta-2 col-4">
-
+                    <div class="post-meta-2 col-4 d-flex justify-content-end">
+                      <button style="font-size:13px;" type="button" class="my-auto btn bg-dark text-white px-2 py-1 rounded-5 d-flex gap-1" data-bs-toggle="modal" data-bs-target="#myModel" id="shareBtn" data-bs-placement="top" title="Click Me!" >
+                        <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g id="Communication / Share_iOS_Export">
+                          <path id="Vector" d="M9 6L12 3M12 3L15 6M12 3V13M7.00023 10C6.06835 10 5.60241 10 5.23486 10.1522C4.74481 10.3552 4.35523 10.7448 4.15224 11.2349C4 11.6024 4 12.0681 4 13V17.8C4 18.9201 4 19.4798 4.21799 19.9076C4.40973 20.2839 4.71547 20.5905 5.0918 20.7822C5.5192 21 6.07899 21 7.19691 21H16.8036C17.9215 21 18.4805 21 18.9079 20.7822C19.2842 20.5905 19.5905 20.2839 19.7822 19.9076C20 19.4802 20 18.921 20 17.8031V13C20 12.0681 19.9999 11.6024 19.8477 11.2349C19.6447 10.7448 19.2554 10.3552 18.7654 10.1522C18.3978 10 17.9319 10 17 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </g>
+                        </svg> Bagikan
+                      </button>
                     </div>
 
                   </div>
 
                   <hr class="my-3" />
-                  <img src="/assets/image/thumbnail/<?= $model["post"]["thumbnail"]; ?>" class="img-fluid mb-2" />
+                  <img style="width:100%;" src="/assets/image/thumbnail/<?= $model["post"]["thumbnail"]; ?>" class="img-fluid mb-2 rounded-4" />
 
                   <div class="markdown">
                     <?= $model["post"]["body"]; ?>
                   </div>
                 </div>
-                <div class="card-footer">
-                  <button class="btn btn-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                      stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <circle cx="6" cy="12" r="3" />
-                      <circle cx="18" cy="6" r="3" />
-                      <circle cx="18" cy="18" r="3" />
-                      <line x1="8.7" y1="10.7" x2="15.3" y2="7.3" />
-                      <line x1="8.7" y1="13.3" x2="15.3" y2="16.7" />
-                    </svg>
-                    Share
-                  </button>
-                  <a href="#" class="btn btn-facebook btn-sm" aria-label="Button">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                      stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
-                    </svg>
-                    Facebook
-                  </a>
-                  <a href="#" class="btn btn-instagram btn-sm" aria-label="Button">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                      stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path
-                        d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
-                    </svg>
-                    Instagram
-                  </a>
-                  <a href="#" class="btn btn-green btn-sm" aria-label="Button">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                      stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <rect x="3" y="5" width="18" height="14" rx="4" />
-                      <path d="M10 9l5 3l-5 3z" />
-                    </svg>
-                    Whatsapp
-                  </a>
+
+                <!-- Modal -->
+                <div class="modal fade" id="myModel" tabindex="-1" aria-labelledby="myModelLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="myModelLabel">Bagikan</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Bagikan tautan melalui</p>
+                                <div class="d-flex align-items-center icons">                
+                                    <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                                        <span class="fab fa-facebook-f"></span>
+                                    </a>                
+                                    <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                                        <span class="fab fa-twitter"></span>
+                                    </a>                
+                                    <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                                        <span class="fab fa-instagram"></span>
+                                    </a>                
+                                    <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                                        <span class="fab fa-whatsapp"></span>
+                                    </a>                
+                                    <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                                        <span class="fab fa-telegram-plane"></span>
+                                    </a>
+                                </div>
+                                <p>Atau salin tautan</p>
+                                <div class="share-field field d-flex align-items-center justify-content-between">
+                                    <span class="fas fa-link text-center"></span>
+                                    <input id="share-input" type="text" value="some.com/share">
+                                    <button>Salin</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+
+                <div class="card-footer d-flex gap-2">
+                  <h2 class="page-title">
+                    <?php echo $model["totalComments"]; ?>
+                  </h2>
+                  <h2 class="page-title">
+                    Komentar
+                  </h2>
                 </div>
               </div>
 
-              <h2 class="page-title">
-                Komentar
-              </h2>
 
               <div id="last-comment"></div>
 
@@ -165,22 +176,22 @@
                           <div class="col col-lg-6">
                             <div class="chat-bubble chat-bubble-me">
                               <div class="chat-bubble-title">
-                                <div class="row">
-                                  <div class="col chat-bubble-author"><?= $comment["user_name"]; ?></div>
-                                  <div class="col-auto chat-bubble-date"><?= $comment["date"]; ?></div>
+                                <div class="row d-flex">
+                                  <div class="col-6 chat-bubble-author"><?= $comment["user_name"]; ?></div>
+                                  <!-- delete comment -->
+                                  <div class="col-6 dropdown d-flex justify-content-end">
+                                    <a class="btn p-1" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                      <svg width="20px" height="20px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="#000000" class="bi bi-three-dots-vertical">
+                                        <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+                                      </svg>
+                                    </a>
+                                    <ul class="dropdown-menu"><li><button class="dropdown-item" onclick="deleteComment(<?= $comment["id"] ?>)">Hapus</button></li></ul>
+                                  </div>
                                 </div>
+                                <div style="font-size:12px;" class="col-auto chat-bubble-date"><?= date("d M Y", strtotime($comment["date"])); ?></div>
                               </div>
                               <div class="chat-bubble-body">
                                 <p><?= $comment["body"]; ?></p>
-                              </div>
-                              <!-- delete comment -->
-                              <div class="dropdown d-flex justify-content-end">
-                                <a class="btn p-1" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                  <svg width="20px" height="20px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="#000000" class="bi bi-three-dots-vertical">
-                                    <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
-                                  </svg>
-                                </a>
-                                <ul class="dropdown-menu"><li><button class="dropdown-item" onclick="deleteComment(<?= $comment["id"] ?>)">Hapus</button></li></ul>
                               </div>
                             </div>
                           </div>
@@ -198,8 +209,8 @@
                                 <div class="chat-bubble-title">
                                   <div class="row">
                                     <div class="col chat-bubble-author"><?= $comment["user_name"]; ?></div>
-                                    <div class="col-auto chat-bubble-date"><?= $comment["date"]; ?></div>
                                   </div>
+                                  <div style="font-size:12px;" class="col-auto chat-bubble-date"><?= date("d M Y", strtotime($comment["date"])); ?></div>
                                 </div>
                                 <div class="chat-bubble-body">
                                   <p><?= $comment["body"]; ?></p>
@@ -235,56 +246,45 @@
     </div>
   </div>
 
-<!-- Remove the container if you want to extend the Footer to full width. -->
-<div class="my-5" style="background-color:#262626;">
-
-  <div class="text-lg-start text-white col-12">
-    <!-- Grid container -->
-    <div class="container p-4">
-      <!--Grid row-->
-      <div class="row mt-4">
-        <!--Grid column-->
-        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
-          <h5 class="text-uppercase">Tentang</h5>
-          <p>Situs yang membahas tentang pengetahuan dunia website yang meliputi informasi umum, source code, programming, WordPress dan lain sebagainya yang bisa Anda nikmati secara gratis.</p>
+  <footer class="footer footer-transparent d-print-none">
+        <div class="container-xl">
+          <div class="row text-center align-items-center flex-row-reverse">
+            <div class="col-lg-auto ms-lg-auto">
+              <ul class="list-inline list-inline-dots mb-0">
+                <li class="list-inline-item">
+                  <a href="https://tabler.io/docs" target="_blank" class="link-secondary" rel="noopener">
+                   <span style="height:25px;" class="social social-app-facebook"></span>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="./license.html" class="link-secondary">
+                   <span style="height:25px;" class="social social-app-instagram"></span>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://github.com/tabler/tabler" target="_blank" class="link-secondary" rel="noopener">
+                   <span style="height:25px;" class="social social-app-github"></span>
+                  </a>
+                </li>
+                <!-- <li class="list-inline-item">
+                  <a href="https://github.com/sponsors/codecalm" target="_blank" class="link-secondary" rel="noopener">
+                    riofernando.my.id
+                  </a>
+                </li> -->
+              </ul>
+            </div>
+            <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+              <ul class="list-inline list-inline-dots mb-0">
+                <li class="list-inline-item">
+                  Copyright &copy; 2023
+                  <a href="." class="link-secondary">RFBlog</a>.
+                  All rights reserved.
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <!--Grid column-->
-
-        <!--Grid column-->
-        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
-          <h5 class="text-uppercase">Connect</h5>
-
-          <ul class="list-unstyled">
-            <li>
-              <a href="#!" class="text-white"><i class="fas fa-shipping-fast fa-fw fa-sm me-2"></i>Supply</a>
-            </li>
-            <li>
-              <a href="#!" class="text-white"><i class="fas fa-backspace fa-fw fa-sm me-2"></i>Returns</a>
-            </li>
-            <li>
-              <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Regulations</a>
-            </li>
-            <li>
-              <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Privacy policy</a>
-            </li>
-          </ul>
-        </div>
-        <!--Grid column-->
-      </div>
-      <!--Grid row-->
-    </div>
-    <!-- Grid container -->
-
-    <!-- Copyright -->
-    <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
-      © 2024 Copyright:
-      <a class="text-white" href="https://mdbootstrap.com/">RioFernando</a>
-    </div>
-    <!-- Copyright -->
-  </div>
-
-</div>
-<!-- End of .container -->
+      </footer>
  
   <!-- Tabler Core -->
   <!-- <script src="/assets/highlight/highlight.min.js"></script> -->
@@ -323,7 +323,9 @@
                                 location.reload();
                                 scrollToCommentSection();
                               }, 500)
-                          }             
+                          } else {
+                            alertify.error(response["data"]);
+                          }         
                         } catch (error) {
                           alertify.error('login untuk komen');
                           setTimeout(() => {
@@ -381,6 +383,27 @@
             }
             
   </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded',function(e){
+            let field = document.querySelector('.share-field');
+            let input = document.getElementById('share-input');
+            let copyBtn = document.querySelector('.share-field button');
+
+            copyBtn.onclick = () =>{
+                input.select();
+                if(document.execCommand("copy")){
+                    field.classList.add('active');
+                    copyBtn.innerText = 'Disalin';
+                    setTimeout(()=>{
+                        field.classList.remove('active');
+                        copyBtn.innerText = 'Salin';
+                    },3500)
+                }
+            }
+        })
+  </script>
+
 </body>
 
 </html>

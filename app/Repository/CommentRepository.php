@@ -136,5 +136,16 @@ class CommentRepository
     }
   }
 
+  public function deleteByPostId(int $post_id): ?bool
+  {
+    try {
+      $statement = $this->connection->prepare("DELETE FROM `comments` WHERE `post_id` = ? ");
+      $statement->execute([$post_id]);
+      return TRUE;
+    } catch (PDOException $e) {
+      return FALSE;
+    }
+  }
+
   
 }
