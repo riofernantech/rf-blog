@@ -12,7 +12,7 @@
                             <div class="mb-3">
                                 <div class="col-auto">
                                   <span class="avatar avatar-xl">
-                                    <img id="preview" src="/assets/image/avatar/default.svg" alt="" width="100%" height="100%">
+                                    <img id="preview" src="/assets/image/avatar/default.png" alt="avatar" width="100%" height="100%">
                                   </span>
                                 </div>
                                 <label class="form-label">Avatar</label>
@@ -114,7 +114,7 @@
                         // Permintaan Ajax selesai, tanggapi respons dari server
                         let response = JSON.parse(xhr.responseText);
                         
-                        if ( response.code == 200 ) {
+                        if ( response.code == 201 ) {
                             console.log(response);
                             alertify.success('Silahkan Login');
                             alertify.success('Berhasil Register');

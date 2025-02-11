@@ -18,15 +18,18 @@ use App\Model\Posts\PostDeleteRequest;
 use App\Model\Posts\PostDeleteResponse;
 use App\Exception\ValidationException;
 use App\Repository\PostRepository;
+use App\Repository\CommentRepository;
 use App\Helper\Helper;
 
 class PostService
 {
   private PostRepository $postRepository;
+  private CommentRepository $commentRepository;
 
-  public function __construct(PostRepository $postRepository)
+  public function __construct(PostRepository $postRepository, CommentRepository $commentRepository)
   {
     $this->postRepository = $postRepository;
+    $this->commentRepository = $commentRepository;
   }
   
   // ***
@@ -298,9 +301,9 @@ class PostService
         throw new ValidationException("Post tidak tersedia");
       }
       
-      $post->id = $request->id;
       $post->user_id = $request->user_id;
       
+      $this->commentRepository->deleteByPostId($post->id);
       $this->postRepository->deleteByIdAndUserId($post);
       
       Helper::deleteImage([

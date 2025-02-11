@@ -8,6 +8,7 @@ use App\Exception\ValidationException;
 use App\Repository\UserRepository;
 use App\Repository\SessionRepository;
 use App\Repository\PostRepository;
+use App\Repository\CommentRepository;
 use App\Repository\CategoryRepository;
 use App\Model\Posts\PostAddRequest;
 use App\Model\Posts\PostUpdateRequest;
@@ -30,12 +31,12 @@ class DashboardController
 
     $userRepository = new UserRepository($connection);
     $sessionRepository = new SessionRepository($connection);
-    $this->sessionService = new SessionService($sessionRepository, $userRepository);
-
     $postRepository = new PostRepository($connection);
-    $this->postService = new PostService($postRepository);
-    
+    $commentRepository = new CommentRepository($connection);
     $categoryRepository = new CategoryRepository($connection);
+    
+    $this->sessionService = new SessionService($sessionRepository, $userRepository);
+    $this->postService = new PostService($postRepository, $commentRepository);
     $this->categoryService = new CategoryService($categoryRepository);
     
     $this->dataPerPage = $_ENV["DATA_DASHBOARD_PER_PAGE"];

@@ -25,9 +25,9 @@ class UserController
     $connection = Database::getConnection();
    
     $userRepository = new UserRepository($connection);
-    $this->userService = new UserService($userRepository);
-    
     $sessionRepository = new SessionRepository($connection);
+    
+    $this->userService = new UserService($userRepository);
     $this->sessionService = new SessionService($sessionRepository, $userRepository);
     
   }

@@ -8,6 +8,7 @@ use App\Exception\ValidationException;
 use App\Repository\UserRepository;
 use App\Repository\SessionRepository;
 use App\Repository\PostRepository;
+use App\Repository\CommentRepository;
 use App\Model\Posts\PostAddRequest;
 use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostUpdateStatusRequest;
@@ -28,10 +29,11 @@ class PostController
 
     $userRepository = new UserRepository($connection);
     $sessionRepository = new SessionRepository($connection);
-    $this->sessionService = new SessionService($sessionRepository, $userRepository);
-
     $postRepository = new PostRepository($connection);
-    $this->postService = new PostService($postRepository);
+    $commentRepository = new CommentRepository($connection);
+    
+    $this->sessionService = new SessionService($sessionRepository, $userRepository);
+    $this->postService = new PostService($postRepository, $commentRepository);
     
     $this->dataPerPage = $_ENV["DATA_PER_PAGE"];
   }

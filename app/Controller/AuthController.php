@@ -11,7 +11,6 @@ use App\Service\SessionService;
 
 class AuthController
 {
-  private UserService $userService;
   private SessionService $sessionService;
   
   public function __construct()
@@ -19,8 +18,6 @@ class AuthController
     $connection = Database::getConnection();
    
     $userRepository = new UserRepository($connection);
-    $this->userService = new UserService($userRepository);
-    
     $sessionRepository = new SessionRepository($connection);
     $this->sessionService = new SessionService($sessionRepository, $userRepository);
     

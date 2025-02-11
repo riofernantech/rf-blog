@@ -27,12 +27,11 @@ class HomeController
     
     $userRepository = new UserRepository($connection);
     $sessionRepository = new SessionRepository($connection);
-    $this->sessionService = new SessionService($sessionRepository, $userRepository);
-   
     $postRepository = new PostRepository($connection);
-    $this->postService = new PostService($postRepository);
-    
     $commentRepository = new CommentRepository($connection);
+    
+    $this->sessionService = new SessionService($sessionRepository, $userRepository);
+    $this->postService = new PostService($postRepository, $commentRepository);
     $this->commentService = new CommentService($commentRepository);
     
     $this->dataPerPage = $_ENV["DATA_PER_PAGE"];
