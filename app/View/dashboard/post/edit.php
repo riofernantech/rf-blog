@@ -51,6 +51,24 @@
                       <?php endforeach; ?>
                     </select>
                   </div>
+                  <div class="mb-3">
+                    <label class="form-label">Tag</label>
+                    <div class="markdown text-secondary">(opsional), kosongkan jika tidak ingin memberi tag</div>
+                    <div class="mt-3 col-6">
+                      <?php $tags = $model["post"]->tags; ?>
+                      <?php for ($i=0; $i < 3; $i++) : ?>
+
+                        <?php if (isset($tags[$i])): ?>
+                            <?php $value = $tags[$i]; ?>
+                        <?php else: ?>
+                            <?php $value = ""; ?>
+                        <?php endif; ?>
+
+                        <input type="text" class="form-control tag-post" placeholder="..." value="<?= $value; ?>">
+                      <?php endfor; ?>
+
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

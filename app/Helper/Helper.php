@@ -72,7 +72,8 @@ class Helper
   
   static function is_requestImageExist($request)
   {
-    if (isset($request["tmp_name"]) && is_uploaded_file($request['tmp_name'])) {
+    if (isset($request["tmp_name"]) && !is_array($request["tmp_name"])) {
+      if (is_uploaded_file($request['tmp_name'])) {
         $fileError = $request['error'];
         $fileSize = $request["size"];
     
@@ -86,6 +87,7 @@ class Helper
         if ($fileError == 0) {
           return true;
         }
+      }
         
     } else {
       return false;

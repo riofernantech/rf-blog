@@ -19,6 +19,7 @@ class PostUpdateResponse
             "id" => $this->Post->id,
             "title" => $this->Post->title,
             "slug" => $this->Post->slug,
+            "tags" => $this->Post->tags,
             "created_at" => $this->Post->created_at,
             "updated_at" => $this->Post->updated_at,
             "status" => $this->Post->status,      

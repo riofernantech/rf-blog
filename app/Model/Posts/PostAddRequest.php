@@ -11,6 +11,7 @@ class PostAddRequest
     public ?string $body = null;
     public ?int $status = null;
     public ?array $thumbnail = null;
+    public ?array $tags = [];
     public ?int $category_id = null;
     public ?int $user_id = null;
 
@@ -22,16 +23,21 @@ class PostAddRequest
         self::validateTitle($_POST['title'] ?? null);     
         self::validateBody($_POST['body'] ?? null);
         self::validateStatus($_POST['status'] ?? null);     
-        self::validateThumbnail($_FILES['thumbnail'] ?? null);     
         self::validateCategoryId($_POST['category_id'] ?? null);             
+        self::validateThumbnail($_FILES['thumbnail'] ?? null);     
+        self::validateTags($_POST['tags'] ?? null);     
     }
 
     /**
      * @throws ValidationException
      */
-    private function validateTitle(?string $title): void
+    private function validateTitle($title): void
     {
-        if (empty($title) || trim($title) === '') {
+        if (!is_string($title)) {
+            throw new ValidationException("Parameter judul tidak valid");
+        }
+        
+        if (is_null($title) || empty($title) || trim($title) === '') {
             throw new ValidationException("Judul tidak boleh kosong");
         }
 
@@ -42,9 +48,59 @@ class PostAddRequest
         $this->title = $title;
     }
 
-    private function validateBody(?string $body)
+    private function validateTags($tags): void
+    {   
+        if (is_null($tags)) {
+            $this->tags = $tags;
+            return;
+        }
+
+        if (!is_string($tags)) {
+            throw new ValidationException("Parameter tags tidak valid");
+        }
+
+        if (is_string($tags)) {
+            $tags = json_decode($tags, true);
+        }
+        
+        if (!is_array($tags)) {
+            throw new ValidationException("Tags harus berbentuk array");
+        }
+        
+        if (count($tags) > 3) {
+            throw new ValidationException("Tag maksimal tiga.");
+        }
+        
+        foreach ($tags as $tag) 
+        {
+            if (!is_string($tag) || is_numeric($tag)) {
+                throw new ValidationException("Setiap tag harus berupa string");
+            }
+            
+            if (in_array($tag, $this->tags)) {
+                throw new ValidationException("Tag tidak boleh duplikat");
+            }
+    
+            if (trim($tag) === '') {
+                throw new ValidationException("Tag tidak boleh hanya berisi spasi");
+            }
+    
+            if (strlen($tag) > 10) {
+                throw new ValidationException("Setiap tag maksimal 10 karakter");
+            }
+
+            array_push($this->tags, $tag);
+        }
+
+    }
+
+    private function validateBody($body)
     {
-        if (empty($body) || trim($body) === '') {
+        if (!is_string($body)) {
+            throw new ValidationException("Parameter body tidak valid");
+        }
+
+        if (is_null($body) || empty($body) || trim($body) === '') {
             throw new ValidationException("Konten tidak boleh kosong");
         }
         
@@ -52,9 +108,12 @@ class PostAddRequest
     }
 
     private function validateStatus($status)
-    {
-        
-        if ($status === null) {
+    {   
+        if (!is_string($status)) {
+            throw new ValidationException("Parameter status tidak valid");
+        }
+
+        if (is_null($status)) {
             throw new ValidationException("Status tidak boleh kosong");
         }
 
@@ -67,8 +126,11 @@ class PostAddRequest
     
     private function validateCategoryId($category_id)
     {
-       
-        if (empty($category_id) || trim($category_id) === '') {
+        if (!is_string($category_id)) {
+            throw new ValidationException("Parameter kategori tidak valid");
+        }
+
+        if (is_null($category_id) || empty($category_id) || trim($category_id) === '') {
             throw new ValidationException("Kategori tidak boleh kosong");
         }
         
@@ -79,10 +141,10 @@ class PostAddRequest
         $this->category_id = intval($category_id);
     }
 
-    private function validateThumbnail(?array $thumbnail)
+    private function validateThumbnail($thumbnail)
     {
-         // if thumb is send
-        if ( Helper::is_requestImageExist($thumbnail) && $thumbnail != null ) {
+        // if thumb is send
+        if ( Helper::is_requestImageExist($thumbnail) && !is_null($thumbnail) ) {
              $result = Helper::imageUploadValidation($thumbnail);
             if ($result["result"] == FALSE) {
                 throw new ValidationException($result["message"]);

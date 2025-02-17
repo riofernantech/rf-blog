@@ -12,6 +12,7 @@ class Post
   public string $body;
   public string $thumbnail;
   public string $slug;
+  public array $tags;
   public int $category_id;
   public int $user_id;
 }

@@ -66,17 +66,22 @@
                     <?= $model["post"]["category_name"]; ?>
                   </span>
 
-                  <span class="badge bg-blue-lt mb-3">
-                    <svg style="height: 12px" xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
-                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M11 3l9 9a1.5 1.5 0 0 1 0 2l-6 6a1.5 1.5 0 0 1 -2 0l-9 -9v-4a4 4 0 0 1 4 -4h4" />
-                      <circle cx="9" cy="9" r="2" />
-                    </svg>
-                    <?php echo $model["totalComments"]; ?>
-                    Komentar
-                  </span>
+                  <?php $tags = json_decode($model["post"]["tags"]) ; ?>
+                  <?php foreach ($tags as $tag) : ?>
+                  
+                    <span class="badge bg-green-lt mb-3">
+                      <svg style="height: 12px" xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
+                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M11 3l9 9a1.5 1.5 0 0 1 0 2l-6 6a1.5 1.5 0 0 1 -2 0l-9 -9v-4a4 4 0 0 1 4 -4h4" />
+                        <circle cx="9" cy="9" r="2" />
+                      </svg>
+                      <?= $tag; ?>
+                    </span>
+
+                  <?php endforeach; ?>
+
 
                   <div class="post-meta d-flex">
 

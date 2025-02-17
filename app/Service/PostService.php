@@ -198,6 +198,7 @@ class PostService
       $post->body = $request->body;
       $post->thumbnail = Helper::generateImageName($request->thumbnail, "thumbnail");
       $post->slug = Helper::generateSlug($request->title);
+      $post->tags = $request->tags ?? [];
       $post->category_id = $request->category_id;
       $post->user_id = $request->user_id;
       
@@ -236,6 +237,10 @@ class PostService
         ]);
         $post->thumbnail = Helper::generateImageName($request->thumbnail, "thumbnail");
       }
+
+      if ($request->tags) {
+         $post->tags = $request->tags;
+      }
       
       $post->updated_at = date("Y-m-d H:i:s");
       $post->title = $request->title;
@@ -243,7 +248,6 @@ class PostService
       $post->body = $request->body;
       $post->slug = Helper::generateSlug($post->title);
       $post->category_id = $request->category_id;
-      $post->user_id = $request->user_id;
      
       $this->postRepository->update($post);
       
@@ -300,8 +304,6 @@ class PostService
       if ($post == null) {
         throw new ValidationException("Post tidak tersedia");
       }
-      
-      $post->user_id = $request->user_id;
       
       $this->commentRepository->deleteByPostId($post->id);
       $this->postRepository->deleteByIdAndUserId($post);
