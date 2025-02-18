@@ -198,6 +198,11 @@
         let statusValue = document.getElementById("post-status").value;
         let thumbnailValue = document.getElementById("thumbnail");
         let categoryValue = document.querySelector(".category_id").value;
+        let tagsValue = handleTags();
+        if (!tagsValue) {
+          loader.style.display = "none";
+          return;
+        }
         
         // Ambil konten dari TinyMCE secara async
         let bodyContent = await new Promise(resolve => {
@@ -212,6 +217,7 @@
         formData.append("status", statusValue);
         formData.append("thumbnail", thumbnailValue.files[0]);
         formData.append("category_id", categoryValue);
+        formData.append("tags", JSON.stringify(tagsValue));
 
         // Kirim permintaan Ajax
         let xhr = new XMLHttpRequest();
@@ -238,6 +244,43 @@
         };
         xhr.send(formData);
     }
+
+    function handleTags(){
+      let tagsInput = document.querySelectorAll(".tag-post");
+      let tmpValue = [];
+      let result = [];
+
+      tagsInput.forEach(tag => {
+        tmpValue.push(tag.value.trim());
+      });
+
+      try {
+        tmpValue.forEach(value => {
+          if (value !== "") {
+            if (value.length > 10) {
+                throw new Error("Tag tidak boleh lebih dari 10 karakter!");
+            }
+            if (result.indexOf(value) !== -1) {
+                throw new Error("Tag tidak boleh duplikat!");  
+            }
+            if (isNumeric(value)) {
+                throw new Error("Tag tidak boleh hanya berisi angka");
+            }
+            
+            result.push(value);
+          }
+        });
+
+        return result;
+        
+      } catch (error) {
+        alertify.error(error.message);
+        return false;
+      }
+      
+    }
+
+    function isNumeric(value) { return /^-?\d+$/.test(value); }
   
 
   </script>
