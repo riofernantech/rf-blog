@@ -91,6 +91,84 @@ class CommentRepository
     
   }
 
+  public function findByUserPosts(int $user_id, int $limit, int $offset)
+  {
+    $statement = $this->connection->prepare(
+      "SELECT comments.id, comments.date, comments.body, comments.post_id, comments.user_id, 
+       users.name AS user_name, users.avatar AS user_avatar 
+       FROM comments 
+       JOIN users ON comments.user_id = users.id 
+       JOIN posts ON comments.post_id = posts.id 
+       WHERE posts.user_id = :user_id
+       LIMIT :limit
+       OFFSET :offset"
+    );
+
+    $statement->bindParam(':user_id', $user_id, $this->connection::PARAM_STR);
+    $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
+    $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
+    $statement->execute();
+    
+    try {
+      if ($comments = $statement->fetchAll($this->connection::FETCH_ASSOC)){
+        return $comments;
+      } else {
+        return null;
+      }
+    } catch (Exception $e) {
+      throw new Exception("Gagal ambil data" . $e->getMessage());
+    } finally {
+      $statement->closeCursor();
+    }
+
+  }
+
+  public function getTotalByUserPosts(int $user_id)
+  {
+    $statement = $this->connection->prepare(
+      "SELECT COUNT(*) as total 
+      FROM comments 
+      JOIN users ON comments.user_id = users.id 
+      JOIN posts ON comments.post_id = posts.id 
+      WHERE posts.user_id = ?");
+
+    $statement->execute([$user_id]);
+    
+    $result = $statement->fetch($this->connection::FETCH_ASSOC);
+    return (int)$result['total'];
+  }
+
+  public function findByUserPost(int $id, int $user_id): ?comment
+  {
+    $statement = $this->connection->prepare(
+      "SELECT comments.id, comments.date, comments.body, comments.post_id, comments.user_id
+       FROM comments
+       JOIN users ON comments.user_id = users.id 
+       JOIN posts ON comments.post_id = posts.id 
+       WHERE posts.user_id = :user_id AND comments.id = :id"
+    );
+
+    $statement->bindParam(':id', $id, $this->connection::PARAM_STR);
+    $statement->bindParam(':user_id', $user_id, $this->connection::PARAM_STR);
+    $statement->execute();
+
+    try {
+      if ($row = $statement->fetch()) {
+        $comment = new Comment();
+        $comment->id = $row["id"];
+        $comment->date = $row["date"];
+        $comment->body = $row["body"];
+        $comment->post_id = $row["post_id"];
+        $comment->user_id = $row["user_id"];
+        return $comment;
+      } else {
+        return null;
+      }
+    } finally {
+      $statement->closeCursor();
+    }
+  }
+
   public function findByIdAndUserId(int $id, int $user_id): ?Comment
   {
     $statement = $this->connection->prepare("SELECT `id`, `date`, `body`, `post_id`, `user_id` FROM `comments` WHERE `id` = ? AND comments.user_id = ?");

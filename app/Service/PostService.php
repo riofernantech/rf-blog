@@ -140,7 +140,7 @@ class PostService
     }
   }
   
-  public function countTotalUserPosts(string $user_id, string $status)
+  public function countTotalUserPosts(int $user_id, string $status)
   {
     return $this->postRepository->getTotalPostsUser($user_id, $status);
   }

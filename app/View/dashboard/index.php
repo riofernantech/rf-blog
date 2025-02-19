@@ -24,7 +24,7 @@
 
             <!-- v1 -->
             <div class="col-sm-6 col-lg-3">
-              <div class="card">
+              <div class="card" onclick="window.location.href = '<?= $baseUrl ?>/dashboard/post/page/1'">
                 <div class="card-body">
                   <div class="d-flex align-items-center">
                     <div class="subheader">Post</div>
@@ -60,12 +60,12 @@
               </div>
             </div>
             <div class="col-sm-6 col-lg-3">
-              <div class="card">
+              <div class="card" onclick="window.location.href = '<?= $baseUrl ?>/dashboard/comments/page/1'">
                 <div class="card-body">
                   <div class="d-flex align-items-center">
                     <div class="subheader">Comments</div>
                   </div>
-                  <div class="h1 mb-3">24</div>
+                  <div class="h1 mb-3"><?= $model["totalcomments"]; ?></div>
                   <div class="d-flex mb-2">
                     <div>Total Komentar</div>
                   </div>

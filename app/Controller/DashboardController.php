@@ -15,12 +15,14 @@ use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostDeleteRequest;
 use App\Service\SessionService;
 use App\Service\PostService;
+use App\Service\CommentService;
 use App\Service\CategoryService;
 
 class DashboardController
 {
   private SessionService $sessionService;
   private PostService $postService;
+  private CommentService $commentService;
   private CategoryService $categoryService;
   
   private $dataPerPage;
@@ -37,6 +39,7 @@ class DashboardController
     
     $this->sessionService = new SessionService($sessionRepository, $userRepository);
     $this->postService = new PostService($postRepository, $commentRepository);
+    $this->commentService = new CommentService($commentRepository);
     $this->categoryService = new CategoryService($categoryRepository);
     
     $this->dataPerPage = $_ENV["DATA_DASHBOARD_PER_PAGE"];
@@ -52,6 +55,7 @@ class DashboardController
     $data["user"] = $this->sessionService->current();
     $data["title"] = "Dashboard";
     $data["totalposts"] = $this->postService->countTotalUserPosts($data["user"]->id, $status);
+    $data["totalcomments"] = $this->commentService->countTotalbyUserPosts($data["user"]->id);
     
     View::render("dashboard/header", $data);
     View::render("dashboard/index", $data);
@@ -106,6 +110,33 @@ class DashboardController
       $data["error"] = $exception->getMessage();
       View::render("dashboard/header", $data);
       View::render("dashboard/post/draft", $data);
+    }
+  }
+
+  // ***
+  // view dashboard list comments
+  // ***
+  public function viewAllComments(int $page)
+  {
+    $limit = 10;
+    
+    try {
+      $data["page"] = $page;
+      $data["title"] = "Comments";
+      $data["user"] = $this->sessionService->current();
+      $result = $this->commentService->showByUserPosts($data["user"]->id, $page, $limit)->toArray();
+      $data["totalpages"] = $result["totalpages"];
+      $data["comments"] = $result["comments"];
+
+      View::render("dashboard/header", $data);
+      View::render("dashboard/comment/index", $data);
+    } catch (ValidationException $exception) {
+      $data["totalpages"] = 0;
+      $data["comments"] = null;
+      $data["error"] = $exception->getMessage();
+
+      View::render("dashboard/header", $data);
+      View::render("dashboard/comment/index", $data);
     }
   }
   

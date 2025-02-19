@@ -36,6 +36,7 @@ Router::get('/dashboard/post/page/([1-9]+)', DashboardController::class, 'viewAl
 Router::get('/dashboard/postdraft/page/([1-9]+)', DashboardController::class, 'viewAllDraft', [MustLoginMiddleware::class]); 
 Router::get('/dashboard/post/create', DashboardController::class, 'viewCreatePost', [MustLoginMiddleware::class]); 
 Router::get('/dashboard/post/edit/([0-9]+)', DashboardController::class, 'viewEditPost', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/comments/page/([1-9]+)', DashboardController::class, 'viewAllComments', [MustLoginMiddleware::class]); 
 Router::get('/dashboard/profile/edit', DashboardController::class, 'viewEditProfile', [MustLoginMiddleware::class]);
 Router::get('/dashboard/profile/editpassword', DashboardController::class, 'viewEditPassword', [MustLoginMiddleware::class]);
 
@@ -66,6 +67,7 @@ Router::post('/api/user/editpassword', UserController::class, 'postUpdatePasswor
 // comment serve
 Router::post('/api/comment/add', CommentController::class, 'postAdd', [MustLoginMiddleware::class]);
 Router::post('/api/comment/delete', CommentController::class, 'postDelete', [MustLoginMiddleware::class]);
+Router::post('/api/comment/deletebypost', CommentController::class, 'deleteByUserPost', [MustLoginMiddleware::class]);
 
 
 Router::run();

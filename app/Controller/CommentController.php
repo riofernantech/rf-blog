@@ -65,5 +65,23 @@ class CommentController
       view::renderJson($exception->getMessage(), 301);
     }
   }
+
+  // ***
+  // serve delete comment that the comment is in your post
+  // ***
+  public function deleteByUserPost()
+  {
+    $user = $this->sessionService->current();
+    $request = new CommentDeleteRequest();
+    $request->user_id = $user->id;
+
+    try {
+      $request->validate();
+      $comment = $this->commentService->deleteByUserPost($request)->toArray();
+      view::renderJson($comment, 200);
+    } catch (ValidationException $exception) {
+      view::renderJson($exception->getMessage(), 301);
+    }
+  }
   
 }

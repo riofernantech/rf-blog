@@ -8,6 +8,7 @@ use App\Model\Comments\CommentAddRequest;
 use App\Model\Comments\CommentAddResponse;
 use App\Model\Comments\CommentDeleteRequest;
 use App\Model\Comments\CommentDeleteResponse;
+use App\Model\Comments\ShowByUserPostsResponse;
 use App\Repository\CommentRepository;
 use App\Exception\ValidationException;
 
@@ -21,8 +22,7 @@ class CommentService
   }
   
   // ***
-  // service to show comments by post 
-  // load when post choosed
+  // service to show comments by post
   // return comments
   // ***
   public function showByPost(int $post_id, $relation = TRUE): array
@@ -37,7 +37,37 @@ class CommentService
       throw $e;
     }
   }
+
+  public function showByUserPosts(int $user_id, int $page, int $limit): ShowByUserPostsResponse
+  {
+    $offset = ($page - 1) * $limit;
+
+    try {
+      $comments = $this->commentRepository->findByUserPosts($user_id, $limit, $offset);
+      if ($comments == null) {
+        throw new ValidationException("Belum ada komentar");
+      }
+      $totalComments = $this->commentRepository->getTotalByUserPosts($user_id);
+      $totalPages = ceil($totalComments / $limit);
+
+      $result = [
+        "comments" => $comments,
+        "totalpages" => $totalPages,
+        "page" => $page
+      ];
+
+      $response = new ShowByUserPostsResponse($result);
+      return $response;
+    } catch (\Exception $e) {
+      throw $e;
+    }
+  }
   
+  public function countTotalbyUserPosts(int $user_id)
+  {
+    return $this->commentRepository->getTotalByUserPosts($user_id);
+  }
+
   // ***
   // service to handle add comment request
   // ***
@@ -80,6 +110,30 @@ class CommentService
       }
       
       $this->commentRepository->deleteByIdAndUserId($comment);
+      
+      $response = new CommentDeleteResponse($comment);
+      
+      Database::commitTransaction();
+      return $response;
+    } catch (\Exception $e) {
+      Database::rollbackTransaction();
+      throw $e;
+    }
+    
+  }
+
+  public function deleteByUserPost(CommentDeleteRequest $request): CommentDeleteResponse
+  {
+    
+    try {
+      Database::beginTransaction();
+      
+      $comment = $this->commentRepository->findByUserPost($request->id, $request->user_id);
+      if ($comment == null) {
+        throw new ValidationException("Comment tidak tersedia");
+      }
+      
+      $this->commentRepository->deleteById($comment);
       
       $response = new CommentDeleteResponse($comment);
       

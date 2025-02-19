@@ -22,6 +22,10 @@ class CommentAddRequest
         if (empty($body) || trim($body) === '') {
             throw new ValidationException("Komen tidak boleh kosong");
         }
+
+        if (strlen($body) > 100) {
+            throw new ValidationException("Komen maksimal 100 karakter");
+        }
         
         $this->body = $body;
     }
