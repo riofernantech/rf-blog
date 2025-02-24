@@ -63,6 +63,11 @@
           
         </div>
       </div>
+
+      <div id="scroll-sentinel">
+
+      </div>
+
       <footer class="footer footer-transparent d-print-none">
         <div class="container-xl">
           <div class="row text-center align-items-center flex-row-reverse">
@@ -121,14 +126,14 @@
                 loader.style.display = "block";
                 
                 try {
-                    let url = `http://localhost:8000/api/page/${page}`;
+                    let url = `http://192.168.8.100:8000/api/page/${page}`;
 
                     if (category) {
-                      url = `http://localhost:8000/api/category/${category}/page/${page}`;
+                      url = `http://192.168.8.100:8000/api/category/${category}/page/${page}`;
                     }
 
                     if (search) {
-                      url = `http://localhost:8000/api/search/${search}/page/${page}`;
+                      url = `http://192.168.8.100:8000/api/search/${search}/page/${page}`;
                     } 
 
                     const response = await fetch(url);
@@ -146,6 +151,7 @@
                       return [];
                     }
                     
+                    currentPage++;
                     return data.data.posts; // array posts
 
                 } catch (error) {
@@ -155,9 +161,9 @@
                 }
             }
 
-            let card = document.createElement('div');
-
+            
             function renderPosts(posts) {
+                let card = document.createElement('div');
                 let content = generateCard(posts);
                 card.innerHTML = content;
                 containerPost.append( ...card.children );
@@ -172,7 +178,8 @@
             function generateCard(data) {
               let content = ``;
               data.forEach(function (data) {
-                content += `<div class="mb-4 col-11 col-sm-5 col-md-5 col-lg-4 mx-auto">
+                content += `
+              <div class="mb-4 col-11 col-sm-5 col-md-5 col-lg-4 mx-auto">
                 <div class="card card-sm h-100">
                 <a href="/show/${data.id}/${data.slug}" class="d-block">
                   <img src="/assets/image/thumbnail/${data.thumbnail}" class="rounded-3 card-img-top">
@@ -223,40 +230,26 @@
 
             async function handleScroll() {
                 if (isFetching) return;
+                isFetching = true;
 
-                const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-                const buffer = 50; // Buffer threshold (200px sebelum akhir halaman)
-
-                if (scrollTop + clientHeight >= scrollHeight - buffer) {
-                    isFetching = true;
-                    const posts = await fetchPosts(currentPage);
-                    loader.style.display = "none";
-                    if (posts.length > 0) {
-                        renderPosts(posts);
-                        currentPage++;
-                        isFetching = false;
-                    } else {
-                        console.log('No more data.');
-                    }
-                }
-            }
-
-            window.addEventListener('scroll', handleScroll);
-
-            async function initInfiniteScroll() {
                 const posts = await fetchPosts(currentPage);
                 loader.style.display = "none";
                 if (posts.length > 0) {
                     renderPosts(posts);
-                    currentPage++;
+                    isFetching = false;
                 } else {
-                    console.log('No data found on first page.');
+                    console.log('No more data.');
                 }
             }
 
-            // start infinite scroll fist
-            initInfiniteScroll();
-
+            // Intersection Observer untuk mendeteksi elemen sentinel 
+            const observer = new IntersectionObserver(entries => {
+               if (entries[0].isIntersecting) {
+                 handleScroll();       
+               } 
+              }, { rootMargin: '200px'});
+            
+            observer.observe(document.getElementById('scroll-sentinel'));
 
             function searchPath() {
                 let searchValue = document.getElementById("search-input").value;
