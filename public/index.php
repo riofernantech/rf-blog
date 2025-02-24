@@ -16,7 +16,7 @@ $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
 
 // ***
-// all route bellow are return html for response
+// all routes bellow are return html for response
 // ***
 
 // public view guest 
@@ -44,7 +44,7 @@ Router::get('/dashboard/profile/editpassword', DashboardController::class, 'view
 Router::get('/notfound', HomeController::class, 'notFound', []);
 
 // ***
-// all route below are return array json for response
+// all routes below are return array json for response
 // ***
 
 // post serve

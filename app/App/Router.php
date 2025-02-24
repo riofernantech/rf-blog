@@ -7,7 +7,12 @@ use App\App\View;
 class Router
 {
 
-    private static array $routes = [];
+    private static array $routes = [
+        'GET' => [],
+        'POST' => [],
+        'PUT' => [],
+        'DELETE' => []
+    ];
 
     public static function add(string $method,
                                string $path,
@@ -15,13 +20,12 @@ class Router
                                string $function,
                                array  $middlewares = []): void
     {
-        self::$routes[] = [
-            'method' => $method,
+        array_push(self::$routes[$method], [
             'path' => $path,
             'controller' => $controller,
             'function' => $function,
             'middleware' => $middlewares
-        ];
+        ]);
     }
     
     public static function get(string $path,
@@ -49,10 +53,9 @@ class Router
 
         $method = $_SERVER['REQUEST_METHOD'];
 
-        foreach (self::$routes as $route) {
+        foreach (self::$routes[$method] as $route) {
             $pattern = "#^" . $route['path'] . "$#";
-            if (preg_match($pattern, $path, $variables) && $method == $route['method']) {
-
+            if (preg_match($pattern, $path, $variables)) {
                 // call middleware
                 foreach ($route['middleware'] as $middleware){
                     $instance = new $middleware;
