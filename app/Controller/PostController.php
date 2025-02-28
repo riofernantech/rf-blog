@@ -38,12 +38,12 @@ class PostController
     $this->dataPerPage = $_ENV["DATA_PER_PAGE"];
   }
   
-  public function getAll(int $page)
+  public function getAll(int $page, string $order)
   { 
     $limit = $this->dataPerPage;
     
     try {
-      $data = $this->postService->showAllWithPagination($page, $limit)->toArray();
+      $data = $this->postService->showAllWithPagination($page, $limit, $order)->toArray();
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);

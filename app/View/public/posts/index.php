@@ -38,9 +38,35 @@
                     Semua Post
                   </h2>
               <?php endif; ?> 
-              
             </div>
+
             <!-- Page title actions -->
+            <div class="col-auto ms-auto">
+              <div class="input-group">
+                <button type="button" class="btn dropdown-toggle border-0 p-0 m-0" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <circle cx="6" cy="10" r="2" />
+                    <line x1="6" y1="4" x2="6" y2="8" />
+                    <line x1="6" y1="12" x2="6" y2="20" />
+                    <circle cx="12" cy="16" r="2" />
+                    <line x1="12" y1="4" x2="12" y2="14" />
+                    <line x1="12" y1="18" x2="12" y2="20" />
+                    <circle cx="18" cy="7" r="2" />
+                    <line x1="18" y1="4" x2="18" y2="5" />
+                    <line x1="18" y1="9" x2="18" y2="20" />
+                  </svg>
+                </button>
+                <div class="dropdown-menu" style="">
+                    <a class="dropdown-item order-latest" onclick="setOrder('DESC')">
+                      Terbaru
+                    </a>
+                    <a class="dropdown-item order-oldest" onclick="setOrder('ASC')">
+                      Terlama
+                    </a>
+                </div>
+              </div>
+            </div>
 
           </div>
         </div>
@@ -64,9 +90,8 @@
         </div>
       </div>
 
-      <div id="scroll-sentinel">
-
-      </div>
+      <!-- triggered infinite scroll -->
+      <div id="scroll-sentinel"></div>
 
       <footer class="footer footer-transparent d-print-none">
         <div class="container-xl">
@@ -124,9 +149,10 @@
             async function fetchPosts(page) {
                 
                 loader.style.display = "block";
+                let order = getOrder();
                 
                 try {
-                    let url = `http://192.168.8.100:8000/api/page/${page}`;
+                    let url = `http://192.168.8.100:8000/api/page/${page}/order/${order}`;
 
                     if (category) {
                       url = `http://192.168.8.100:8000/api/category/${category}/page/${page}`;
@@ -263,6 +289,24 @@
               event.preventDefault();
               window.location.href = searchPath();
             });
+
+            function setOrder(order) {
+                localStorage.setItem("order", order);
+                window.location.reload();
+            }
+
+            function getOrder() {
+                return localStorage.getItem("order") || "DESC";
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+              if (getOrder() == 'DESC' || getOrder() == 'desc') {
+                document.querySelector('.order-latest').classList.add('active');
+              } else {
+                document.querySelector('.order-oldest').classList.add('active');
+              }
+            });
+
           
   </script>
 

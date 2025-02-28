@@ -22,7 +22,7 @@ class PostRepository
     return (int)$result['total'];
   }
 
-  public function findAllWithPagination(int $limit, int $offset): ?array
+  public function findAllWithPagination(int $limit, int $offset, string $order): ?array
   {
       $statement = $this->connection->prepare(
         "SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.tags, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
@@ -30,6 +30,7 @@ class PostRepository
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
         WHERE posts.status = 1
+        ORDER BY posts.created_at $order
         LIMIT :limit 
         OFFSET :offset"
       );

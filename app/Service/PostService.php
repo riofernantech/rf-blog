@@ -35,11 +35,16 @@ class PostService
   // ***
   // service to show post with pagination
   // ***
-  public function showAllWithPagination(int $page, int $limit): PostShowAllResponse
+  public function showAllWithPagination(int $page, int $limit, string $order): PostShowAllResponse
   {
+    $order = strtoupper($order);
+    if (!in_array($order, ['ASC', 'DESC'])) {
+        $order = 'DESC';
+    }
+
     $offset = ($page - 1) * $limit;
     try {
-      $posts = $this->postRepository->findAllWithPagination($limit, $offset);
+      $posts = $this->postRepository->findAllWithPagination($limit, $offset, $order);
       if ($posts == null) {
         throw new ValidationException("Data tidak ditemukan");
       }

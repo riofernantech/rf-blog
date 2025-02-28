@@ -48,7 +48,7 @@ Router::get('/notfound', HomeController::class, 'notFound', []);
 // ***
 
 // post serve
-Router::get('/api/page/([1-9]+)', PostController::class, 'getAll', []);
+Router::get('/api/page/([1-9]+)/order/([a-zA-Z]+)', PostController::class, 'getAll', []);
 Router::get('/api/user/([1-9]+)/page/([1-9]+)', PostController::class, 'getAllByUser', []);
 Router::get('/api/category/([0-9a-z\-]+)/page/([1-9]+)', PostController::class, 'getAllByCategory', []);
 Router::get('/api/search/([0-9a-zA-Z]*)/page/([1-9]+)', PostController::class, 'getAllBySearch', []);
