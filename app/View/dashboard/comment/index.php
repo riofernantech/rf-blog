@@ -27,8 +27,9 @@
                       <tr>
                         <th>Avatar</th>
                         <th>User</th>
+                        <th>Tanggal</th>
                         <th>komentar</th>
-                        <th class="w-1"></th>
+                        <th class="w-1">Pilihan</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -51,7 +52,10 @@
 
                             </div>
                           </td>
-                          <td class="text-secondary" data-label="Role">
+                          <td data-label="Title">
+                              <?= $comment["date"]; ?>
+                          </td>
+                          <td data-label="Role">
                             <?= $comment["body"]; ?>
                           </td>
                           <td>
@@ -61,6 +65,7 @@
                                 Pilihan
                               </button>
                               <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/show/<?= $comment["post_id"]; ?>/<?= $comment["post_slug"]; ?>">Tinjau</a></li>
                                 <li><button class="dropdown-item" style="color:red;" onclick="deleteComment(<?= $comment["id"]; ?>)">Hapus</button></li>
                               </ul>
                             </div>

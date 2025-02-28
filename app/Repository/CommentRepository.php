@@ -95,7 +95,7 @@ class CommentRepository
   {
     $statement = $this->connection->prepare(
       "SELECT comments.id, comments.date, comments.body, comments.post_id, comments.user_id, 
-       users.name AS user_name, users.avatar AS user_avatar 
+       users.name AS user_name, users.avatar AS user_avatar, posts.id AS post_id, posts.slug AS post_slug
        FROM comments 
        JOIN users ON comments.user_id = users.id 
        JOIN posts ON comments.post_id = posts.id 

@@ -74,7 +74,7 @@
                                 <li><a class="dropdown-item" href="/show/<?= $post["id"]; ?>/<?= $post["slug"]; ?>">Tinjau</a></li>
                                 <li><button class="dropdown-item" onclick="updateStatus(<?= $post["id"]; ?>)">Pindah ke Draft</button></li>
                                 <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
-                                <li><button class="dropdown-item" style="color:red;" onclick="deletePost(<?= $post["id"]; ?>)">Hapus</button></li>
+                                <li><button class="dropdown-item" style="color:red;" onclick="clickDelete(<?= $post["id"]; ?>)">Hapus</button></li>
                               </ul>
                             </div>
                           </td>
@@ -132,6 +132,40 @@
           </div>
         </div>
       </div>
+
+      <div class="rf-alert modal" id="rf-alert">
+        <div class="modal-dialog modal-sm col-8" role="document">
+          <div class="modal-content">
+            <div class="modal-status bg-danger"></div>
+            <div class="modal-body text-center py-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon mb-2 text-danger icon-lg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M12 9v2m0 4v.01" />
+                <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+              </svg>
+              <h3>Hapus Postingan?</h3>
+              <div class="text-secondary">Postingan akan terhapus permanen! Pindah ke draft jika tidak ingin terhapus permanen.</div>
+            </div>
+            <div class="modal-footer">
+              <div class="w-100">
+                <div class="row">
+                  <div class="col">
+                    <button href="#" id="delete-cancel" class="btn w-100" >
+                      Batal
+                    </button>
+                  </div>
+                  <div class="col">
+                    <button href="#" id="delete-confirm" class="btn btn-danger w-100" >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <footer class="footer footer-transparent d-print-none">
         <div class="container-xl">
           <div class="row text-center align-items-center flex-row-reverse">
@@ -186,6 +220,7 @@
   <script type="text/javascript" charset="utf-8">
             
             alertify.set('notifier','position', 'top-center');
+            document.getElementById("rf-alert").style.display = "none";         
             
             function updateStatus(postId) {
                 let draft = 0;
@@ -249,6 +284,27 @@
                     }
                 };
                 xhr.send(formData);
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                let alert = document.getElementById("rf-alert");
+
+                alert.addEventListener("click", function (event) {
+                    if (event.target.id === "delete-confirm") {
+                         deletePost(alert.dataset.id);
+                        alert.style.display = "none";
+                    }
+
+                    if (event.target.id === "delete-cancel") {
+                        alert.style.display = "none";
+                    }
+                });
+            });
+
+            function clickDelete(id) {
+                let alert = document.getElementById("rf-alert");
+                alert.dataset.id = id;
+                alert.style.display = "block";
             }
             
           
