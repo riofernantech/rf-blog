@@ -166,7 +166,7 @@ class PostRepository
     return (int)$result['total'];
   }
   
-  public function findByUserIdWithPagination(int $user_id, string $status, int $limit, int $offset): ?array
+  public function findByUserIdWithPagination($request): ?array
   {
     $statement = $this->connection->prepare(
       "SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.tags, posts.category_id, posts.user_id, category.name as category_name 
@@ -174,12 +174,16 @@ class PostRepository
       JOIN category ON posts.category_id = category.id 
       WHERE posts.user_id = :user_id 
       AND posts.status = :status
+      ORDER BY posts.created_at $request->order
       LIMIT :limit
       OFFSET :offset"
     );
-    $statement->bindParam(':user_id', $user_id, $this->connection::PARAM_INT);
-    $statement->bindParam(':status', $status, $this->connection::PARAM_STR);
-    $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
+
+    $offset = $request->getOffset();
+    
+    $statement->bindParam(':user_id', $request->user_id, $this->connection::PARAM_INT);
+    $statement->bindParam(':status', $request->status, $this->connection::PARAM_STR);
+    $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
     $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
     $statement->execute();
     

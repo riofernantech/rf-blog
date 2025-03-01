@@ -10,6 +10,7 @@ use App\Repository\SessionRepository;
 use App\Repository\PostRepository;
 use App\Repository\CommentRepository;
 use App\Repository\CategoryRepository;
+use App\Model\Posts\PostShowByUserRequest;
 use App\Model\Posts\PostAddRequest;
 use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostDeleteRequest;
@@ -73,7 +74,9 @@ class DashboardController
       $data["page"] = $page;
       $data["title"] = "Posts";
       $data["user"] = $this->sessionService->current();
-      $result = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit)->toArray();
+
+      $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit, 'DESC');
+      $result = $this->postService->showByUserWithPagination($request)->toArray();
       $data["totalpages"] = $result["totalpages"];
       $data["posts"] = $result["posts"];
       View::render("dashboard/header", $data);
@@ -99,7 +102,9 @@ class DashboardController
       $data["page"] = $page;
       $data["title"] = "Posts";
       $data["user"] = $this->sessionService->current();
-      $result = $this->postService->showByUserWithPagination($data["user"]->id, $status, $page, $limit)->toArray();
+
+      $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit, 'DESC');
+      $result = $this->postService->showByUserWithPagination($request)->toArray();
       $data["totalpages"] = $result["totalpages"];
       $data["posts"] = $result["posts"];
       View::render("dashboard/header", $data);

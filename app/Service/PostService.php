@@ -10,6 +10,7 @@ use App\Model\Posts\PostShowByCategoryRequest;
 use App\Model\Posts\PostShowByCategoryResponse;
 use App\Model\Posts\PostShowBySearchRequest;
 use App\Model\Posts\PostShowBySearchResponse;
+use App\Model\Posts\PostShowByUserRequest;
 use App\Model\Posts\PostShowByUserResponse;
 use App\Model\Posts\PostAddRequest;
 use App\Model\Posts\PostAddResponse;
@@ -128,23 +129,27 @@ class PostService
     }
   }
   
-  public function showByUserWithPagination(int $user_id, int $status, int $page, int $limit): PostShowByUserResponse
+  public function showByUserWithPagination(PostShowByUserRequest $request): PostShowByUserResponse
   {
-    $offset = ($page - 1) * $limit;
+    $request->order = strtoupper($request->order);
+    if (!in_array($request->order, ['ASC', 'DESC'])) {
+      $request->order = 'DESC';
+    }
+
     try {
-      $posts = $this->postRepository->findByUserIdWithPagination($user_id, $status, $limit, $offset);
+      $posts = $this->postRepository->findByUserIdWithPagination($request);
       if ($posts == null) {
         throw new ValidationException("Tidak ada postingan");
       }
 
-      $totalPosts = $this->postRepository->getTotalPostsUser($user_id, $status);
-      $totalPages = ceil($totalPosts / $limit);
+      $totalPosts = $this->postRepository->getTotalPostsUser($request->user_id, $request->status);
+      $totalPages = ceil($totalPosts / $request->limit);
 
       $result = [
-        "user_id" => $user_id,
+        "user_id" => $request->user_id,
         "posts" => $posts,
         "totalpages" => $totalPages,
-        "page" => $page
+        "page" => $request->page
       ];
 
       $response = new PostShowByUserResponse($result);
