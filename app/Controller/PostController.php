@@ -10,6 +10,9 @@ use App\Repository\SessionRepository;
 use App\Repository\PostRepository;
 use App\Repository\CommentRepository;
 use App\Model\Posts\PostAddRequest;
+use App\Model\Posts\PostShowAllRequest;
+use App\Model\Posts\PostShowByCategoryRequest;
+use App\Model\Posts\PostShowBySearchRequest;
 use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostUpdateStatusRequest;
 use App\Model\Posts\PostDeleteRequest;
@@ -41,9 +44,10 @@ class PostController
   public function getAll(int $page, string $order)
   { 
     $limit = $this->dataPerPage;
+    $request = new PostShowAllRequest($page, $limit, $order);
     
     try {
-      $data = $this->postService->showAllWithPagination($page, $limit, $order)->toArray();
+      $data = $this->postService->showAllWithPagination($request)->toArray();
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);
@@ -63,24 +67,26 @@ class PostController
     }
   }
   
-  public function getAllByCategory(string $category, int $page)
+  public function getAllByCategory(string $category, int $page, string $order)
   { 
     $limit = $this->dataPerPage;
+    $request = new PostShowByCategoryRequest($category, $page, $limit, $order);
     
     try {
-      $data = $this->postService->showByCategoryWithPagination($category, $page, $limit)->toArray();
+      $data = $this->postService->showByCategoryWithPagination($request)->toArray();
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);
     }
   }
   
-  public function getAllBySearch(string $search, int $page)
+  public function getAllBySearch(string $search, int $page, string $order)
   { 
     $limit = $this->dataPerPage;
+    $request = new PostShowBySearchRequest($search, $page, $limit, $order);
     
     try {
-      $data = $this->postService->showBySearchWithPagination($search, $page, $limit)->toArray();
+      $data = $this->postService->showBySearchWithPagination($request)->toArray();
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);

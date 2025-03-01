@@ -4,8 +4,11 @@ namespace App\Service;
 
 use App\Config\Database;
 use App\Domain\Post;
+use App\Model\Posts\PostShowAllRequest;
 use App\Model\Posts\PostShowAllResponse;
+use App\Model\Posts\PostShowByCategoryRequest;
 use App\Model\Posts\PostShowByCategoryResponse;
+use App\Model\Posts\PostShowBySearchRequest;
 use App\Model\Posts\PostShowBySearchResponse;
 use App\Model\Posts\PostShowByUserResponse;
 use App\Model\Posts\PostAddRequest;
@@ -35,27 +38,26 @@ class PostService
   // ***
   // service to show post with pagination
   // ***
-  public function showAllWithPagination(int $page, int $limit, string $order): PostShowAllResponse
+  public function showAllWithPagination(PostShowAllRequest $request): PostShowAllResponse
   {
-    $order = strtoupper($order);
-    if (!in_array($order, ['ASC', 'DESC'])) {
-        $order = 'DESC';
+    $request->order = strtoupper($request->order);
+    if (!in_array($request->order, ['ASC', 'DESC'])) {
+      $request->order = 'DESC';
     }
 
-    $offset = ($page - 1) * $limit;
     try {
-      $posts = $this->postRepository->findAllWithPagination($limit, $offset, $order);
+      $posts = $this->postRepository->findAllWithPagination($request);
       if ($posts == null) {
         throw new ValidationException("Data tidak ditemukan");
       }
 
       $totalPosts = $this->postRepository->getTotalPosts();
-      $totalPages = ceil($totalPosts / $limit);
+      $totalPages = ceil($totalPosts / $request->limit);
       
       $result = [
         "posts" => $posts,
         "totalpages" => $totalPages,
-        "page" => $page
+        "page" => $request->page
       ];
 
       $response = new PostShowAllResponse($result);
@@ -65,23 +67,27 @@ class PostService
     }
   }
   
-  public function showByCategoryWithPagination(string $category, int $page, int $limit): PostShowByCategoryResponse
+  public function showByCategoryWithPagination(PostShowByCategoryRequest $request): PostShowByCategoryResponse
   {
-    $offset = ($page - 1) * $limit;
+    $request->order = strtoupper($request->order);
+    if (!in_array($request->order, ['ASC', 'DESC'])) {
+      $request->order = 'DESC';
+    }
+
     try {
-      $posts = $this->postRepository->findByCategoryWithPagination($category, $limit, $offset);
+      $posts = $this->postRepository->findByCategoryWithPagination($request);
       if ($posts == null) {
         throw new ValidationException("Data tidak ditemukan");
       }
 
-      $totalPosts = $this->postRepository->getTotalPostsCategory($category);
-      $totalPages = ceil($totalPosts / $limit);
+      $totalPosts = $this->postRepository->getTotalPostsCategory($request->category);
+      $totalPages = ceil($totalPosts / $request->limit);
 
       $result = [
-        "category" => $category,
+        "category" => $request->category,
         "posts" => $posts,
         "totalpages" => $totalPages,
-        "page" => $page
+        "page" => $request->page
       ];
 
       $response = new PostShowByCategoryResponse($result);
@@ -92,23 +98,27 @@ class PostService
     }
   }
   
-  public function showBySearchWithPagination(string $search, int $page, int $limit): PostShowBySearchResponse
+  public function showBySearchWithPagination(PostShowBySearchRequest $request): PostShowBySearchResponse
   {
-    $offset = ($page - 1) * $limit;
+    $request->order = strtoupper($request->order);
+    if (!in_array($request->order, ['ASC', 'DESC'])) {
+      $request->order = 'DESC';
+    }
+    
     try {
-      $posts = $this->postRepository->findBySearchWithPagination($search, $limit, $offset);
+      $posts = $this->postRepository->findBySearchWithPagination($request);
       if ($posts == null) {
         throw new ValidationException("Data tidak ditemukan");
       }
 
-      $totalPosts = $this->postRepository->getTotalPostsSearch($search);
-      $totalPages = ceil($totalPosts / $limit);
+      $totalPosts = $this->postRepository->getTotalPostsSearch($request->search);
+      $totalPages = ceil($totalPosts / $request->limit);
 
        $result = [
-        "search" => $search,
+        "search" => $request->search,
         "posts" => $posts,
         "totalpages" => $totalPages,
-        "page" => $page
+        "page" => $request->page
       ];
 
       $response = new PostShowBySearchResponse($result);

@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Model\Posts;
+
+class PostShowByCategoryRequest
+{
+    public string $category;
+    public int $page;
+    public int $limit;
+    public string $order;
+
+    public function __construct(string $category, int $page, int $limit, string $order)
+    {
+        $this->category = $category;
+        $this->page = $page;
+        $this->limit = $limit;
+        $this->order = $order;
+    }
+
+    public function getOffset(): int
+    {
+        return ($this->page - 1) * $this->limit;
+    }
+}
