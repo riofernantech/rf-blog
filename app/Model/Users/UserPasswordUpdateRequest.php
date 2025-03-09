@@ -4,12 +4,20 @@ namespace App\Model\Users;
 
 use App\Exception\ValidationException;
 use App\Helper\Helper;
+use App\Helper\ValidationHelper;
 
 class UserPasswordUpdateRequest
 {
+    private ValidationHelper $validation;
+
     public ?int $id = null;
     public ?string $oldPassword = null;
     public ?string $newPassword = null;
+
+    public function __construct()
+    {
+        $this->validation = new ValidationHelper();
+    }
 
     public function validate() 
     {
@@ -17,28 +25,23 @@ class UserPasswordUpdateRequest
         self::validateNewPassword($_POST['new_password'] ?? null);     
     }
 
-    private function validateOldPassword(?string $oldPassword)
+    private function validateOldPassword($oldPassword)
     {
-        if (empty($oldPassword)) {
-            throw new ValidationException("Password tidak boleh kosong");
-        }
+        $this->validation->rules("Password", $oldPassword, [
+            "mustnotarray" => true,
+            "notnull" => true
+        ]);
 
         $this->oldPassword = $oldPassword;
     }
 
-    private function validateNewPassword(?string $newPassword)
+    private function validateNewPassword($newPassword)
     {
-        if (empty($newPassword)) {
-            throw new ValidationException("Password baru tidak boleh kosong");
-        }
-
-        if (strlen($newPassword) < 5) {
-            throw new ValidationException("Password baru minimal 5 karakter");
-        }
-
-        if (trim($newPassword) === '') {
-            throw new ValidationException("Password baru tidak boleh hanya berisi spasi");
-        }
+        $this->validation->rules("Password baru", $newPassword, [
+            "mustnotarray" => true,
+            "notnull" => true,
+            "min" => 5
+        ]);
 
         $this->newPassword = $newPassword;
     }

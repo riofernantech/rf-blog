@@ -4,13 +4,21 @@ namespace App\Model\Users;
 
 use App\Exception\ValidationException;
 use App\Helper\Helper;
+use App\Helper\ValidationHelper;
 
 class UserRegisterRequest
 {
+    private ValidationHelper $validation;
+
     public ?string $name = null;
     public ?string $password = null;
     public ?string $confirm_password = null;
     public ?array $avatar = null;
+
+    public function __construct()
+    {
+        $this->validation = new ValidationHelper();
+    }
 
     public function validate() 
     {
@@ -18,61 +26,42 @@ class UserRegisterRequest
         self::validatePassword($_POST['password'] ?? null);     
         self::validateConfirmPassword($_POST['confirm_password'] ?? null);     
         self::validateAvatar($_FILES['avatar'] ?? null);     
-        
     }
 
-    private function validateName(?string $name)
+    private function validateName($name)
     {
-        if (empty($name)) {
-            throw new ValidationException("Nama tidak boleh kosong");
-        }
-
-        if (strlen($name) > 20) {
-            throw new ValidationException("Nama maksimal 20 karakter");
-        }
-
-        if (trim($name) === '') {
-            throw new ValidationException("Nama tidak boleh hanya berisi spasi");
-        }
+        $this->validation->rules("Nama", $name, [
+            "mustnotarray" => true,
+            "notnull" => true,
+            "max" => 20
+        ]);
 
         $this->name = $name;
     }
 
-    private function validatePassword(?string $password)
+    private function validatePassword($password)
     {     
-        if (empty($password)) {
-            throw new ValidationException("password tidak boleh kosong");
-        }
-
-        if (strlen($password) < 5) {
-            throw new ValidationException("Password minimal 5 karakter");
-        }
-
-        if (trim($password) === '') {
-            throw new ValidationException("Password tidak boleh hanya berisi spasi");
-        }
+        $this->validation->rules("Password", $password, [
+            "mustnotarray" => true,
+            "notnull" => true,
+            "min" => 5
+        ]);
 
         $this->password = $password;
     }
 
-    private function validateConfirmPassword(?string $confirmPassword)
+    private function validateConfirmPassword($confirmPassword)
     {
-        if (empty($confirmPassword)) {
-            throw new ValidationException("confirm password tidak boleh kosong");
-        }
-
-        if (strlen($confirmPassword) < 5) {
-            throw new ValidationException("Confirm password minimal 5 karakter");
-        }
-
-        if (trim($confirmPassword) === '') {
-            throw new ValidationException("Confirm password tidak boleh hanya berisi spasi");
-        }
+        $this->validation->rules("Confirm Password", $confirmPassword, [
+            "mustnotarray" => true,
+            "notnull" => true,
+            "min" => 5
+        ]);
 
         $this->confirm_password = $confirmPassword;
     }
 
-    private function validateAvatar(?array $avatar)
+    private function validateAvatar($avatar)
     {
          // if avatar is send
         if ( Helper::is_requestImageExist($avatar) && $avatar != null ) {

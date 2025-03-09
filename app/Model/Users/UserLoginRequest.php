@@ -2,13 +2,19 @@
 
 namespace App\Model\Users;
 
-use App\Exception\ValidationException;
-use App\Helper\Helper;
+use App\Helper\ValidationHelper;
 
 class UserLoginRequest
 {
+    private ValidationHelper $validation;
+
     public ?string $name = null;
     public ?string $password = null;
+
+    public function __construct()
+    {
+        $this->validation = new ValidationHelper();
+    }
 
     public function validate() 
     {
@@ -16,21 +22,25 @@ class UserLoginRequest
         self::validatePassword($_POST['password'] ?? null);     
     }
 
-    private function validateName(?string $name)
+    private function validateName($name)
     {
-        if (empty($name)) {
-            throw new ValidationException("Nama tidak boleh kosong");
-        }
+        $this->validation->rules("Nama", $name, [
+            "mustnotarray" => true,
+            "notnull" => true
+        ]);
 
         $this->name = $name;
     }
 
-    private function validatePassword(?string $password)
-    {     
-        if (empty($password)) {
-            throw new ValidationException("password tidak boleh kosong");
-        }
+    private function validatePassword($password)
+    {
+        $this->validation->rules("Password", $password, [
+            "mustnotarray" => true,
+            "notnull" => true
+        ]);
 
         $this->password = $password;
     }
+
+
 }

@@ -4,12 +4,20 @@ namespace App\Model\Users;
 
 use App\Exception\ValidationException;
 use App\Helper\Helper;
+use App\Helper\ValidationHelper;
 
 class UserUpdateRequest
 {
+    private ValidationHelper $validation;
+
     public ?int $id = null;
     public ?string $name = null;
     public ?array $avatar = null;
+
+    public function __construct()
+    {
+        $this->validation = new ValidationHelper();
+    }
 
     public function validate() 
     {
@@ -17,24 +25,18 @@ class UserUpdateRequest
         self::validateAvatar($_FILES['avatar'] ?? null);     
     }
 
-    private function validateName(?string $name)
+    private function validateName($name)
     {
-        if (empty($name)) {
-            throw new ValidationException("Nama tidak boleh kosong");
-        }
-
-        if (strlen($name) > 20) {
-            throw new ValidationException("Nama maksimal 20 karakter");
-        }
-
-        if (trim($name) === '') {
-            throw new ValidationException("Nama tidak boleh hanya berisi spasi");
-        }
+        $this->validation->rules("Nama", $name, [
+            "mustnotarray" => true,
+            "notnull" => true,
+            "max" => 20
+        ]);
 
         $this->name = $name;
     }
 
-    private function validateAvatar(?array $avatar)
+    private function validateAvatar($avatar)
     {
          // if avatar is send
         if ( Helper::is_requestImageExist($avatar) && $avatar != null ) {

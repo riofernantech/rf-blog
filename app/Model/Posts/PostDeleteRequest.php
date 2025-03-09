@@ -3,12 +3,19 @@
 namespace App\Model\Posts;
 
 use App\Exception\ValidationException;
-use App\Helper\Helper;
+use App\Helper\ValidationHelper;
 
 class PostDeleteRequest
 {
+    private ValidationHelper $validation;
+
     public ?int $id = null;
     public ?int $user_id = null;
+
+    public function __construct()
+    {
+        $this->validation = new ValidationHelper();
+    }
 
     public function validate() 
     {
@@ -17,15 +24,13 @@ class PostDeleteRequest
 
     private function validateId($id)
     {
-        if (empty($id) || trim($id) === '') {
-            throw new ValidationException("ID post tidak boleh kosong");
-        }
+        $this->validation->rules("Post ID", $id, [
+            "notnull" => true,
+            "trim" => true,
+            "mustnum" => true
+        ]);
 
-        if (!is_numeric($id) || intval($id) != $id) {
-            throw new ValidationException("ID post hanya boleh angka");
-        }
-
-        $this->id = intval($id);
+        $this->id = intval($this->validation->result());
     }
 
 }

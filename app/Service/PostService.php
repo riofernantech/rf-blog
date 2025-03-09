@@ -257,14 +257,11 @@ class PostService
         ]);
         $post->thumbnail = Helper::generateImageName($request->thumbnail, "thumbnail");
       }
-
-      if ($request->tags) {
-         $post->tags = $request->tags;
-      }
-      
+    
       $post->updated_at = date("Y-m-d H:i:s");
       $post->title = $request->title;
       $post->status = $request->status;
+      $post->tags = $request->tags;
       $post->body = $request->body;
       $post->slug = Helper::generateSlug($post->title);
       $post->category_id = $request->category_id;

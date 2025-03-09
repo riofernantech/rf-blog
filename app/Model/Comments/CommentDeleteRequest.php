@@ -3,12 +3,19 @@
 namespace App\Model\Comments;
 
 use App\Exception\ValidationException;
-use App\Helper\Helper;
+use App\Helper\ValidationHelper;
 
 class CommentDeleteRequest
 {
+    private ValidationHelper $validation;
+
     public ?int $id = null;
     public ?int $user_id = null;
+
+    public function __construct()
+    {
+        $this->validation = new ValidationHelper();
+    }
 
     public function validate(): void
     {
@@ -17,13 +24,11 @@ class CommentDeleteRequest
 
     private function validateId($id)
     {
-        if (empty($id) || trim($id) === '') {
-            throw new ValidationException("ID komen tidak boleh kosong");
-        }
-
-        if (!is_numeric($id) || intval($id) != $id) {
-            throw new ValidationException("ID komen hanya boleh angka");
-        }
+        $this->validation->rules("Comment ID", $id, [
+            "mustnotarray" => true,
+            "notnull" => true,
+            "mustnum" => true
+        ]);
 
         $this->id = intval($id);
     }
