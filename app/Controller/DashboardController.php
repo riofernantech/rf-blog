@@ -155,11 +155,11 @@ class DashboardController
       $data["title"] = "Create Post";
       $data["categories"] = $this->categoryService->showAll();
       View::render("dashboard/header", $data);
-      View::render("dashboard/post/create", $data);
+      View::render("dash_component/post/create", $data);
     } catch (ValidationException $exception) {
       $data["error"] = $exception->getMessage();
       View::render("dashboard/header", $data);
-      View::render("dashboard/post/create", $data);
+      View::render("dash_component/post/create", $data);
     }
   }
 
@@ -174,7 +174,7 @@ class DashboardController
       $data["post"] = $this->postService->showByIdAndUser($id, $data["user"]->id);
       $data["categories"] = $this->categoryService->showAll();
       View::render("dashboard/header", $data);
-      View::render("dashboard/post/edit", $data);
+      View::render("dash_component/post/edit", $data);
     } catch (ValidationException $exception) {
       view::redirect("/dashboard");
     }
@@ -189,11 +189,11 @@ class DashboardController
       $data["title"] = "Edit Profile";
       $data["user"] = $this->sessionService->current();
       View::render("dashboard/header", $data);
-      View::render("dashboard/profile/index", $data);
+      View::render("dash_component/profile/index", $data);
     } catch (ValidationException $exception) {
       $data["error"] = $exception->getMessage();
       View::render("dashboard/header", $data);
-      View::render("dashboard/profile/index", $data);
+      View::render("dash_component/profile/index", $data);
     }
   }
   
@@ -203,11 +203,11 @@ class DashboardController
       $data["title"] = "Edit Profile";
       $data["user"] = $this->sessionService->current();
       View::render("dashboard/header", $data);
-      View::render("dashboard/profile/password", $data);
+      View::render("dash_component/profile/password", $data);
     } catch (ValidationException $exception) {
       $data["error"] = $exception->getMessage();
       View::render("dashboard/header", $data);
-      View::render("dashboard/profile/password", $data);
+      View::render("dash_component/profile/password", $data);
     }
   }
 }

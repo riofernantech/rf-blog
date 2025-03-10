@@ -9,6 +9,7 @@ use App\Controller\UserController;
 use App\Controller\PostController;
 use App\Controller\CommentController;
 use App\Controller\DashboardController;
+use App\Controller\AdminController;
 use App\Middleware\MustLoginMiddleware;
 use App\Middleware\MustNotLoginMiddleware;
 
@@ -30,7 +31,7 @@ Router::get('/users/register', AuthController::class, 'register', [MustNotLoginM
 Router::get('/users/login', AuthController::class, 'login', [MustNotLoginMiddleware::class]);
 Router::get('/users/logout', AuthController::class, 'logout', []);
 
-// dashboard view
+// user dashboard view
 Router::get('/dashboard', DashboardController::class, 'index', [MustLoginMiddleware::class]);
 Router::get('/dashboard/post/page/([1-9]+)', DashboardController::class, 'viewAllPost', [MustLoginMiddleware::class]); 
 Router::get('/dashboard/postdraft/page/([1-9]+)', DashboardController::class, 'viewAllDraft', [MustLoginMiddleware::class]); 
@@ -39,6 +40,21 @@ Router::get('/dashboard/post/edit/([0-9]+)', DashboardController::class, 'viewEd
 Router::get('/dashboard/comments/page/([1-9]+)', DashboardController::class, 'viewAllComments', [MustLoginMiddleware::class]); 
 Router::get('/dashboard/profile/edit', DashboardController::class, 'viewEditProfile', [MustLoginMiddleware::class]);
 Router::get('/dashboard/profile/editpassword', DashboardController::class, 'viewEditPassword', [MustLoginMiddleware::class]);
+
+// admin dashboard view
+Router::get('/admin/dashboard', AdminController::class, 'index', []);
+Router::get('/admin/post/page/([1-9]+)', AdminController::class, 'viewPosts', []); 
+Router::get('/admin/postdraft/page/([1-9]+)', AdminController::class, 'viewDrafts', []); 
+Router::get('/admin/post/create', AdminController::class, 'viewCreatePost', []); 
+Router::get('/admin/post/edit/([0-9]+)', AdminController::class, 'viewEditPost', []); 
+Router::get('/admin/comments/page/([1-9]+)', AdminController::class, 'viewComments', []); 
+Router::get('/admin/profile/edit', AdminController::class, 'viewEditProfile', []);
+Router::get('/admin/profile/editpassword', AdminController::class, 'viewEditPassword', []);
+
+Router::get('/admin/users', AdminController::class, 'viewUsers', []);
+
+
+
 
 // notfound page
 Router::get('/notfound', HomeController::class, 'notFound', []);
