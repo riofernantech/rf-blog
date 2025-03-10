@@ -56,6 +56,41 @@ class UserRepository
       $statement->closeCursor();
     }
   }
+
+  public function getTotalUsers(): int 
+  {
+    $statement = $this->connection->query("SELECT COUNT(*) as total FROM users");
+    
+    $result = $statement->fetch($this->connection::FETCH_ASSOC);
+    return (int)$result['total'];
+  }
+
+  public function findAllWithPagination($request): ?array
+  {
+    $statement = $this->connection->prepare(
+      "SELECT id, name, role, avatar 
+      FROM users
+      ORDER BY users.name $request->order
+      LIMIT :limit 
+      OFFSET :offset"
+    );
+
+    $offset = $request->getOffset();
+      
+    $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
+    $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
+    $statement->execute();
+
+    try {
+      if ($row = $statement->fetchAll($this->connection::FETCH_ASSOC)) {
+        return $row;
+      } else {
+        return null;
+      }
+    } finally {
+      $statement->closeCursor();
+    }
+  }
   
   public function findById(int $id): ?User
   {

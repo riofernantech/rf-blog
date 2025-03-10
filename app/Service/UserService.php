@@ -5,6 +5,8 @@ namespace App\Service;
 use App\Domain\User;
 use App\Config\Database;
 use App\Helper\Helper;
+use App\Model\Users\UserShowAllRequest;
+use App\Model\Users\UserShowAllResponse;
 use App\Model\Users\UserRegisterRequest;
 use App\Model\Users\UserRegisterResponse;
 use App\Model\Users\UserLoginRequest;
@@ -23,6 +25,35 @@ class UserService
   public function __construct(UserRepository $userRepository)
   {
     $this->userRepository = $userRepository;
+  }
+
+  public function showAllWithPagination(UserShowAllRequest $request): UserShowAllResponse
+  {
+    $request->order = strtoupper($request->order);
+    if (!in_array($request->order, ['ASC', 'DESC'])) {
+      $request->order = 'DESC';
+    }
+
+    try {
+      $users = $this->userRepository->findAllWithPagination($request);
+      if ($users == null) {
+        throw new ValidationException("Data tidak ditemukan");
+      }
+
+      $totalUsers = $this->userRepository->getTotalUsers();
+      $totalPages = ceil($totalUsers / $request->limit);
+      
+      $result = [
+        "users" => $users,
+        "totalpages" => $totalPages,
+        "page" => $request->page
+      ];
+
+      $response = new UserShowAllResponse($result);
+      return $response;
+    } catch (\Exception $e) {
+      throw $e;
+    }
   }
   
   public function showById(int $id) 

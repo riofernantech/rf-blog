@@ -51,7 +51,8 @@ Router::get('/admin/comments/page/([1-9]+)', AdminController::class, 'viewCommen
 Router::get('/admin/profile/edit', AdminController::class, 'viewEditProfile', []);
 Router::get('/admin/profile/editpassword', AdminController::class, 'viewEditPassword', []);
 
-Router::get('/admin/users', AdminController::class, 'viewUsers', []);
+Router::get('/admin/management/posts/page/([1-9]+)', AdminController::class, 'viewAllPosts', []); 
+Router::get('/admin/management/users/page/([1-9]+)', AdminController::class, 'viewUsers', []);
 
 
 

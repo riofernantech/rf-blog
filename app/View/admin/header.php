@@ -153,13 +153,13 @@
                   </span>
                 </a>
                 <div class="dropdown-menu">
-                  <a class="dropdown-item" href="/dashboard/post/page/1">
+                  <a class="dropdown-item" href="/admin/management/users/page/1">
                     Users
                   </a>
-                  <a class="dropdown-item" href="/dashboard/postdraft/page/1">
+                  <a class="dropdown-item" href="/admin/management/posts/page/1">
                     Posts
                   </a>
-                  <a class="dropdown-item" href="/dashboard/postdraft/page/1">
+                  <a class="dropdown-item" href="/admin/management/comments/page/1">
                     Comments
                   </a>
                 </div>
