@@ -14,6 +14,7 @@ use App\Model\Posts\PostShowByUserRequest;
 use App\Model\Posts\PostAddRequest;
 use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostDeleteRequest;
+use App\Model\Comments\CommentShowByUserPostsRequest;
 use App\Service\SessionService;
 use App\Service\PostService;
 use App\Service\CommentService;

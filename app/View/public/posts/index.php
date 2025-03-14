@@ -155,11 +155,11 @@
                     let url = `http://localhost:8000/api/page/${page}/order/${order}`;
 
                     if (category) {
-                      url = `http://localhost.100:8000/api/category/${category}/page/${page}/order/${order}`;
+                      url = `http://localhost:8000/api/category/${category}/page/${page}/order/${order}`;
                     }
 
                     if (search) {
-                      url = `http://localhost.100:8000/api/search/${search}/page/${page}/order/${order}`;
+                      url = `http://localhost:8000/api/search/${search}/page/${page}/order/${order}`;
                     } 
 
                     const response = await fetch(url);
