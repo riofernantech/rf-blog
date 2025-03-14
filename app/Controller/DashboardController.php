@@ -25,6 +25,8 @@ class DashboardController
   private PostService $postService;
   private CommentService $commentService;
   private CategoryService $categoryService;
+
+  private $user;
   
   private $dataPerPage;
 
@@ -42,6 +44,8 @@ class DashboardController
     $this->postService = new PostService($postRepository, $commentRepository);
     $this->commentService = new CommentService($commentRepository);
     $this->categoryService = new CategoryService($categoryRepository);
+
+    $this->user = $this->sessionService->current();
     
     $this->dataPerPage = $_ENV["DATA_DASHBOARD_PER_PAGE"];
   }
@@ -65,26 +69,28 @@ class DashboardController
   // ***
   // view dashboard list posts
   // ***
-  public function viewAllPost(int $page)
+  public function viewPosts(int $page)
   {
     $limit = $this->dataPerPage;
     $status = 1;
     
-    try {
-      $data["page"] = $page;
-      $data["title"] = "Posts";
-      $data["user"] = $this->sessionService->current();
+    $data["user"] = $this->user;
+    $data["title"] = "Posts";
+    $data["page"] = $page;
+    $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit);
 
-      $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit, 'DESC');
-      $result = $this->postService->showByUserWithPagination($request)->toArray();
-      $data["totalpages"] = $result["totalpages"];
-      $data["posts"] = $result["posts"];
+    try {
+      $response = $this->postService->showByUserWithPagination($request)->toArray();
+      $data["totalpages"] = $response["totalpages"];
+      $data["posts"] = $response["posts"];
+
       View::render("dashboard/header", $data);
       View::render("dashboard/post/index", $data);
     } catch (ValidationException $exception) {
       $data["totalpages"] = 0;
       $data["posts"] = null;
       $data["error"] = $exception->getMessage();
+
       View::render("dashboard/header", $data);
       View::render("dashboard/post/index", $data);
     }
@@ -93,26 +99,28 @@ class DashboardController
   // ***
   // view dashboard list drafts
   // ***
-  public function viewAllDraft(int $page)
+  public function viewDrafts(int $page)
   {
     $limit = $this->dataPerPage;
     $status = 0;
+
+    $data["user"] = $this->user;
+    $data["title"] = "Posts";
+    $data["page"] = $page;
+    $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit);
     
     try {
-      $data["page"] = $page;
-      $data["title"] = "Posts";
-      $data["user"] = $this->sessionService->current();
+      $response = $this->postService->showByUserWithPagination($request)->toArray();
+      $data["totalpages"] = $response["totalpages"];
+      $data["posts"] = $response["posts"];
 
-      $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit, 'DESC');
-      $result = $this->postService->showByUserWithPagination($request)->toArray();
-      $data["totalpages"] = $result["totalpages"];
-      $data["posts"] = $result["posts"];
       View::render("dashboard/header", $data);
       View::render("dashboard/post/draft", $data);
     } catch (ValidationException $exception) {
       $data["totalpages"] = 0;
       $data["posts"] = null;
       $data["error"] = $exception->getMessage();
+
       View::render("dashboard/header", $data);
       View::render("dashboard/post/draft", $data);
     }
@@ -121,17 +129,19 @@ class DashboardController
   // ***
   // view dashboard list comments
   // ***
-  public function viewAllComments(int $page)
+  public function viewComments(int $page)
   {
     $limit = 10;
+
+    $data["user"] = $this->user;
+    $data["title"] = "Comments";
+    $data["page"] = $page;
+    $request = new CommentShowByUserPostsRequest($data["user"]->id, $page, $limit);
     
     try {
-      $data["page"] = $page;
-      $data["title"] = "Comments";
-      $data["user"] = $this->sessionService->current();
-      $result = $this->commentService->showByUserPosts($data["user"]->id, $page, $limit)->toArray();
-      $data["totalpages"] = $result["totalpages"];
-      $data["comments"] = $result["comments"];
+      $response = $this->commentService->showByUserPosts($request)->toArray();
+      $data["totalpages"] = $response["totalpages"];
+      $data["comments"] = $response["comments"];
 
       View::render("dashboard/header", $data);
       View::render("dashboard/comment/index", $data);
@@ -150,10 +160,12 @@ class DashboardController
   // ***
   public function viewCreatePost()
   {
+    $data["user"] = $this->user;
+    $data["title"] = "Create Post";
+
     try {
-      $data["user"] = $this->sessionService->current();
-      $data["title"] = "Create Post";
       $data["categories"] = $this->categoryService->showAll();
+
       View::render("dashboard/header", $data);
       View::render("dash_component/post/create", $data);
     } catch (ValidationException $exception) {
@@ -168,11 +180,13 @@ class DashboardController
   // ***
   public function viewEditPost(int $id)
   {
+    $data["user"] = $this->user;
+    $data["title"] = "Edit Post";
+
     try {
-      $data["user"] = $this->sessionService->current();
-      $data["title"] = "Edit Post";
       $data["post"] = $this->postService->showByIdAndUser($id, $data["user"]->id);
       $data["categories"] = $this->categoryService->showAll();
+
       View::render("dashboard/header", $data);
       View::render("dash_component/post/edit", $data);
     } catch (ValidationException $exception) {

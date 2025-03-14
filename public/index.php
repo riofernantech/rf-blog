@@ -33,11 +33,11 @@ Router::get('/users/logout', AuthController::class, 'logout', []);
 
 // user dashboard view
 Router::get('/dashboard', DashboardController::class, 'index', [MustLoginMiddleware::class]);
-Router::get('/dashboard/post/page/([1-9]+)', DashboardController::class, 'viewAllPost', [MustLoginMiddleware::class]); 
-Router::get('/dashboard/postdraft/page/([1-9]+)', DashboardController::class, 'viewAllDraft', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/post/page/([1-9]+)', DashboardController::class, 'viewPosts', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/postdraft/page/([1-9]+)', DashboardController::class, 'viewDrafts', [MustLoginMiddleware::class]); 
 Router::get('/dashboard/post/create', DashboardController::class, 'viewCreatePost', [MustLoginMiddleware::class]); 
 Router::get('/dashboard/post/edit/([0-9]+)', DashboardController::class, 'viewEditPost', [MustLoginMiddleware::class]); 
-Router::get('/dashboard/comments/page/([1-9]+)', DashboardController::class, 'viewAllComments', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/comments/page/([1-9]+)', DashboardController::class, 'viewComments', [MustLoginMiddleware::class]); 
 Router::get('/dashboard/profile/edit', DashboardController::class, 'viewEditProfile', [MustLoginMiddleware::class]);
 Router::get('/dashboard/profile/editpassword', DashboardController::class, 'viewEditPassword', [MustLoginMiddleware::class]);
 
