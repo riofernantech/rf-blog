@@ -10,7 +10,7 @@ class PostShowByUserRequest
     public int $limit;
     public string $order;
 
-    public function __construct(int $user_id, int $status, int $page, int $limit, string $order)
+    public function __construct(int $user_id, int $status, int $page, int $limit, string $order = "DESC")
     {
         $this->user_id = $user_id;
         $this->status = $status;

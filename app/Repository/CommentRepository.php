@@ -47,6 +47,54 @@ class CommentRepository
     
   }
 
+  public function findAllWithPagination($request): ?array
+  {
+    $statement = $this->connection->prepare(
+      "SELECT comments.id, comments.date, comments.body, comments.post_id, comments.user_id, 
+       users.name AS user_name, users.avatar AS user_avatar, posts.id AS post_id, posts.slug AS post_slug
+       FROM comments 
+       JOIN users ON comments.user_id = users.id
+       JOIN posts ON comments.post_id = posts.id 
+       ORDER BY comments.date $request->order
+       LIMIT :limit
+       OFFSET :offset"
+    );
+
+    $offset = $request->getOffset();
+
+    $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
+    $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
+    $statement->execute();
+    
+    try {
+      if ($comments = $statement->fetchAll($this->connection::FETCH_ASSOC)){
+        return $comments;
+      } else {
+        return null;
+      }
+    } catch (Exception $e) {
+      throw new Exception("Gagal ambil data" . $e->getMessage());
+    } finally {
+      $statement->closeCursor();
+    }
+
+  }
+
+  public function getTotal()
+  {
+    $statement = $this->connection->prepare(
+      "SELECT COUNT(*) as total 
+       FROM comments 
+       JOIN users ON comments.user_id = users.id 
+       JOIN posts ON comments.post_id = posts.id"
+    );
+
+    $statement->execute();
+    
+    $result = $statement->fetch($this->connection::FETCH_ASSOC);
+    return (int)$result['total'];
+  }
+
   public function findById(string $id): ?Comment
   {
     $statement = $this->connection->prepare("SELECT `id`, `date`, `body`, `post_id`, `user_id` FROM `comments` WHERE `id` = ?");
@@ -91,7 +139,7 @@ class CommentRepository
     
   }
 
-  public function findByUserPosts(int $user_id, int $limit, int $offset)
+  public function findByUserPosts($request): ?array
   {
     $statement = $this->connection->prepare(
       "SELECT comments.id, comments.date, comments.body, comments.post_id, comments.user_id, 
@@ -104,8 +152,10 @@ class CommentRepository
        OFFSET :offset"
     );
 
-    $statement->bindParam(':user_id', $user_id, $this->connection::PARAM_STR);
-    $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
+    $offset = $request->getOffset();
+
+    $statement->bindParam(':user_id', $request->user_id, $this->connection::PARAM_STR);
+    $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
     $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
     $statement->execute();
     

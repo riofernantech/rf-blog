@@ -8,7 +8,7 @@ class UserShowAllRequest
     public int $limit;
     public string $order;
 
-    public function __construct(int $page, int $limit, string $order)
+    public function __construct(int $page, int $limit, string $order = "DESC")
     {
         $this->page = $page;
         $this->limit = $limit;

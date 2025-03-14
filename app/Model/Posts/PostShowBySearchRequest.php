@@ -9,7 +9,7 @@ class PostShowBySearchRequest
     public int $limit;
     public string $order;
 
-    public function __construct(string $search, int $page, int $limit, string $order)
+    public function __construct(string $search, int $page, int $limit, string $order = "DESC")
     {
         $this->search = $search;
         $this->page = $page;

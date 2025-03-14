@@ -4,7 +4,7 @@ namespace App\Model\Comments;
 
 use App\Domain\Comment;
 
-class ShowByUserPostsResponse
+class CommentShowByUserPostsResponse
 {
     public array $result;
 

@@ -11,12 +11,13 @@ use App\Repository\PostRepository;
 use App\Repository\CommentRepository;
 use App\Repository\CategoryRepository;
 use App\Model\Users\UserShowAllRequest;
-use App\Model\Users\UserShowAllResponse;
 use App\Model\Posts\PostShowAllRequest;
 use App\Model\Posts\PostShowByUserRequest;
 use App\Model\Posts\PostAddRequest;
 use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostDeleteRequest;
+use App\Model\Comments\CommentShowByUserPostsRequest;
+use App\Model\Comments\CommentShowAllRequest;
 use App\Service\UserService;
 use App\Service\SessionService;
 use App\Service\PostService;
@@ -80,14 +81,15 @@ class AdminController
     $limit = $this->dataPerPage;
     $status = 1;
     
+    $data["user"] = $this->user;
+    $data["title"] = "Posts";
+    $data["page"] = $page;
+    $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit);
+
     try {
-      $data["page"] = $page;
-      $data["title"] = "Posts";
-      $data["user"] = $this->user;
-      $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit, 'DESC');
-      $result = $this->postService->showByUserWithPagination($request)->toArray();
-      $data["totalpages"] = $result["totalpages"];
-      $data["posts"] = $result["posts"];
+      $response = $this->postService->showByUserWithPagination($request)->toArray();
+      $data["totalpages"] = $response["totalpages"];
+      $data["posts"] = $response["posts"];
 
       View::render("admin/header", $data);
       View::render("admin/post/index", $data);
@@ -105,15 +107,16 @@ class AdminController
   {
     $limit = $this->dataPerPage;
     $status = 0;
+
+    $data["user"] = $this->user;
+    $data["title"] = "Posts";
+    $data["page"] = $page;
+    $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit);
     
     try {
-      $data["page"] = $page;
-      $data["title"] = "Posts";
-      $data["user"] = $this->user;
-      $request = new PostShowByUserRequest($data["user"]->id, $status, $page, $limit, 'DESC');
-      $result = $this->postService->showByUserWithPagination($request)->toArray();
-      $data["totalpages"] = $result["totalpages"];
-      $data["posts"] = $result["posts"];
+      $response = $this->postService->showByUserWithPagination($request)->toArray();
+      $data["totalpages"] = $response["totalpages"];
+      $data["posts"] = $response["posts"];
 
       View::render("admin/header", $data);
       View::render("admin/post/draft", $data);
@@ -133,14 +136,16 @@ class AdminController
   public function viewComments(int $page)
   {
     $limit = 10;
+
+    $data["user"] = $this->user;
+    $data["title"] = "Comments";
+    $data["page"] = $page;
+    $request = new CommentShowByUserPostsRequest($data["user"]->id, $page, $limit);
     
     try {
-      $data["page"] = $page;
-      $data["title"] = "Comments";
-      $data["user"] = $this->user;
-      $result = $this->commentService->showByUserPosts($data["user"]->id, $page, $limit)->toArray();
-      $data["totalpages"] = $result["totalpages"];
-      $data["comments"] = $result["comments"];
+      $response = $this->commentService->showByUserPosts($request)->toArray();
+      $data["totalpages"] = $response["totalpages"];
+      $data["comments"] = $response["comments"];
 
       View::render("admin/header", $data);
       View::render("admin/comment/index", $data);
@@ -159,17 +164,18 @@ class AdminController
   // ***
   public function viewCreatePost()
   {
+    $data["user"] = $this->user;
+    $data["title"] = "Create Post";
+
     try {
-      $data["user"] = $this->user;
-      $data["title"] = "Create Post";
       $data["categories"] = $this->categoryService->showAll();
 
-      View::render("dashboard/header", $data);
-      View::render("dashboard/post/create", $data);
+      View::render("admin/header", $data);
+      View::render("dash_component/post/create", $data);
     } catch (ValidationException $exception) {
       $data["error"] = $exception->getMessage();
-      View::render("dashboard/header", $data);
-      View::render("dashboard/post/create", $data);
+      View::render("admin/header", $data);
+      View::render("dash_component/post/create", $data);
     }
   }
 
@@ -178,14 +184,15 @@ class AdminController
   // ***
   public function viewEditPost(int $id)
   {
+    $data["user"] = $this->user;
+    $data["title"] = "Edit Post";
+
     try {
-      $data["user"] = $this->user;
-      $data["title"] = "Edit Post";
       $data["post"] = $this->postService->showByIdAndUser($id, $data["user"]->id);
       $data["categories"] = $this->categoryService->showAll();
 
-      View::render("dashboard/header", $data);
-      View::render("dashboard/post/edit", $data);
+      View::render("admin/header", $data);
+      View::render("dash_component/post/edit", $data);
     } catch (ValidationException $exception) {
       view::redirect("/dashboard");
     }
@@ -224,16 +231,16 @@ class AdminController
   }
 
   // management users
-  public function viewUsers(int $page)
+  public function viewAllUsers(int $page)
   {
     $limit = 10;
     
-    try {
-      $data["page"] = $page;
-      $data["title"] = "Users";
-      $data["user"] = $this->user;
+    $data["user"] = $this->user;
+    $data["title"] = "Users";
+    $data["page"] = $page;
+    $request = new UserShowAllRequest($page, $limit);
 
-      $request = new UserShowAllRequest($page, $limit, 'DESC');
+    try {
       $response = $this->userService->showAllWithPagination($request)->toArray();
       $data["totalpages"] = $response["totalpages"];
       $data["users"] = $response["users"];
@@ -256,14 +263,14 @@ class AdminController
   public function viewAllPosts(int $page)
   {
     $limit = $this->dataPerPage;
+
+    $data["user"] = $this->user;
+    $data["title"] = "Users Posts";
+    $data["page"] = $page;
+    $request = new PostShowAllRequest($page, $limit);
     
     try {
-      $request = new PostShowAllRequest($page, $limit, 'DESC');
       $response = $this->postService->showAllWithPagination($request)->toArray();
-
-      $data["page"] = $page;
-      $data["title"] = "Users Posts";
-      $data["user"] = $this->user;
       $data["totalpages"] = $response["totalpages"];
       $data["posts"] = $response["posts"];
 
@@ -276,6 +283,35 @@ class AdminController
 
       View::render("admin/header", $data);
       View::render("admin/management/posts", $data);
+    }
+  }
+
+  // ***
+  // view admin all list posts
+  // ***
+  public function viewAllComments(int $page)
+  {
+    $limit = $this->dataPerPage;
+    
+    $data["user"] = $this->user;
+    $data["title"] = "Users Comments";
+    $data["page"] = $page;
+    $request = new CommentShowAllRequest($page, $limit);
+    
+    try {
+      $response = $this->commentService->showAllWithPagination($request)->toArray();
+      $data["totalpages"] = $response["totalpages"];
+      $data["comments"] = $response["comments"];
+
+      View::render("admin/header", $data);
+      View::render("admin/management/comments", $data);
+    } catch (ValidationException $exception) {
+      $data["totalpages"] = 0;
+      $data["comments"] = null;
+      $data["error"] = $exception->getMessage();
+
+      View::render("admin/header", $data);
+      View::render("admin/management/comments", $data);
     }
   }
   

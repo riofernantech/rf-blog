@@ -8,7 +8,10 @@ use App\Model\Comments\CommentAddRequest;
 use App\Model\Comments\CommentAddResponse;
 use App\Model\Comments\CommentDeleteRequest;
 use App\Model\Comments\CommentDeleteResponse;
-use App\Model\Comments\ShowByUserPostsResponse;
+use App\Model\Comments\CommentShowAllRequest;
+use App\Model\Comments\CommentShowAllResponse;
+use App\Model\Comments\CommentShowByUserPostsRequest;
+use App\Model\Comments\CommentShowByUserPostsResponse;
 use App\Repository\CommentRepository;
 use App\Exception\ValidationException;
 
@@ -19,6 +22,38 @@ class CommentService
   public function __construct(CommentRepository $commentRepository)
   {
     $this->commentRepository = $commentRepository;
+  }
+
+  // ***
+  // service to show post with pagination
+  // ***
+  public function showAllWithPagination(CommentShowAllRequest $request): CommentShowAllResponse
+  {
+    $request->order = strtoupper($request->order);
+    if (!in_array($request->order, ['ASC', 'DESC'])) {
+      $request->order = 'DESC';
+    }
+
+    try {
+      $comments = $this->commentRepository->findAllWithPagination($request);
+      if ($comments == null) {
+        throw new ValidationException("Data tidak ditemukan");
+      }
+
+      $totalComments = $this->commentRepository->getTotal();
+      $totalPages = ceil($totalComments / $request->limit);
+      
+      $result = [
+        "comments" => $comments,
+        "totalpages" => $totalPages,
+        "page" => $request->page
+      ];
+
+      $response = new CommentShowAllResponse($result);
+      return $response;
+    } catch (\Exception $e) {
+      throw $e;
+    }
   }
   
   // ***
@@ -38,25 +73,28 @@ class CommentService
     }
   }
 
-  public function showByUserPosts(int $user_id, int $page, int $limit): ShowByUserPostsResponse
+  public function showByUserPosts(CommentShowByUserPostsRequest $request): CommentShowByUserPostsResponse
   {
-    $offset = ($page - 1) * $limit;
+    $request->order = strtoupper($request->order);
+    if (!in_array($request->order, ['ASC', 'DESC'])) {
+      $request->order = 'DESC';
+    }
 
     try {
-      $comments = $this->commentRepository->findByUserPosts($user_id, $limit, $offset);
+      $comments = $this->commentRepository->findByUserPosts($request);
       if ($comments == null) {
         throw new ValidationException("Belum ada komentar");
       }
-      $totalComments = $this->commentRepository->getTotalByUserPosts($user_id);
-      $totalPages = ceil($totalComments / $limit);
+      $totalComments = $this->commentRepository->getTotalByUserPosts($request->user_id);
+      $totalPages = ceil($totalComments / $request->limit);
 
       $result = [
         "comments" => $comments,
         "totalpages" => $totalPages,
-        "page" => $page
+        "page" => $request->page
       ];
 
-      $response = new ShowByUserPostsResponse($result);
+      $response = new CommentShowByUserPostsResponse($result);
       return $response;
     } catch (\Exception $e) {
       throw $e;

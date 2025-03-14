@@ -9,7 +9,7 @@ class PostShowByCategoryRequest
     public int $limit;
     public string $order;
 
-    public function __construct(string $category, int $page, int $limit, string $order)
+    public function __construct(string $category, int $page, int $limit, string $order = "DESC")
     {
         $this->category = $category;
         $this->page = $page;
