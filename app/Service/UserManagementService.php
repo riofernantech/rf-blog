@@ -18,11 +18,15 @@ use App\Model\Users\UserPasswordUpdateResponse;
 use App\Exception\ValidationException;
 use App\Repository\UserRepository;
 
-class UserService
+class UserManagementService
 {
   private UserRepository $userRepository;
 
-  public function __construct(UserRepository $userRepository)
+  public function __construct(
+    UserRepository $userRepository,
+    PostRepository $postRepository,
+    CommentRepository $commentRepository
+  )
   {
     $this->userRepository = $userRepository;
   }
