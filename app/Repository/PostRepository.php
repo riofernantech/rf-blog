@@ -198,6 +198,28 @@ class PostRepository
     }
   }
 
+  public function findByUserId(int $user_id): ?array
+  {
+    $statement = $this->connection->prepare(
+      "SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.tags, posts.category_id, posts.user_id
+      FROM posts
+      WHERE posts.user_id = :user_id"
+    );
+    
+    $statement->bindParam(':user_id', $user_id, $this->connection::PARAM_INT);
+    $statement->execute();
+    
+    try {
+      if ($row = $statement->fetchAll($this->connection::FETCH_ASSOC)){
+        return $row;
+      } else {
+        return null;
+      }
+    } finally {
+      $statement->closeCursor();
+    }
+  }
+
   public function findByIdAndUserId(int $id, int $user_id): ?Post
   {
     $statement = $this->connection->prepare("SELECT * FROM posts WHERE posts.id = ? AND posts.user_id = ?");
@@ -308,6 +330,17 @@ class PostRepository
       $statement = $this->connection->prepare("DELETE FROM posts WHERE id = ? AND user_id = ?");
       $statement->execute([$post->id, $post->user_id]);
       return $post;
+    } catch(\Exception $e) {
+      throw $e;
+    }
+  }
+
+  public function deleteByUserId(int $user_id): ?array
+  {
+    try {
+      $statement = $this->connection->prepare("DELETE FROM posts WHERE user_id = ?");
+      $statement->execute([$user_id]);
+      return true;
     } catch(\Exception $e) {
       throw $e;
     }

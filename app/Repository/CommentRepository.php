@@ -275,5 +275,21 @@ class CommentRepository
     }
   }
 
+  public function deleteByUserPosts(int $user_id): ?bool
+  {
+    try {
+      $statement = $this->connection->prepare(
+        "DELETE FROM `comments`
+        JOIN users ON comments.user_id = users.id 
+        JOIN posts ON comments.post_id = posts.id 
+        WHERE posts.user_id = :user_id"
+      );
+      $statement->execute([$user_id]);
+      return TRUE;
+    } catch (PDOException $e) {
+      return FALSE;
+    }
+  }
+
   
 }
