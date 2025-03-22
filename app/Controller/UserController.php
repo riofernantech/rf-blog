@@ -7,10 +7,13 @@ use App\Config\Database;
 use App\Exception\ValidationException;
 use App\Repository\UserRepository;
 use App\Repository\SessionRepository;
+use App\Repository\PostRepository;
+use App\Repository\CommentRepository;
 use App\Model\Users\UserRegisterRequest;
 use App\Model\Users\UserLoginRequest;
 use App\Model\Users\UserPasswordUpdateRequest;
 use App\Model\Users\UserUpdateRequest;
+use App\Model\Users\UserDeleteRequest;
 use App\Service\UserService;
 use App\Service\SessionService;
 
@@ -26,8 +29,10 @@ class UserController
    
     $userRepository = new UserRepository($connection);
     $sessionRepository = new SessionRepository($connection);
+    $postRepository = new PostRepository($connection);
+    $commentRepository = new CommentRepository($connection);
     
-    $this->userService = new UserService($userRepository);
+    $this->userService = new UserService($userRepository, $postRepository, $commentRepository);
     $this->sessionService = new SessionService($sessionRepository, $userRepository);
     
   }
@@ -85,6 +90,21 @@ class UserController
     try {
       $request->validate();
       $user = $this->userService->updatePassword($request)->toArray();
+      view::renderJson($user, 200);
+    } catch (ValidationException $exception) {
+      view::renderJson($exception->getMessage(), 301);
+    }
+  }
+
+  public function postDelete()
+  {
+    $user = $this->sessionService->current();
+
+    $request = new UserDeleteRequest();
+       
+    try {
+      $request->validate();
+      $user = $this->userService->deleteUserAndDAta($request)->toArray();
       view::renderJson($user, 200);
     } catch (ValidationException $exception) {
       view::renderJson($exception->getMessage(), 301);

@@ -13,6 +13,7 @@ use App\Model\Posts\PostAddRequest;
 use App\Model\Posts\PostShowAllRequest;
 use App\Model\Posts\PostShowByCategoryRequest;
 use App\Model\Posts\PostShowBySearchRequest;
+use App\Model\Posts\PostShowByUserRequest;
 use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostUpdateStatusRequest;
 use App\Model\Posts\PostDeleteRequest;
@@ -58,9 +59,10 @@ class PostController
   { 
     $limit = 5;
     $status = 1;
+    $request = new PostShowByUserRequest($user_id, $status, $page, $limit);
     
     try {
-      $data = $this->postService->showByUserWithPagination($user_id, $status, $page, $limit)->toArray();
+      $data = $this->postService->showByUserWithPagination($request)->toArray();
       View::renderJson($data, 200);
     } catch (ValidationException $exception) {
       View::renderJson($exception->getMessage(), 301);

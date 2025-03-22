@@ -335,7 +335,7 @@ class PostRepository
     }
   }
 
-  public function deleteByUserId(int $user_id): ?array
+  public function deleteByUserId(int $user_id): ?bool
   {
     try {
       $statement = $this->connection->prepare("DELETE FROM posts WHERE user_id = ?");

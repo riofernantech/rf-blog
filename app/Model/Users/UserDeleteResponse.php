@@ -10,16 +10,16 @@ class UserDeleteResponse
 
     public function __construct(User $user)
     {
-        $this->User = $user;
+        $this->user = $user;
     }
 
     public function toArray(): array
     {
         return [
-            "id" => $this->User->id,
-            "name" => $this->User->name,
-            "role" => $this->User->role,
-            "avatar" => $this->User->avatar      
+            "id" => $this->user->id,
+            "name" => $this->user->name,
+            "role" => $this->user->role,
+            "avatar" => $this->user->avatar      
         ];
     }
 }

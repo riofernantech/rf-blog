@@ -85,9 +85,17 @@ class ValidationHelper
     if ($this->param == null && !$rule) {
       return false;
     } else {
-      if (is_null($this->param) || trim($this->param) === "") {
+
+      if (is_null($this->param)) {
         throw new ValidationException("$field tidak boleh kosong");
       }
+      
+      if (is_string($this->param)) {
+        if (trim($this->param) === "") {
+          throw new ValidationException("$field tidak boleh kosong");
+        }
+      }
+
       return true;
     }
 

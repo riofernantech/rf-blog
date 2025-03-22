@@ -81,6 +81,7 @@ Router::post('/api/users/register', UserController::class, 'postRegister', [Must
 Router::post('/api/users/login', UserController::class, 'postLogin', [MustNotLoginMiddleware::class]);
 Router::post('/api/user/edit', UserController::class, 'postUpdate', [MustLoginMiddleware::class]);
 Router::post('/api/user/editpassword', UserController::class, 'postUpdatePassword', [MustLoginMiddleware::class]);
+Router::post('/api/user/delete', UserController::class, 'postDelete', []);
 
 // comment serve
 Router::post('/api/comment/add', CommentController::class, 'postAdd', [MustLoginMiddleware::class]);

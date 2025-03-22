@@ -253,14 +253,14 @@ class CommentRepository
     
   }
   
-  public function deleteByIdAndUserId(Comment $comment): ?Comment
+  public function deleteByUserId(int $user_id): ?bool
   {
     try {
-      $statement = $this->connection->prepare("DELETE FROM `comments` WHERE `id` = ? ");
-      $statement->execute([$comment->id]);
-      return $comment;
-    } catch (Exception $e) {
-      throw $e;
+      $statement = $this->connection->prepare("DELETE FROM `comments` WHERE `user_id` = ? ");
+      $statement->execute([$user_id]);
+      return true;
+    } catch (PDOException $e) {
+      return false;
     }
   }
 
@@ -279,10 +279,9 @@ class CommentRepository
   {
     try {
       $statement = $this->connection->prepare(
-        "DELETE FROM `comments`
-        JOIN users ON comments.user_id = users.id 
-        JOIN posts ON comments.post_id = posts.id 
-        WHERE posts.user_id = :user_id"
+        "DELETE comments FROM comments 
+        JOIN posts ON comments.post_id = posts.id
+        WHERE posts.user_id = ?"
       );
       $statement->execute([$user_id]);
       return TRUE;

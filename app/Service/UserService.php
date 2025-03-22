@@ -21,8 +21,9 @@ use App\Exception\ValidationException;
 use App\Repository\UserRepository;
 use App\Repository\PostRepository;
 use App\Repository\CommentRepository;
+use App\Helper\Logger;
 
-class UserManagementService
+class UserService
 {
   private UserRepository $userRepository;
   private PostRepository $postRepository;
@@ -103,6 +104,8 @@ class UserManagementService
 
       $user = $this->userRepository->findByName($user->name);
 
+      Logger::log()->info('User Registered', ['username' => $user->name]);
+
       $response = new UserRegisterResponse($user);
       return $response;
     } catch (\Exception $e) {
@@ -120,6 +123,7 @@ class UserManagementService
     }
 
     if (password_verify($request->password, $user->password)) {
+      Logger::log()->info('User LogIn', ['username' => $user->name]);
       $response = new UserLoginResponse($user);
       return $response;
     } else {
@@ -224,18 +228,11 @@ class UserManagementService
     try {
       Database::beginTransaction();
 
-      // todo
-
-      //  delete comments dari semua posts
-      $comments = $this->commentRepository->deleteByUsersPosts($user->id);
+      $comments = $this->commentRepository->deleteByUserPosts($user->id);
       
-      //  delete comments by that user
-      $comments = $this->commentRepository->deleteByUser($user->id);
+      $comments = $this->commentRepository->deleteByUserId($user->id);
 
-      //  find posts by that user
       $posts = $this->postRepository->findByUserId($user->id);
-      
-      //  delete all posts thumbnail
       if ($posts) {
         foreach ($posts as $post) {
           Helper::deleteImage([
@@ -245,31 +242,24 @@ class UserManagementService
         }
       }
 
-      // delete the posts
-      $this->postRepository->deleteByUser($user->id);
+      $this->postRepository->deleteByUserId($user->id);
 
-      //  delete the user
       $user = $this->userRepository->delete($user);
-      
-      //  delete users avatar
       Helper::deleteImage([
         "path" => "avatar",
         "name" => $user->avatar
       ]);
 
       //  notification
-      //  logger
-
-
-
-
+      
+      Logger::log()->warning('User deleted', ['username' => $user->name]);
 
       Database::commitTransaction();
       $response = new UserDeleteResponse($user);
       return $response;
-    } catch (\Throwable $th) {
+    } catch (\Exception $e) {
       Database::rollbackTransaction();
-      throw $exception;
+      throw $e;
     }
   }
 }

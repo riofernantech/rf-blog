@@ -147,7 +147,7 @@ class CommentService
         throw new ValidationException("Comment tidak tersedia");
       }
       
-      $this->commentRepository->deleteByIdAndUserId($comment);
+      $this->commentRepository->deleteById($comment);
       
       $response = new CommentDeleteResponse($comment);
       

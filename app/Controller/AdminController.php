@@ -13,9 +13,6 @@ use App\Repository\CategoryRepository;
 use App\Model\Users\UserShowAllRequest;
 use App\Model\Posts\PostShowAllRequest;
 use App\Model\Posts\PostShowByUserRequest;
-use App\Model\Posts\PostAddRequest;
-use App\Model\Posts\PostUpdateRequest;
-use App\Model\Posts\PostDeleteRequest;
 use App\Model\Comments\CommentShowByUserPostsRequest;
 use App\Model\Comments\CommentShowAllRequest;
 use App\Service\UserService;
@@ -47,7 +44,7 @@ class AdminController
     $categoryRepository = new CategoryRepository($connection);
     
     $this->sessionService = new SessionService($sessionRepository, $userRepository);
-    $this->userService = new UserService($userRepository);
+    $this->userService = new UserService($userRepository, $postRepository, $commentRepository);
     $this->postService = new PostService($postRepository, $commentRepository);
     $this->commentService = new CommentService($commentRepository);
     $this->categoryService = new CategoryService($categoryRepository);

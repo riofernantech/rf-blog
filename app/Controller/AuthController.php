@@ -6,7 +6,6 @@ use App\Config\Database;
 use App\App\View;
 use App\Repository\UserRepository;
 use App\Repository\SessionRepository;
-use App\Service\UserService;
 use App\Service\SessionService;
 
 class AuthController

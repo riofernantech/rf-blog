@@ -2,6 +2,7 @@
 /node_modules
 /public/assets
 /test
+/log
 /backup-tests
 /vendor
 .env
