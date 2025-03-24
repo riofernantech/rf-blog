@@ -82,22 +82,17 @@ class ValidationHelper
 
   public function validateNotNull($field, $rule)
   {
-    if ($this->param == null && !$rule) {
-      return false;
-    } else {
 
-      if (is_null($this->param)) {
-        throw new ValidationException("$field tidak boleh kosong");
-      }
-      
-      if (is_string($this->param)) {
-        if (trim($this->param) === "") {
-          throw new ValidationException("$field tidak boleh kosong");
-        }
-      }
+    if (self::isNull($this->param) && !$rule) {
+       $this->param = null;
+       return false;
+    } 
 
-      return true;
+    if (self::isNull($this->param) && $rule) {
+      throw new ValidationException("$field tidak boleh kosong");
     }
+
+    return true;
 
   }
 
@@ -227,7 +222,18 @@ class ValidationHelper
     }
   }
 
-  
+  private function isNull($value): bool
+  {
+    if ($value == null || $value == "") {
+       return true;
+    } 
+
+    if (is_string($value) && trim($value) == "") {
+      return true;
+    }
+    
+    return false;
+  }
 
   
 }

@@ -29,9 +29,9 @@ class PostAddRequest
     public function validate(): void
     {
         self::validateTags($_POST['tags'] ?? null);     
+        self::validateStatus($_POST['status'] ?? null);     
         self::validateTitle($_POST['title'] ?? null);     
         self::validateBody($_POST['body'] ?? null);
-        self::validateStatus($_POST['status'] ?? null);     
         self::validateCategoryId($_POST['category_id'] ?? null);             
         self::validateThumbnail($_FILES['thumbnail'] ?? null);     
     }
@@ -86,7 +86,7 @@ class PostAddRequest
             "mustinclude" => [0, 1]
         ]);
 
-        $this->status = intval($this->validation->result());
+        $this->status = $this->validation->result();
     }
     
     private function validateCategoryId($category_id)
