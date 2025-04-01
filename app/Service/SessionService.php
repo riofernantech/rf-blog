@@ -21,15 +21,16 @@ class SessionService
         $this->userRepository = $userRepository;
     }
 
-    public function create(int $userId): Session
+    public function create(int $user_id): Session
     {
-        $session = new Session();
-        $session->id = uniqid();
-        $session->userId = $userId;
+        $session = Session::create(
+            uniqid(),
+            $user_id
+        );
 
         $this->sessionRepository->save($session);
 
-        setcookie(self::$COOKIE_NAME, $session->id, time() + (60 * 60 * 24 * 30), "/");
+        setcookie(self::$COOKIE_NAME, $session->getId(), time() + (60 * 60 * 24 * 30), "/");
 
         return $session;
     }
@@ -51,8 +52,8 @@ class SessionService
             return null;
         }
 
-        $user = $this->userRepository->findById($session->userId);
-        $user->password = "";
+        $user = $this->userRepository->findById($session->getUserId());
+        $user->setPassword("");
 
         return $user;
     }
