@@ -70,7 +70,6 @@ class Post {
         );
     }
 
-    // Factory method untuk membuat post
     public static function createPost(
         int $user_id,
         int $category_id,
@@ -96,7 +95,6 @@ class Post {
         );
     }
 
-    // Factory method untuk update post
     public function updatePost(
         int $category_id,
         string $title,
