@@ -32,38 +32,35 @@ class CategoryRepository
   public function save(Category $category): Category
   {
     $statement = $this->connection->prepare("INSERT INTO `category` (`name`, `desc`) VALUES (?, ?)");
-    $statement->execute([$category->name,$category->desc]);
+    $statement->execute([$category->getName(),$category->getDesc()]);
     return $category;
   }
   
-  public function update(Category $category): ?Category
+  public function update(Category $category): Category
   {
     try {
-      if ( self::findById($category->id) != null ) {
-        $statement = $this->connection->prepare("UPDATE `category` SET `name` = ?, `desc` = ? WHERE id = ?");
-        $statement->execute([$category->name, $category->desc, $category->id]);
-        return $category;
-      } else {
-        return null;
-      }
-    } catch (Exception $e) {
+      $statement = $this->connection->prepare("UPDATE `category` SET `name` = ?, `desc` = ? WHERE id = ?");
+      $statement->execute([
+        $category->getName(), 
+        $category->getDesc(), 
+        $category->getId()
+      ]);
+
+      return $category;
+    } catch (\Exception $e) {
       throw $e;
     }
     
   }
 
-  public function findById(string $id): ?Category
+  public function findById(int $id): ?Category
   {
     $statement = $this->connection->prepare("SELECT `id`, `name`, `desc` FROM `category` WHERE `id` = ?");
     $statement->execute([$id]);
 
     try {
       if ($row = $statement->fetch()) {
-        $category = new Category();
-        $category->id = $row["id"];
-        $category->name = $row["name"];
-        $category->desc = $row["desc"];
-        return $category;
+        return Category::fromArray($row);
       } else {
         return null;
       }
@@ -72,28 +69,40 @@ class CategoryRepository
     }
   }
 
-  public function deleteById(Category $category): ?Category
+  public function findByName(string $name): ?Category
   {
+    $statement = $this->connection->prepare("SELECT `id`, `name`, `desc` FROM `category` WHERE `name` = ?");
+    $statement->execute([$name]);
+
     try {
-      if ( self::findById($category->id) != null ) {
-        $statement = $this->connection->prepare("DELETE FROM `category` WHERE `id` = ? ");
-        $statement->execute([$category->id]);
-        return $category;
+      if ($row = $statement->fetch()) {
+        return Category::fromArray($row);
       } else {
         return null;
       }
-    } catch (Exception $e) {
+    } finally {
+      $statement->closeCursor();
+    }
+  }
+
+  public function deleteById(Category $category): Category
+  {
+    try {
+      $statement = $this->connection->prepare("DELETE FROM `category` WHERE `id` = ? ");
+      $statement->execute([$category->getId()]);
+      return $category;
+    } catch (\Exception $e) {
       throw $e;
     }
     
   }
+
   
-  /*
   public function deleteAll(): void
   {
-    $this->connection->exec("DELETE FROM posts");
+    $this->connection->exec("DELETE FROM category");
   }
   
-  */
+
   
 }

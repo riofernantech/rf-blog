@@ -17,10 +17,10 @@ class CommentRepository
   {
     $statement = $this->connection->prepare("INSERT INTO `comments` (`date`, `body`, `post_id`, `user_id`) VALUES (?, ?, ?, ?)");
     $statement->execute([
-      $comment->date,
-      $comment->body,
-      $comment->post_id,
-      $comment->user_id
+      $comment->getDate(),
+      $comment->getBody(),
+      $comment->getPostId(),
+      $comment->getUserId()
     ]);
     return $comment;
   }
@@ -28,20 +28,20 @@ class CommentRepository
   public function update(Comment $comment): ?Comment
   {
     try {
-      if ( self::findById($comment->id) != null ) {
+      if ( self::findById($comment->getId()) != null ) {
         $statement = $this->connection->prepare("UPDATE `comments` SET `date` = ?, `body` = ?, `post_id` = ?, `user_id` = ? WHERE `id` = ?");
         $statement->execute([
-          $comment->date, 
-          $comment->body,
-          $comment->post_id,
-          $comment->user_id,
-          $comment->id
+          $comment->getDate(),
+          $comment->getBody(),
+          $comment->getPostId(),
+          $comment->getUserId(),
+          $comment->getId()
         ]);
         return $comment;
       } else {
         return null;
       }
-    } catch (Exception $e) {
+    } catch (\Exception $e) {
       throw $e;
     }
     
@@ -72,8 +72,8 @@ class CommentRepository
       } else {
         return null;
       }
-    } catch (Exception $e) {
-      throw new Exception("Gagal ambil data" . $e->getMessage());
+    } catch (\Exception $e) {
+      throw new \Exception("Gagal ambil data" . $e->getMessage());
     } finally {
       $statement->closeCursor();
     }
@@ -102,13 +102,7 @@ class CommentRepository
 
     try {
       if ($row = $statement->fetch()) {
-        $comment = new Comment();
-        $comment->id = $row["id"];
-        $comment->date = $row["date"];
-        $comment->body = $row["body"];
-        $comment->post_id = $row["post_id"];
-        $comment->user_id = $row["user_id"];
-        return $comment;
+        return Comment::fromArray($row);
       } else {
         return null;
       }
@@ -131,8 +125,8 @@ class CommentRepository
       } else {
         return null;
       }
-    } catch (Exception $e) {
-      throw new Exception("Gagal ambil data" . $e->getMessage());
+    } catch (\Exception $e) {
+      throw new \Exception("Gagal ambil data" . $e->getMessage());
     } finally {
       $statement->closeCursor();
     }
@@ -165,8 +159,8 @@ class CommentRepository
       } else {
         return null;
       }
-    } catch (Exception $e) {
-      throw new Exception("Gagal ambil data" . $e->getMessage());
+    } catch (\Exception $e) {
+      throw new \Exception("Gagal ambil data" . $e->getMessage());
     } finally {
       $statement->closeCursor();
     }
@@ -204,13 +198,7 @@ class CommentRepository
 
     try {
       if ($row = $statement->fetch()) {
-        $comment = new Comment();
-        $comment->id = $row["id"];
-        $comment->date = $row["date"];
-        $comment->body = $row["body"];
-        $comment->post_id = $row["post_id"];
-        $comment->user_id = $row["user_id"];
-        return $comment;
+        return Comment::fromArray($row);
       } else {
         return null;
       }
@@ -226,13 +214,7 @@ class CommentRepository
 
     try {
       if ($row = $statement->fetch()) {
-        $comment = new Comment();
-        $comment->id = $row["id"];
-        $comment->date = $row["date"];
-        $comment->body = $row["body"];
-        $comment->post_id = $row["post_id"];
-        $comment->user_id = $row["user_id"];
-        return $comment;
+        return Comment::fromArray($row);
       } else {
         return null;
       }
@@ -245,9 +227,9 @@ class CommentRepository
   {
     try {
       $statement = $this->connection->prepare("DELETE FROM `comments` WHERE `id` = ? ");
-      $statement->execute([$comment->id]);
+      $statement->execute([$comment->getId()]);
       return $comment;
-    } catch (Exception $e) {
+    } catch (\Exception $e) {
       throw $e;
     }
     
@@ -259,7 +241,7 @@ class CommentRepository
       $statement = $this->connection->prepare("DELETE FROM `comments` WHERE `user_id` = ? ");
       $statement->execute([$user_id]);
       return true;
-    } catch (PDOException $e) {
+    } catch (\PDOException $e) {
       return false;
     }
   }
@@ -270,7 +252,7 @@ class CommentRepository
       $statement = $this->connection->prepare("DELETE FROM `comments` WHERE `post_id` = ? ");
       $statement->execute([$post_id]);
       return TRUE;
-    } catch (PDOException $e) {
+    } catch (\PDOException $e) {
       return FALSE;
     }
   }
@@ -285,10 +267,14 @@ class CommentRepository
       );
       $statement->execute([$user_id]);
       return TRUE;
-    } catch (PDOException $e) {
+    } catch (\PDOException $e) {
       return FALSE;
     }
   }
 
+  public function deleteAll(): void
+  {
+    $this->connection->exec("DELETE FROM comments");
+  }
   
 }

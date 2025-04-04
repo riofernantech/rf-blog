@@ -16,7 +16,7 @@ class PostRepository
   // find all posts with pagination 
   public function getTotalPosts(): int 
   {
-    $statement = $this->connection->query("SELECT COUNT(*) as total FROM posts WHERE posts.status = 1");
+    $statement = $this->connection->query("SELECT COUNT(*) as total FROM posts WHERE posts.is_published = 1");
     
     $result = $statement->fetch($this->connection::FETCH_ASSOC);
     return (int)$result['total'];
@@ -25,7 +25,11 @@ class PostRepository
   public function findAllWithPagination($request): ?array
   {
       $statement = $this->connection->prepare(
-        "SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.tags, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
+        "SELECT posts.*, 
+          category.name AS category_name, 
+          category.desc AS category_desc, 
+          users.name AS user_name, 
+          users.avatar AS user_avatar 
         FROM posts 
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
@@ -70,7 +74,11 @@ class PostRepository
   public function findByCategoryWithPagination($request): ?array
   {
       $statement = $this->connection->prepare(
-        "SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.tags, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
+        "SELECT posts.*, 
+          category.name AS category_name, 
+          category.desc AS category_desc, 
+          users.name AS user_name, 
+          users.avatar AS user_avatar 
         FROM posts 
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
@@ -124,7 +132,11 @@ class PostRepository
   public function findBySearchWithPagination($request): ?array
   {
       $statement = $this->connection->prepare(
-        "SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.tags, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar 
+        "SELECT posts.*, 
+          category.name AS category_name, 
+          category.desc AS category_desc, 
+          users.name AS user_name, 
+          users.avatar AS user_avatar 
         FROM posts 
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
@@ -157,10 +169,10 @@ class PostRepository
   }
   
   // find all posts user with pagination 
-  public function getTotalPostsUser(int $user_id, int $status): int 
+  public function getTotalPostsUser(int $user_id, int $is_draft): int 
   {
-    $statement = $this->connection->prepare("SELECT COUNT(*) as total FROM posts WHERE posts.user_id = ? AND posts.status = ?");
-    $statement->execute([$user_id, $status]);
+    $statement = $this->connection->prepare("SELECT COUNT(*) as total FROM posts WHERE posts.user_id = ? AND posts.is_draft = ?");
+    $statement->execute([$user_id, $is_draft]);
     
     $result = $statement->fetch($this->connection::FETCH_ASSOC);
     return (int)$result['total'];
@@ -169,11 +181,11 @@ class PostRepository
   public function findByUserIdWithPagination($request): ?array
   {
     $statement = $this->connection->prepare(
-      "SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.tags, posts.category_id, posts.user_id, category.name as category_name 
+      "SELECT posts.*,
+       category.name as category_name 
       FROM posts
       JOIN category ON posts.category_id = category.id 
-      WHERE posts.user_id = :user_id 
-      AND posts.status = :status
+      WHERE posts.user_id = :user_id AND posts.status = :status
       ORDER BY posts.created_at $request->order
       LIMIT :limit
       OFFSET :offset"
@@ -201,7 +213,7 @@ class PostRepository
   public function findByUserId(int $user_id): ?array
   {
     $statement = $this->connection->prepare(
-      "SELECT posts.id, posts.created_at, posts.title, posts.status, posts.thumbnail, posts.slug, posts.tags, posts.category_id, posts.user_id
+      "SELECT *
       FROM posts
       WHERE posts.user_id = :user_id"
     );
@@ -227,19 +239,23 @@ class PostRepository
     
     try {
       if ($row = $statement->fetch()) {
-        $post = new Post();
-        $post->id = $row['id'];
-        $post->created_at = $row['created_at'];
-        $post->updated_at = $row['updated_at'];
-        $post->title = $row['title'];
-        $post->status = $row['status'];
-        $post->body = $row['body'];
-        $post->thumbnail = $row['thumbnail'];
-        $post->slug = $row['slug'];
-        $post->tags = json_decode($row['tags']);
-        $post->category_id = $row['category_id'];
-        $post->user_id = $row['user_id'];
-        return $post;
+        return Post::fromArray($row);
+      } else {
+        return null;
+      }
+    } finally {
+      $statement->closeCursor();
+    }
+  }
+
+  public function findBySlug(string $slug): ?Post
+  {
+    $statement = $this->connection->prepare("SELECT * FROM posts WHERE posts.slug = ?");
+    $statement->execute([$slug]);
+    
+    try {
+      if ($row = $statement->fetch()) {
+        return Post::fromArray($row);
       } else {
         return null;
       }
@@ -250,10 +266,22 @@ class PostRepository
 
   public function findByIdAndSlug(int $id, string $slug, $relation = TRUE): ?array
   {
-    $statement = $this->connection->prepare("SELECT posts.id, posts.created_at, posts.updated_at, posts.title, posts.status, posts.body, posts.thumbnail, posts.slug, posts.tags, posts.category_id, posts.user_id, category.name as category_name, category.desc as category_desc, users.name as user_name, users.avatar as user_avatar FROM posts JOIN category ON posts.category_id = category.id JOIN users ON posts.user_id = users.id WHERE posts.id = ? AND slug LIKE ?");
+    $statement = $this->connection->prepare(
+      "SELECT posts.*,
+        category.name AS category_name, 
+        category.desc AS category_desc,
+        users.name AS user_name, 
+        users.avatar AS user_avatar
+       FROM posts 
+       JOIN category ON posts.category_id = category.id 
+       JOIN users ON posts.user_id = users.id 
+       WHERE posts.id = ? AND slug LIKE ?"
+      );
+
     if ($relation == FALSE) {
       $statement = $this->connection->prepare("SELECT * FROM posts WHERE id = ? AND slug = ?");
     }
+
     $statement->execute([$id, "%$slug%"]);
 
     try {
@@ -270,18 +298,24 @@ class PostRepository
   
   public function save(Post $post): Post
   {
-    $statement = $this->connection->prepare("INSERT INTO posts(created_at, updated_at, title, status, body, thumbnail, slug, tags, category_id, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $statement = $this->connection->prepare(
+      "INSERT INTO posts(user_id, category_id, title, body, thumbnail, slug, tags, is_draft, is_published, is_approved, created_at, updated_at) 
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    );
+    
     $statement->execute([
-      $post->created_at, 
-      $post->updated_at, 
-      $post->title, 
-      $post->status, 
-      $post->body, 
-      $post->thumbnail, 
-      $post->slug, 
-      json_encode($post->tags), 
-      $post->category_id, 
-      $post->user_id
+      $post->getUserId(), 
+      $post->getCategoryId(), 
+      $post->getTitle(), 
+      $post->getBody(), 
+      $post->getThumbnail(), 
+      $post->getSlug(),
+      json_encode($post->getTags()), 
+      $post->isDraft(), 
+      $post->isPublished(),
+      $post->isApproved(),
+      $post->getCreatedAt(),
+      $post->getUpdatedAt()
     ]);
     return $post;
   }
@@ -289,46 +323,54 @@ class PostRepository
   public function update(Post $post): Post 
   {
     try {
-        $statement = $this->connection->prepare("UPDATE posts SET created_at = ?, updated_at = ?, title = ?, status = ?, body = ?, thumbnail = ?, slug = ?, tags = ?, category_id = ? WHERE posts.id = ? AND posts.user_id = ?");
+        $statement = $this->connection->prepare(
+          "UPDATE posts
+           SET category_id = ?, title = ?, body = ?, thumbnail = ?, slug = ?, tags = ?, is_draft = ?, is_published = ?, is_approved = ?, created_at = ?, updated_at = ?
+           WHERE posts.id = ?
+           AND posts.user_id = ?"
+        );
+
         $statement->execute([
-          $post->created_at, 
-          $post->updated_at, 
-          $post->title, 
-          $post->status, 
-          $post->body, 
-          $post->thumbnail, 
-          $post->slug, 
-          json_encode($post->tags),
-          $post->category_id, 
-          $post->id,
-          $post->user_id
+          $post->getCategoryId(), 
+          $post->getTitle(), 
+          $post->getBody(), 
+          $post->getThumbnail(), 
+          $post->getSlug(),
+          json_encode($post->getTags()), 
+          $post->isDraft(), 
+          $post->isPublished(),
+          $post->isApproved(),
+          $post->getCreatedAt(),
+          $post->getUpdatedAt(),
+          $post->getId(),
+          $post->getUserId()
         ]);
         return $post;
-    } catch (Exception $e) {
+    } catch (\PDOException $e) {
       throw $e;
     }
   }
   
-  public function updateStatus(Post $post): Post 
-  {
-    try {
-        $statement = $this->connection->prepare("UPDATE posts SET status = ? WHERE posts.id = ? AND posts.user_id = ?");
-        $statement->execute([
-          $post->status, 
-          $post->id,
-          $post->user_id
-        ]);
-        return $post;
-    } catch (Exception $e) {
-      throw $e;
-    }
-  }
+  // public function updateStatus(Post $post): Post 
+  // {
+  //   try {
+  //       $statement = $this->connection->prepare("UPDATE posts SET status = ? WHERE posts.id = ? AND posts.user_id = ?");
+  //       $statement->execute([
+  //         $post->status, 
+  //         $post->id,
+  //         $post->user_id
+  //       ]);
+  //       return $post;
+  //   } catch (Exception $e) {
+  //     throw $e;
+  //   }
+  // }
   
   public function deleteByIdAndUserId(Post $post): ?Post
   {
     try {
       $statement = $this->connection->prepare("DELETE FROM posts WHERE id = ? AND user_id = ?");
-      $statement->execute([$post->id, $post->user_id]);
+      $statement->execute([$post->getId(), $post->getUserId()]);
       return $post;
     } catch(\Exception $e) {
       throw $e;
@@ -344,6 +386,11 @@ class PostRepository
     } catch(\Exception $e) {
       throw $e;
     }
+  }
+
+  public function deleteAll(): void
+  {
+    $this->connection->exec("DELETE FROM posts");
   }
   
 }

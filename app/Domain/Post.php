@@ -61,7 +61,7 @@ class Post {
             $data['body'],
             $data['thumbnail'],
             $data['slug'],
-            $data['tags'],
+            json_decode($data['tags']),
             $data['is_draft'],
             $data['is_published'],
             $data['is_approved'],
@@ -78,6 +78,7 @@ class Post {
         string $thumbnail,
         array $tags
     ): self {
+        $timeStamp = date('Y-m-d H:i:s');
         return new self(
             null,
             $user_id,
@@ -90,8 +91,8 @@ class Post {
             1,
             0,
             "pending", 
-            date('Y-m-d H:i:s'),
-            date('Y-m-d H:i:s')
+            $timeStamp,
+            $timeStamp
         );
     }
 

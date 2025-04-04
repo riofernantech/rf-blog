@@ -2,6 +2,9 @@
     "name": "riofernando/personal-blog",
     "description": "personal blog",
     "type": "project",
+    "scripts": {
+        "test": "php vendor/bin/phpunit --colors=always --testdox"
+    },
     "autoload": {
         "psr-4": {
             "App\\": "app/"
@@ -9,7 +12,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "App\\": "test/"
+            "App\\": "tests/"
         }
     },
     "authors": [
@@ -26,6 +29,7 @@
     },
     "require-dev": {
         "guzzlehttp/guzzle": "^7.0",
-        "phpunit/phpunit": "9.5.8"
+        "phpunit/phpunit": "9.5.8",
+        "fakerphp/faker": "^1.24"
     }
 }
