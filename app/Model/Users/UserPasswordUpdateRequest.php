@@ -2,8 +2,6 @@
 
 namespace App\Model\Users;
 
-use App\Exception\ValidationException;
-use App\Helper\Helper;
 use App\Helper\ValidationHelper;
 
 class UserPasswordUpdateRequest

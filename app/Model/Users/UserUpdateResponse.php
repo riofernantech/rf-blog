@@ -10,14 +10,15 @@ class UserUpdateResponse
 
     public function __construct(User $user)
     {
-        $this->User = $user;
+        $this->user = $user;
     }
 
     public function toArray(): array
     {
         return [
-            "name" => $this->User->name,
-            "avatar" => $this->User->avatar      
+            "name" => $this->user->getName(),
+            "role" => $this->user->getRole(),
+            "avatar" => $this->user->getAvatar()      
         ];
     }
 }

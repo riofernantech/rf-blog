@@ -21,16 +21,14 @@ class View
         }
     }
     
-    public static function renderJson($model, $code)
+    public static function renderJson(array $response, int $httpCode)
     {
-      $arr = [
-        'code' => $code,
-        'data' => $model
-      ];
+      http_response_code($httpCode);
       header('Content-Type: application/json');
       header("Access-Control-Allow-Origin: *"); 
       header("Access-Control-Allow-Methods: PUT, GET, POST, DELETE, OPTIONS");
-      echo json_encode($arr);
+      echo json_encode($response);
+      exit;
     }
     
     public static function http_request($url){

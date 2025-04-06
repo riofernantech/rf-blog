@@ -13,7 +13,7 @@ class ValidationHelper
     return $this->param;
   }
 
-  public function rules($field, $param, $rules)
+  public function rules(string $field, $param, $rules)
   {
     $this->param = $param;
 

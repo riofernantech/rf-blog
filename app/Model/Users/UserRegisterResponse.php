@@ -10,16 +10,16 @@ class UserRegisterResponse
 
     public function __construct(User $user)
     {
-        $this->User = $user;
+        $this->user = $user;
     }
 
     public function toArray(): array
     {
         return [
-            "id" => $this->User->id,
-            "name" => $this->User->name,
-            "role" => $this->User->role,
-            "avatar" => $this->User->avatar      
+            "id" => $this->user->getId(),
+            "name" => $this->user->getName(),
+            "role" => $this->user->getRole(),
+            "avatar" => $this->user->getAvatar()      
         ];
     }
 }

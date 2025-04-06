@@ -31,7 +31,6 @@ class UserRegisterRequest
     private function validateName($name)
     {
         $this->validation->rules("Nama", $name, [
-            "mustnotarray" => true,
             "notnull" => true,
             "max" => 20
         ]);
@@ -42,7 +41,6 @@ class UserRegisterRequest
     private function validatePassword($password)
     {     
         $this->validation->rules("Password", $password, [
-            "mustnotarray" => true,
             "notnull" => true,
             "min" => 5
         ]);
@@ -53,7 +51,6 @@ class UserRegisterRequest
     private function validateConfirmPassword($confirmPassword)
     {
         $this->validation->rules("Confirm Password", $confirmPassword, [
-            "mustnotarray" => true,
             "notnull" => true,
             "min" => 5
         ]);

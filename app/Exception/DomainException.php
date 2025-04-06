@@ -2,7 +2,7 @@
 
 namespace App\Exception;
 
-class DomainException extends \Exception
+class DomainException extends AppException
 {
 
 }
