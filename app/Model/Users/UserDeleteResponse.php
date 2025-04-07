@@ -16,10 +16,10 @@ class UserDeleteResponse
     public function toArray(): array
     {
         return [
-            "id" => $this->user->id,
-            "name" => $this->user->name,
-            "role" => $this->user->role,
-            "avatar" => $this->user->avatar      
+            "id" => $this->user->getId(),
+            "name" => $this->user->getName(),
+            "role" => $this->user->getRole(),
+            "avatar" => $this->user->getAvatar()      
         ];
     }
 }

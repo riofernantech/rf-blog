@@ -10,7 +10,7 @@ class UserDeleteRequest
 {
     private ValidationHelper $validation;
 
-    public ?int $id = null;
+    public ?int $userId = null;
 
     public function __construct()
     {
@@ -29,7 +29,7 @@ class UserDeleteRequest
             "mustnum" => true
         ]);
 
-        $this->id = $this->validation->result();
+        $this->userId = $this->validation->result();
     }
 
 }
