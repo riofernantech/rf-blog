@@ -24,22 +24,16 @@ class UserLoginRequest
 
     private function validateName($name)
     {
-        $this->validation->rules("Nama", $name, [
-            "mustnotarray" => true,
-            "notnull" => true
-        ]);
+        $this->validation->rules("Nama", $name, [ "notnull" => true ]);
 
-        $this->name = $name;
+        $this->name = $this->validation->result();
     }
 
     private function validatePassword($password)
     {
-        $this->validation->rules("Password", $password, [
-            "mustnotarray" => true,
-            "notnull" => true
-        ]);
+        $this->validation->rules("Password", $password, [ "notnull" => true ]);
 
-        $this->password = $password;
+        $this->password = $this->validation->result();
     }
 
 

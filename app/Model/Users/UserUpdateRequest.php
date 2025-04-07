@@ -10,7 +10,7 @@ class UserUpdateRequest
 {
     private ValidationHelper $validation;
 
-    public ?int $id = null;
+    public ?int $userId = null;
     public ?string $name = null;
     public ?array $avatar = null;
 
@@ -27,13 +27,9 @@ class UserUpdateRequest
 
     private function validateName($name)
     {
-        $this->validation->rules("Nama", $name, [
-            "mustnotarray" => true,
-            "notnull" => true,
-            "max" => 20
-        ]);
+        $this->validation->rules("Nama", $name, [ "notnull" => true ]);
 
-        $this->name = $name;
+        $this->name = $this->validation->result();
     }
 
     private function validateAvatar($avatar)

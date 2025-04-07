@@ -8,7 +8,7 @@ class UserPasswordUpdateRequest
 {
     private ValidationHelper $validation;
 
-    public ?int $id = null;
+    public ?int $userId = null;
     public ?string $oldPassword = null;
     public ?string $newPassword = null;
 
@@ -25,23 +25,16 @@ class UserPasswordUpdateRequest
 
     private function validateOldPassword($oldPassword)
     {
-        $this->validation->rules("Password", $oldPassword, [
-            "mustnotarray" => true,
-            "notnull" => true
-        ]);
+        $this->validation->rules("Password", $oldPassword, [ "notnull" => true ]);
 
-        $this->oldPassword = $oldPassword;
+        $this->oldPassword = $this->validation->result();
     }
 
     private function validateNewPassword($newPassword)
     {
-        $this->validation->rules("Password baru", $newPassword, [
-            "mustnotarray" => true,
-            "notnull" => true,
-            "min" => 5
-        ]);
+        $this->validation->rules("Password baru", $newPassword, [ "notnull" => true ]);
 
-        $this->newPassword = $newPassword;
+        $this->newPassword = $this->validation->result();
     }
 
  

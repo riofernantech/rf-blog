@@ -8,6 +8,7 @@ use App\Exception\NotFoundException;
 use App\Exception\ValidationException;
 use App\Model\Users\UserPasswordUpdateRequest;
 use App\Model\Users\UserPasswordUpdateResponse;
+use App\Exception\DomainException;
 
 class UserUpdatePasswordService
 {
@@ -23,13 +24,17 @@ class UserUpdatePasswordService
         try {
             Database::beginTransaction();
 
-            $user = $this->userRepository->findById($request->id);
+            $user = $this->userRepository->findById($request->userId);
             if ($user == null) {
                 throw new NotFoundException("User tidak ditemukan");
             }
-
+       
             if (!password_verify($request->oldPassword, $user->getPassword())) {
                 throw new ValidationException("Password salah");
+            }
+
+            if (strlen($request->newPassword) < 8) {
+                throw new DomainException("Password baru minimal 8 karakter");
             }
 
             $user->setPassword(password_hash($request->newPassword, PASSWORD_BCRYPT));

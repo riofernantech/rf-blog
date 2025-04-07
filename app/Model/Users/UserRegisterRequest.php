@@ -30,32 +30,23 @@ class UserRegisterRequest
 
     private function validateName($name)
     {
-        $this->validation->rules("Nama", $name, [
-            "notnull" => true,
-            "max" => 20
-        ]);
+        $this->validation->rules("Nama", $name, [ "notnull" => true ]);
 
-        $this->name = $name;
+        $this->name = $this->validation->result();
     }
 
     private function validatePassword($password)
     {     
-        $this->validation->rules("Password", $password, [
-            "notnull" => true,
-            "min" => 5
-        ]);
+        $this->validation->rules("Password", $password, [ "notnull" => true ]);
 
-        $this->password = $password;
+        $this->password = $this->validation->result();
     }
 
     private function validateConfirmPassword($confirmPassword)
     {
-        $this->validation->rules("Confirm Password", $confirmPassword, [
-            "notnull" => true,
-            "min" => 5
-        ]);
+        $this->validation->rules("Confirm Password", $confirmPassword, [ "notnull" => true ]);
 
-        $this->confirm_password = $confirmPassword;
+        $this->confirm_password = $this->validation->result();
     }
 
     private function validateAvatar($avatar)

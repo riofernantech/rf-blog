@@ -9,6 +9,7 @@ use App\Model\Users\UserRegisterRequest;
 use App\Model\Users\UserRegisterResponse;
 use App\Repository\UserRepository;
 use App\Exception\ValidationException;
+use App\Exception\DomainException;
 use App\Helper\Logger;
 
 class UserRegisterService
@@ -22,6 +23,10 @@ class UserRegisterService
 
     public function register(UserRegisterRequest $request): UserRegisterResponse
     {
+        if (strlen($request->password) < 8) {
+            throw new DomainException("Password minimal 8 karakter");
+        }
+
         if ($request->password != $request->confirm_password) {
             throw new ValidationException("Confirm password tidak sesuai");
         }

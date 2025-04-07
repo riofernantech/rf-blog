@@ -60,6 +60,10 @@ class User
     if (strlen($name) < 5) {
         throw new DomainException("Nama minimal 5 karakter");
     }
+
+    if (strlen($name) > 20) {
+        throw new DomainException("Nama maksimal 20 karakter");
+    }
     $this->name = $name;
   }
 

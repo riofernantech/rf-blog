@@ -25,7 +25,7 @@ class UserUpdateService
         try {
             Database::beginTransaction();
             
-            $user = $this->userRepository->findById($request->id);
+            $user = $this->userRepository->findById($request->userId);
         
             if ($user == null) {
                 throw new NotFoundException("User tidak ditemukan");

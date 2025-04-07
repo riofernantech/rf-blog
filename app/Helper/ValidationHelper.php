@@ -13,14 +13,14 @@ class ValidationHelper
     return $this->param;
   }
 
-  public function rules(string $field, $param, $rules)
+  public function rules(string $field, mixed $param, mixed $rules): void
   {
     $this->param = $param;
 
-    foreach ($rules as $key => $value) {
+    foreach ($rules as $key => $option) {
 
       if ($key == "notnull") {
-        if (!$this->validateNotNull($field, $value)) {
+        if (!$this->validateNotNull($field, $option)) {
           break;
         } else {
           $this->validateValidParam($field);
@@ -28,67 +28,67 @@ class ValidationHelper
       }
 
       if ($key == "max") {
-        $this->validateMax($field, $value);
+        $this->validateMax($field, $option);
       }
 
       if ($key == "min") {
-        $this->validateMin($field, $value);
+        $this->validateMin($field, $option);
       }
 
       if ($key == "maxarray") {
-        $this->validateMaxArray($field, $value);
+        $this->validateMaxArray($field, $option);
       }
 
       if ($key == "minarray") {
-        $this->validateMinArray($field, $value);
+        $this->validateMinArray($field, $option);
       }
 
       if ($key == "mustnum") {
-        $this->validateMustNumeric($field, $value);
+        $this->validateMustNumeric($field, $option);
       }
 
       if ($key == "muststring") {
-        $this->validateMustString($field, $value);
+        $this->validateMustString($field, $option);
       }
       
       if ($key == "mustinclude") {
-        $this->validateMustInclude($field, $value);
+        $this->validateMustInclude($field, $option);
       }
 
       if ($key == "mustexclude") {
-        $this->validateMustExclude($field, $value);
+        $this->validateMustExclude($field, $option);
       }
       
       if ($key == "tojson") {
-        $this->filterToJson($field, $value);
+        $this->filterToJson($field, $option);
       }
       
       if ($key == "mustarray") {
-        $this->validateMustArray($field, $value);
+        $this->validateMustArray($field, $option);
       }
 
       if ($key == "trim") {
-        $this->validateTrim($field, $value);
+        $this->validateTrim($field, $option);
       }
     }
   }
 
-  public function validateValidParam($field)
+  public function validateValidParam(string $field)
   {
     if (!is_string($this->param)) {
         throw new ValidationException("Parameter $field tidak valid");
     }
   }
 
-  public function validateNotNull($field, $rule)
+  public function validateNotNull(string $field, bool $option)
   {
 
-    if (self::isNull($this->param) && !$rule) {
+    if (self::isNull($this->param) && !$option) {
        $this->param = null;
        return false;
     } 
 
-    if (self::isNull($this->param) && $rule) {
+    if (self::isNull($this->param) && $option) {
       throw new ValidationException("$field tidak boleh kosong");
     }
 
@@ -96,31 +96,31 @@ class ValidationHelper
 
   }
 
-  public function validateMax($field, $rule)
+  public function validateMax(string $field, int $option)
   {
-    if (!is_numeric($rule)) {
-      throw new \Exception("Params not valid", 1);
+    if (!is_numeric($option)) {
+      throw new \Exception("Option not valid");
     }
 
-    if (strlen($this->param) > $rule) {
-      throw new ValidationException("$field maksimal $rule karakter");
+    if (strlen($this->param) > $option) {
+      throw new ValidationException("$field maksimal $option karakter");
     }
   }
 
-  public function validateMin($field, $rule)
+  public function validateMin(string $field, int $option)
   {
-    if (!is_numeric($rule)) {
+    if (!is_numeric($option)) {
       throw new \Exception("Params not valid", 1);
     }
     
-    if (strlen($this->param) < $rule) {
-      throw new ValidationException("$field minimal $rule karakter");
+    if (strlen($this->param) < $option) {
+      throw new ValidationException("$field minimal $option karakter");
     }
   }
   
-  public function validateMaxArray($field, $rule)
+  public function validateMaxArray(string $field, int $option)
   {
-    if (!is_numeric($rule)) {
+    if (!is_numeric($option)) {
       throw new \Exception("Params not valid", 1);
     }
 
@@ -128,14 +128,14 @@ class ValidationHelper
       throw new \Exception("Params must array", 1);
     }
 
-    if (count($this->param) > $rule) {
-      throw new ValidationException("Array $field maksimal $rule item");
+    if (count($this->param) > $option) {
+      throw new ValidationException("Array $field maksimal $option item");
     }
   }
 
-  public function validateMinArray($field, $rule)
+  public function validateMinArray(string $field, int $option)
   {
-    if (!is_numeric($rule)) {
+    if (!is_numeric($option)) {
       throw new \Exception("Params not valid", 1);
     }
 
@@ -143,14 +143,14 @@ class ValidationHelper
       throw new \Exception("Params must array", 1);
     }
 
-    if (count($this->param) < $rule) {
-      throw new ValidationException("Array $field minimal $rule item");
+    if (count($this->param) < $option) {
+      throw new ValidationException("Array $field minimal $option item");
     }
   }
 
-  public function validateMustNumeric($field, $rule)
+  public function validateMustNumeric(string $field, bool $option)
   {
-    if ($rule != true) {
+    if ($option != true) {
       return;
     }
 
@@ -159,9 +159,9 @@ class ValidationHelper
     }
   }
 
-  public function validateMustString($field, $rule)
+  public function validateMustString(string $field, bool $option)
   {
-    if ($rule != true) {
+    if ($option != true) {
       return;
     }
 
@@ -170,30 +170,30 @@ class ValidationHelper
     }
   }
 
-  public function validateMustInclude($field, array $rule)
+  public function validateMustInclude(string $field, array $option)
   {
     $stringResult = "";
-    foreach ($rule as $key => $value) {
+    foreach ($option as $key => $value) {
         $stringResult .= $value . ", ";
     }
 
     $stringResult = rtrim($stringResult, ", ");
 
-    if (!in_array($this->param, $rule)) {
+    if (!in_array($this->param, $option)) {
       throw new ValidationException("$field hanya boleh $stringResult");
     }
   }
 
-  public function validateMustExclude($field, array $rule)
+  public function validateMustExclude(string $field, array $option)
   {
-    if (in_array($this->param, $rule)) {
+    if (in_array($this->param, $option)) {
       throw new ValidationException("$field tidak boleh duplikat");
     }
   }
 
-  public function validateMustArray($field, $rule)
+  public function validateMustArray(string $field, bool $option)
   {
-    if ($rule != true) {
+    if ($option != true) {
       return;
     }
 
@@ -202,18 +202,18 @@ class ValidationHelper
     }
   }
 
-  public function filterToJson($field, $rule)
+  public function filterToJson(string $field, bool $option)
   {
-    if ($rule != true) {
+    if ($option != true) {
       return;
     }
 
     $this->param = json_decode($this->param, true);
   }
 
-  public function validateTrim($field, $rule)
+  public function validateTrim(string $field, bool $option)
   {
-    if ($rule != true) {
+    if ($option != true) {
       return;
     }
 
