@@ -51,7 +51,9 @@ class CreatePostService
                 $request->tags ?? []
             );
             
-            $this->postRepository->save($post);
+            $post = $this->postRepository->save($post);
+
+            $post = $this->postRepository->findBySlug($post->getSlug());
             
             Database::commitTransaction();
 

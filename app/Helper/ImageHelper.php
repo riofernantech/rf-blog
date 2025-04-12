@@ -43,7 +43,7 @@ class ImageHelper
         ];
     }
 
-    static function generateImageName(?array $request, string $path): string
+    static function generateImageName(?array $request): string
     {
         $imageName = "default.png";
         

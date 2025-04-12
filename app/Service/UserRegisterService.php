@@ -3,14 +3,14 @@
 namespace App\Service;
 
 use App\Domain\User;
+use App\Helper\Logger;
 use App\Config\Database;
-use App\Helper\Helper;
+use App\Helper\ImageHelper;
+use App\Exception\DomainException;
+use App\Exception\ValidationException;
+use App\Repository\UserRepository;
 use App\Model\Users\UserRegisterRequest;
 use App\Model\Users\UserRegisterResponse;
-use App\Repository\UserRepository;
-use App\Exception\ValidationException;
-use App\Exception\DomainException;
-use App\Helper\Logger;
 
 class UserRegisterService
 {
@@ -21,7 +21,7 @@ class UserRegisterService
       $this->userRepository = $userRepository;
     }
 
-    public function register(UserRegisterRequest $request): UserRegisterResponse
+    public function execute(UserRegisterRequest $request): UserRegisterResponse
     {
         if (strlen($request->password) < 8) {
             throw new DomainException("Password minimal 8 karakter");
@@ -40,23 +40,31 @@ class UserRegisterService
                 throw new ValidationException("User sudah terdaftar");
             }
 
+            $avatar = "default.png";
+
+            if ($request->avatar) {
+                $avatar = ImageHelper::generateImageName($request->avatar, "avatar");
+            }
+
             $user = User::register(
                 $request->name,
                 password_hash($request->password, PASSWORD_BCRYPT),
-                Helper::generateImageName($request->avatar, "avatar")
+                $avatar
             );
 
             $this->userRepository->save($user);
 
             $user = $this->userRepository->findByName($user->getName());
+            
+            Database::commitTransaction();
+
+            if ($request->avatar) {
+                ImageHelper::uploadImage($request->avatar, 'avatar', $avatar);
+            }
 
             Logger::log()->info('User Registered', ['username' => $user->getName()]);
 
-            $response = new UserRegisterResponse($user);
-
-            Database::commitTransaction();
-
-            return $response;
+            return new UserRegisterResponse($user);
         } catch (\Exception $e) {
             Database::rollbackTransaction();
             throw $e;

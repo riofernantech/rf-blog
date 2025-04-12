@@ -9,6 +9,7 @@ use App\Model\Users\UserUpdateResponse;
 use App\Repository\UserRepository;
 use App\Exception\ValidationException;
 use App\Exception\NotFoundException;
+use App\Helper\ImageHelper;
 
 class UserUpdateService
 {
@@ -19,15 +20,14 @@ class UserUpdateService
       $this->userRepository = $userRepository;
     }
 
-    public function updateProfile(UserUpdateRequest $request): UserUpdateResponse 
+    public function execute(UserUpdateRequest $request): UserUpdateResponse 
     {
-
         try {
             Database::beginTransaction();
             
             $user = $this->userRepository->findById($request->userId);
         
-            if ($user == null) {
+            if ($user === null) {
                 throw new NotFoundException("User tidak ditemukan");
             }
             
@@ -35,16 +35,19 @@ class UserUpdateService
             if ($request->name == $user->getName())
             {
                 if ($request->avatar) {
-                    Helper::deleteImage([
-                        "path" => "avatar",
-                        "name" => $user->getAvatar()
-                    ]);
-                    $user->setAvatar(Helper::generateImageName($request->avatar, "avatar"));
+                    $oldAvatar = $user->getAvatar();
+
+                    $avatar = ImageHelper::generateImageName($request->avatar); 
+                    $user->setAvatar($avatar);
                     
                     $this->userRepository->update($user);
+                    
                     Database::commitTransaction();
-                    $response = new UserUpdateResponse($user);
-                    return $response;
+                    
+                    ImageHelper::uploadImage($request->avatar, 'avatar', $avatar);
+                    ImageHelper::deleteImage([ "path" => "avatar", "name" => $oldAvatar ]);
+                    
+                    return new UserUpdateResponse($user);
                 } else {
                     throw new ValidationException("Tidak ada yang diubah");
                 }
@@ -53,21 +56,30 @@ class UserUpdateService
             {
                 // if name is not available
                 $userName = $this->userRepository->findByName($request->name);
+                
                 if ($userName != null) {
                     throw new ValidationException("Nama telah digunakan");
                 } else {
                     $user->setName($request->name);
+
+                    $oldAvatar = null;
+
                     if ($request->avatar) {
-                        Helper::deleteImage([
-                            "path" => "avatar",
-                            "name" => $user->getAvatar()
-                        ]);
-                        $user->setAvatar(Helper::generateImageName($request->avatar, "avatar"));
+                        $oldAvatar = $user->getAvatar();
+                        $avatar = ImageHelper::generateImageName($request->avatar); 
+                        $user->setAvatar($avatar);
                     } 
+
                     $this->userRepository->update($user);
-                    Database::commitTransaction();
-                    $response = new UserUpdateResponse($user);
-                    return $response;
+
+                    Database::commitTransaction(); 
+
+                    if ($request->avatar) { 
+                        ImageHelper::uploadImage($request->avatar, 'avatar', $avatar);
+                        ImageHelper::deleteImage([ "path" => "avatar", "name" => $oldAvatar ]);
+                    }
+
+                    return new UserUpdateResponse($user);
                 }
             }
             

@@ -17,7 +17,7 @@ class UserLoginService
       $this->userRepository = $userRepository;
     }
 
-    public function login(UserLoginRequest $request): UserLoginResponse
+    public function execute(UserLoginRequest $request): UserLoginResponse
     {
         $user = $this->userRepository->findByName($request->name);
 

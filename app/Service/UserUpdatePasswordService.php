@@ -19,7 +19,7 @@ class UserUpdatePasswordService
       $this->userRepository = $userRepository;
     }
 
-    public function updatePassword(UserPasswordUpdateRequest $request): UserPasswordUpdateResponse
+    public function execute(UserPasswordUpdateRequest $request): UserPasswordUpdateResponse
     {
         try {
             Database::beginTransaction();
@@ -38,11 +38,11 @@ class UserUpdatePasswordService
             }
 
             $user->setPassword(password_hash($request->newPassword, PASSWORD_BCRYPT));
-            $this->userRepository->update($user);
 
+            $this->userRepository->update($user);
             Database::commitTransaction();
-            $response = new UserPasswordUpdateResponse($user);
-            return $response;
+
+            return new UserPasswordUpdateResponse($user);
         } catch (\Exception $e) {
             Database::rollbackTransaction();
             throw $e;

@@ -4,6 +4,7 @@ namespace App\Model\Posts;
 
 use App\Exception\ValidationException;
 use App\Helper\Helper;
+use App\Helper\ImageHelper;
 use App\Helper\ValidationHelper;
 
 class PostCreateRequest
@@ -89,7 +90,7 @@ class PostCreateRequest
     private function validateThumbnail($thumbnail)
     {
         if ( Helper::is_requestFileExist($thumbnail) && !is_null($thumbnail) ) {
-             $result = Helper::imageUploadValidation($thumbnail);
+             $result = ImageHelper::validationImage($thumbnail);
             if ($result["result"] == false) {
                 throw new ValidationException($result["message"]);
             } elseif ($result["result"] == true) {

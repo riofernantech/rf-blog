@@ -4,6 +4,7 @@ namespace App\Model\Users;
 
 use App\Exception\ValidationException;
 use App\Helper\Helper;
+use App\Helper\ImageHelper;
 use App\Helper\ValidationHelper;
 
 class UserRegisterRequest
@@ -53,10 +54,10 @@ class UserRegisterRequest
     {
          // if avatar is send
         if ( Helper::is_requestFileExist($avatar) && $avatar != null ) {
-             $result = Helper::imageUploadValidation($avatar);
-            if ($result["result"] == FALSE) {
+             $result = ImageHelper::validationImage($avatar);
+            if ($result["result"] == false) {
                 throw new ValidationException($result["message"]);
-            } elseif ($result["result"] == TRUE) {
+            } elseif ($result["result"] == true) {
                 $this->avatar = $avatar;
             }
         } else {

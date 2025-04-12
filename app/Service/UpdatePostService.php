@@ -62,9 +62,6 @@ class UpdatePostService
 
             if ($request->thumbnail) {
                 ImageHelper::uploadImage($request->thumbnail, 'thumbnail', $thumbnail);
-            }
-
-            if ($oldThumbnail) {
                 ImageHelper::deleteImage(["path" => "thumbnail", "name" => $oldThumbnail ]);
             }
             
