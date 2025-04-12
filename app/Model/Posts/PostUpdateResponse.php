@@ -10,23 +10,25 @@ class PostUpdateResponse
 
     public function __construct(Post $post)
     {
-        $this->Post = $post;
+        $this->post = $post;
     }
 
     public function toArray(): array
     {
         return [
-            "id" => $this->Post->id,
-            "title" => $this->Post->title,
-            "slug" => $this->Post->slug,
-            "tags" => $this->Post->tags,
-            "created_at" => $this->Post->created_at,
-            "updated_at" => $this->Post->updated_at,
-            "status" => $this->Post->status,      
-            "body" => $this->Post->body,    
-            "thumbnail" => $this->Post->thumbnail,      
-            "category_id" => $this->Post->category_id,
-            "user_id" => $this->Post->user_id
+            "id" => $this->post->getId(),
+            "user_id" => $this->post->getUserId(),
+            "category_id" => $this->post->getCategoryId(),
+            "title" => $this->post->getTitle(),
+            "body" => $this->post->getBody(),    
+            "thumbnail" => $this->post->getThumbnail(),      
+            "slug" => $this->post->getSlug(),
+            "tags" => $this->post->getTags(),      
+            "is_draft" => $this->post->isDraft(),      
+            "is_published" => $this->post->isPublished(),      
+            "is_approved" => $this->post->isApproved(),      
+            "created_at" => $this->post->getCreatedAt(),
+            "updated_at" => $this->post->getUpdatedAt(),
         ];
     }
 }

@@ -245,7 +245,7 @@ class Post {
         $this->updated_at = date("Y-m-d H:i:s");
     }
 
-    static function generateSlug($string)
+    static function generateSlug($string): string
     {
       $generator = new SlugGenerator();
       $result = $generator->generate($string); 

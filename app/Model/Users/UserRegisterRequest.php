@@ -52,7 +52,7 @@ class UserRegisterRequest
     private function validateAvatar($avatar)
     {
          // if avatar is send
-        if ( Helper::is_requestImageExist($avatar) && $avatar != null ) {
+        if ( Helper::is_requestFileExist($avatar) && $avatar != null ) {
              $result = Helper::imageUploadValidation($avatar);
             if ($result["result"] == FALSE) {
                 throw new ValidationException($result["message"]);

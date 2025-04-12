@@ -6,17 +6,16 @@ use App\Exception\ValidationException;
 use App\Helper\Helper;
 use App\Helper\ValidationHelper;
 
-class PostAddRequest
+class PostCreateRequest
 {
     private ValidationHelper $validation;
 
+    public ?int $userId = null;
+    public ?int $categoryId = null;
     public ?string $title = null;
     public ?string $body = null;
-    public ?int $status = null;
     public ?array $thumbnail = null;
     public ?array $tags = [];
-    public ?int $category_id = null;
-    public ?int $user_id = null;
 
     public function __construct()
     {
@@ -28,11 +27,10 @@ class PostAddRequest
      */
     public function validate(): void
     {
-        self::validateTags($_POST['tags'] ?? null);     
-        self::validateStatus($_POST['status'] ?? null);     
+        self::validateCategoryId($_POST['category_id'] ?? null);             
         self::validateTitle($_POST['title'] ?? null);     
         self::validateBody($_POST['body'] ?? null);
-        self::validateCategoryId($_POST['category_id'] ?? null);             
+        self::validateTags($_POST['tags'] ?? null);  
         self::validateThumbnail($_FILES['thumbnail'] ?? null);     
     }
 
@@ -40,8 +38,7 @@ class PostAddRequest
     {
         $this->validation->rules("Judul", $title, [
             "notnull" => true,
-            "trim" => true,
-            "max" => 100
+            "trim" => true
         ]);
 
         $this->title = $this->validation->result();
@@ -78,16 +75,6 @@ class PostAddRequest
         $this->validation->rules("Konten", $body, ["notnull" => true]);
         $this->body = $this->validation->result();
     }
-
-    private function validateStatus($status)
-    {   
-        $this->validation->rules("Status", $status, [
-            "notnull" => true,
-            "mustinclude" => [0, 1]
-        ]);
-
-        $this->status = $this->validation->result();
-    }
     
     private function validateCategoryId($category_id)
     {
@@ -96,17 +83,16 @@ class PostAddRequest
             "mustnum" => true
         ]);
 
-        $this->category_id = intval($this->validation->result());
+        $this->categoryId = intval($this->validation->result());
     }
 
     private function validateThumbnail($thumbnail)
     {
-        // if thumb is send
-        if ( Helper::is_requestImageExist($thumbnail) && !is_null($thumbnail) ) {
+        if ( Helper::is_requestFileExist($thumbnail) && !is_null($thumbnail) ) {
              $result = Helper::imageUploadValidation($thumbnail);
-            if ($result["result"] == FALSE) {
+            if ($result["result"] == false) {
                 throw new ValidationException($result["message"]);
-            } elseif ($result["result"] == TRUE) {
+            } elseif ($result["result"] == true) {
                 $this->thumbnail = $thumbnail;
             }
         } else {
