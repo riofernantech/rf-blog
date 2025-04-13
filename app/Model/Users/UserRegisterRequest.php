@@ -31,21 +31,21 @@ class UserRegisterRequest
 
     private function validateName($name)
     {
-        $this->validation->rules("Nama", $name, [ "notnull" => true ]);
+        $this->validation->rules("Nama", $name, [ "required" => true ]);
 
         $this->name = $this->validation->result();
     }
 
     private function validatePassword($password)
     {     
-        $this->validation->rules("Password", $password, [ "notnull" => true ]);
+        $this->validation->rules("Password", $password, [ "required" => true ]);
 
         $this->password = $this->validation->result();
     }
 
     private function validateConfirmPassword($confirmPassword)
     {
-        $this->validation->rules("Confirm Password", $confirmPassword, [ "notnull" => true ]);
+        $this->validation->rules("Confirm Password", $confirmPassword, [ "required" => true ]);
 
         $this->confirm_password = $this->validation->result();
     }

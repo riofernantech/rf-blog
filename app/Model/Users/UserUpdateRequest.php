@@ -28,7 +28,7 @@ class UserUpdateRequest
 
     private function validateName($name)
     {
-        $this->validation->rules("Nama", $name, [ "notnull" => true ]);
+        $this->validation->rules("Nama", $name, [ "required" => true ]);
 
         $this->name = $this->validation->result();
     }

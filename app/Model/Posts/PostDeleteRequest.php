@@ -9,8 +9,8 @@ class PostDeleteRequest
 {
     private ValidationHelper $validation;
 
-    public ?int $id = null;
-    public ?int $user_id = null;
+    public ?int $postId = null;
+    public ?int $userId = null;
 
     public function __construct()
     {
@@ -19,18 +19,17 @@ class PostDeleteRequest
 
     public function validate() 
     {
-        self::validateId($_POST['id'] ?? null);     
+        self::validatePostId($_POST['post_id'] ?? null);     
     }
 
-    private function validateId($id)
+    private function validatePostId($id)
     {
         $this->validation->rules("Post ID", $id, [
-            "notnull" => true,
-            "trim" => true,
+            "required" => true,
             "mustnum" => true
         ]);
 
-        $this->id = intval($this->validation->result());
+        $this->postId = intval($this->validation->result());
     }
 
 }

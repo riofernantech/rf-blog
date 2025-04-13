@@ -26,6 +26,7 @@ class PostUpdateRequest
 
     public function validate(): void
     {
+        self::validatePostId($_POST['post_id'] ?? null);             
         self::validateCategoryId($_POST['category_id'] ?? null);             
         self::validateTitle($_POST['title'] ?? null);     
         self::validateBody($_POST['body'] ?? null);
@@ -33,10 +34,10 @@ class PostUpdateRequest
         self::validateThumbnail($_FILES['thumbnail'] ?? null);     
     }
 
-    private function validateId($postId)
+    private function validatePostId($postId)
     {
         $this->validation->rules("Post ID", $postId, [
-            "notnull" => true,
+            "required" => true,
             "mustnum" => true
         ]);
 
@@ -46,7 +47,7 @@ class PostUpdateRequest
     private function validateTitle($title): void
     {
         $this->validation->rules("Judul", $title, [
-            "notnull" => true,
+            "required" => true,
             "trim" => true
         ]);
 
@@ -56,7 +57,7 @@ class PostUpdateRequest
     private function validateTags($tags): void
     {   
         $this->validation->rules("Tags", $tags, [
-            "notnull" => false,
+            "required" => false,
             "tojson" => true,
             "mustarray" => true,
             "maxarray" => 3
@@ -67,7 +68,7 @@ class PostUpdateRequest
         foreach ($result as $tag) 
         {
             $this->validation->rules("Tag", $tag, [
-                "notnull" => true,
+                "required" => true,
                 "muststring" => true,
                 "mustexclude" => $this->tags,
                 "trim" => true,
@@ -81,14 +82,14 @@ class PostUpdateRequest
 
     private function validateBody($body)
     {
-        $this->validation->rules("Konten", $body, ["notnull" => true]);
+        $this->validation->rules("Konten", $body, ["required" => true]);
         $this->body = $this->validation->result();
     }
     
     private function validateCategoryId($categoryId)
     {
         $this->validation->rules("Kategori", $categoryId, [
-            "notnull" => true,
+            "required" => true,
             "mustnum" => true
         ]);
 

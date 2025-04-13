@@ -20,7 +20,7 @@ class PostUpdateResponse
             "user_id" => $this->post->getUserId(),
             "category_id" => $this->post->getCategoryId(),
             "title" => $this->post->getTitle(),
-            "body" => $this->post->getBody(),    
+            "body" => "Content...",    
             "thumbnail" => $this->post->getThumbnail(),      
             "slug" => $this->post->getSlug(),
             "tags" => $this->post->getTags(),      

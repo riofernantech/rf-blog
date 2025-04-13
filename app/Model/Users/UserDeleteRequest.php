@@ -2,8 +2,6 @@
 
 namespace App\Model\Users;
 
-use App\Exception\ValidationException;
-use App\Helper\Helper;
 use App\Helper\ValidationHelper;
 
 class UserDeleteRequest
@@ -19,13 +17,13 @@ class UserDeleteRequest
 
     public function validate() 
     {
-        self::validateId($_POST['id'] ?? null);     
+        self::validateUserId($_POST['id'] ?? null);     
     }
 
-    private function validateId($id)
+    private function validateUserId($id)
     {
         $this->validation->rules("User ID", $id, [
-            "notnull" => true,
+            "required" => true,
             "mustnum" => true
         ]);
 

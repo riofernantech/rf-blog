@@ -25,14 +25,14 @@ class UserPasswordUpdateRequest
 
     private function validateOldPassword($oldPassword)
     {
-        $this->validation->rules("Password", $oldPassword, [ "notnull" => true ]);
+        $this->validation->rules("Password", $oldPassword, [ "required" => true ]);
 
         $this->oldPassword = $this->validation->result();
     }
 
     private function validateNewPassword($newPassword)
     {
-        $this->validation->rules("Password baru", $newPassword, [ "notnull" => true ]);
+        $this->validation->rules("Password baru", $newPassword, [ "required" => true ]);
 
         $this->newPassword = $this->validation->result();
     }

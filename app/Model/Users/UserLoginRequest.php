@@ -24,14 +24,14 @@ class UserLoginRequest
 
     private function validateName($name)
     {
-        $this->validation->rules("Nama", $name, [ "notnull" => true ]);
+        $this->validation->rules("Nama", $name, [ "required" => true ]);
 
         $this->name = $this->validation->result();
     }
 
     private function validatePassword($password)
     {
-        $this->validation->rules("Password", $password, [ "notnull" => true ]);
+        $this->validation->rules("Password", $password, [ "required" => true ]);
 
         $this->password = $this->validation->result();
     }

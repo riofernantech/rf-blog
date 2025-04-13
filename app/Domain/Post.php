@@ -241,6 +241,13 @@ class Post {
         $this->is_approved = "reject";
     }
 
+    public function isAllowDelete(): void
+    {
+        if ($this->isPublished() == 1) {
+            throw new DomainException("Tidak bisa hapus post terpublish");
+        } 
+    }
+
     private function updateTimestamp(): void {
         $this->updated_at = date("Y-m-d H:i:s");
     }

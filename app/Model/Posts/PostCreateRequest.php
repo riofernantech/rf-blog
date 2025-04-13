@@ -38,7 +38,7 @@ class PostCreateRequest
     private function validateTitle($title): void
     {
         $this->validation->rules("Judul", $title, [
-            "notnull" => true,
+            "required" => true,
             "trim" => true
         ]);
 
@@ -48,7 +48,7 @@ class PostCreateRequest
     private function validateTags($tags): void
     {   
         $this->validation->rules("Tags", $tags, [
-            "notnull" => false,
+            "required" => false,
             "tojson" => true,
             "mustarray" => true,
             "maxarray" => 3
@@ -59,7 +59,7 @@ class PostCreateRequest
         foreach ($result as $tag) 
         {
             $this->validation->rules("Tag", $tag, [
-                "notnull" => true,
+                "required" => true,
                 "muststring" => true,
                 "mustexclude" => $this->tags,
                 "trim" => true,
@@ -73,14 +73,14 @@ class PostCreateRequest
 
     private function validateBody($body)
     {
-        $this->validation->rules("Konten", $body, ["notnull" => true]);
+        $this->validation->rules("Konten", $body, ["required" => true]);
         $this->body = $this->validation->result();
     }
     
     private function validateCategoryId($category_id)
     {
         $this->validation->rules("Kategori", $category_id, [
-            "notnull" => true,
+            "required" => true,
             "mustnum" => true
         ]);
 

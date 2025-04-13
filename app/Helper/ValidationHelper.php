@@ -19,8 +19,8 @@ class ValidationHelper
 
     foreach ($rules as $key => $option) {
 
-      if ($key == "notnull") {
-        if (!$this->validateNotNull($field, $option)) {
+      if ($key == "required") {
+        if (!$this->validateRequired($field, $option)) {
           break;
         } else {
           $this->validateValidParam($field);
@@ -80,7 +80,7 @@ class ValidationHelper
     }
   }
 
-  public function validateNotNull(string $field, bool $option)
+  public function validateRequired(string $field, bool $option)
   {
 
     if (self::isNull($this->param) && !$option) {
