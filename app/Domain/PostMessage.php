@@ -38,30 +38,28 @@ class PostMessage {
     }
 
     // Factory method untuk membuat pesan post
-    public static function createPostMessage(
+    public static function create(
         int $post_id,
-        string $body,
-        int $is_read
+        string $body
     ): self {
         return new self(
             null,
             $post_id,
             $body,
-            $is_read,
+            0,
             date('Y-m-d H:i:s')
         );
     }
 
     // Factory method untuk update pesan post
-    public function updatePostMessage(
+    public function update(
         int $post_id,
-        string $body,
-        int $is_read
+        string $body
     ): void 
     {
         $this->setPostId($post_id);
         $this->setBody($body);
-        $this->$is_read = 0;
+        $this->is_read = 0;
         $this->updateTimestamp();
     }
 

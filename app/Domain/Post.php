@@ -207,11 +207,10 @@ class Post {
         if ($this->is_published == 0) {
             throw new DomainException("Post belum dipublish");
         }
-        $this->is_draft = 1;
-        $this->is_published = 0;
+        $this->toDraft();
     }
 
-    public function toDraft(): void {
+    private function toDraft(): void {
         $this->is_draft = 1;
         $this->is_published = 0;
     }
