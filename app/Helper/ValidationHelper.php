@@ -8,12 +8,12 @@ class ValidationHelper
 {
   private $param;
 
-  public function result()
+  private function result()
   {
     return $this->param;
   }
 
-  public function rules(string $field, mixed $param, mixed $rules): void
+  public function rules(string $field, mixed $param, array $rules): void
   {
     $this->param = $param;
 
@@ -71,6 +71,8 @@ class ValidationHelper
         $this->validateTrim($field, $option);
       }
     }
+
+    $this->result();
   }
 
   public function validateValidParam(string $field)

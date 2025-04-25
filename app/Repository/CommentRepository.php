@@ -95,10 +95,26 @@ class CommentRepository
     return (int)$result['total'];
   }
 
-  public function findById(string $id): ?Comment
+  public function findById(int $id): ?Comment
   {
     $statement = $this->connection->prepare("SELECT `id`, `date`, `body`, `post_id`, `user_id` FROM `comments` WHERE `id` = ?");
     $statement->execute([$id]);
+
+    try {
+      if ($row = $statement->fetch()) {
+        return Comment::fromArray($row);
+      } else {
+        return null;
+      }
+    } finally {
+      $statement->closeCursor();
+    }
+  }
+
+  public function findByBody(string $body): ?Comment
+  {
+    $statement = $this->connection->prepare("SELECT `id`, `date`, `body`, `post_id`, `user_id` FROM `comments` WHERE `body` = ? ");
+    $statement->execute([$body]);
 
     try {
       if ($row = $statement->fetch()) {

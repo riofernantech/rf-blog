@@ -264,6 +264,22 @@ class PostRepository
     }
   }
 
+  public function findById(int $id): ?Post
+  {
+    $statement = $this->connection->prepare("SELECT * FROM posts WHERE posts.id = ?");
+    $statement->execute([$id]);
+    
+    try {
+      if ($row = $statement->fetch()) {
+        return Post::fromArray($row);
+      } else {
+        return null;
+      }
+    } finally {
+      $statement->closeCursor();
+    }
+  }
+
   public function findByIdAndSlug(int $id, string $slug, $relation = TRUE): ?array
   {
     $statement = $this->connection->prepare(

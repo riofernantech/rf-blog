@@ -2,19 +2,16 @@
 
 namespace App\Model\Comments;
 
-use App\Exception\ValidationException;
-use App\Helper\ValidationHelper;
+use App\Model\Request;
 
-class CommentDeleteRequest
+class CommentDeleteRequest extends Request
 {
-    private ValidationHelper $validation;
-
-    public ?int $id = null;
-    public ?int $user_id = null;
+    public ?int $commentId = null;
+    public ?int $userId = null;
 
     public function __construct()
     {
-        $this->validation = new ValidationHelper();
+        parent::__construct();
     }
 
     public function validate(): void
@@ -22,14 +19,8 @@ class CommentDeleteRequest
         self::validateId($_POST['id'] ?? null);             
     }
 
-    private function validateId($id)
+    private function validateId($commentId)
     {
-        $this->validation->rules("Comment ID", $id, [
-            "mustnotarray" => true,
-            "notnull" => true,
-            "mustnum" => true
-        ]);
-
-        $this->id = intval($id);
+        $this->commentId = $this->validation->rules("Comment ID", $commentId, [ "required" => true, "mustnum" => true ]);
     }
 }

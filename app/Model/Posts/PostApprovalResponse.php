@@ -3,12 +3,11 @@
 namespace App\Model\Posts;
 
 use App\Domain\Post;
+use App\Model\Response;
 
-class PostApprovalResponse
+class PostApprovalResponse extends Response
 {
     public Post $post;
-    private ?string $message;
-    private int $code;
 
     public function __construct(Post $post, $message = null, $code = 200)
     {
@@ -16,20 +15,6 @@ class PostApprovalResponse
         $this->setMessage($message);
         $this->setCode($code);
     }
-
-    private function setMessage($message): void
-    {
-        $this->message = $message;
-    }
-
-    private function setCode($code): void
-    {
-        $this->code = $code;
-    }
-
-    public function getCode(): int { return $this->code; }
-
-    public function getMessage(): string { return $this->message; }
 
     public function toArray(): array
     {
