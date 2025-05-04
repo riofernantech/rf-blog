@@ -2,32 +2,29 @@
 
 namespace App\Model\Users;
 
-use App\Helper\ValidationHelper;
+use App\Model\Request;
 
-class UserDeleteRequest
+class UserDeleteRequest extends Request
 {
-    private ValidationHelper $validation;
-
+    public ?int $currUserId = null;
     public ?int $userId = null;
 
     public function __construct()
     {
-        $this->validation = new ValidationHelper();
+        parent::__construct();
     }
 
-    public function validate() 
+    public function validate(): void
     {
-        self::validateUserId($_POST['id'] ?? null);     
+        self::validateUserId($_POST['user_id'] ?? null);     
     }
 
-    private function validateUserId($id)
+    private function validateUserId($userId)
     {
-        $this->validation->rules("User ID", $id, [
+        $this->userId = $this->validation->rules("User ID", $userId, [
             "required" => true,
             "mustnum" => true
         ]);
-
-        $this->userId = $this->validation->result();
     }
 
 }

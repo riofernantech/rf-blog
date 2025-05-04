@@ -27,7 +27,7 @@ class UserLoginService
 
         if (password_verify($request->password, $user->getPassword())) {
             Logger::log()->info('User LogIn', ['username' => $user->getName()]);
-            $response = new UserLoginResponse($user);
+            $response = new UserLoginResponse($user, "Login berhasil", 200);
             return $response;
         } else {
             throw new ValidationException("User atau password salah");

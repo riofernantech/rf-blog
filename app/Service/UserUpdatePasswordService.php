@@ -42,7 +42,7 @@ class UserUpdatePasswordService
             $this->userRepository->update($user);
             Database::commitTransaction();
 
-            return new UserPasswordUpdateResponse($user);
+            return new UserPasswordUpdateResponse($user, "Password berhasil diubah", 200);
         } catch (\Exception $e) {
             Database::rollbackTransaction();
             throw $e;

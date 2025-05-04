@@ -5,12 +5,10 @@ namespace App\Model\Users;
 use App\Exception\ValidationException;
 use App\Helper\Helper;
 use App\Helper\ImageHelper;
-use App\Helper\ValidationHelper;
+use App\Model\Request;
 
-class UserRegisterRequest
+class UserRegisterRequest extends Request
 {
-    private ValidationHelper $validation;
-
     public ?string $name = null;
     public ?string $password = null;
     public ?string $confirm_password = null;
@@ -18,10 +16,10 @@ class UserRegisterRequest
 
     public function __construct()
     {
-        $this->validation = new ValidationHelper();
+       parent::__construct();
     }
 
-    public function validate() 
+    public function validate(): void
     {
         self::validateName($_POST['name'] ?? null);     
         self::validatePassword($_POST['password'] ?? null);     
@@ -31,23 +29,17 @@ class UserRegisterRequest
 
     private function validateName($name)
     {
-        $this->validation->rules("Nama", $name, [ "required" => true ]);
-
-        $this->name = $this->validation->result();
+        $this->name = $this->validation->rules("Nama", $name, [ "required" => true ]);
     }
 
     private function validatePassword($password)
     {     
-        $this->validation->rules("Password", $password, [ "required" => true ]);
-
-        $this->password = $this->validation->result();
+        $this->password = $this->validation->rules("Password", $password, [ "required" => true ]);
     }
 
     private function validateConfirmPassword($confirmPassword)
     {
-        $this->validation->rules("Confirm Password", $confirmPassword, [ "required" => true ]);
-
-        $this->confirm_password = $this->validation->result();
+        $this->confirm_password = $this->validation->rules("Confirm Password", $confirmPassword, [ "required" => true ]);
     }
 
     private function validateAvatar($avatar)

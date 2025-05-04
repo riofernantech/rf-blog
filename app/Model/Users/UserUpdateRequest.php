@@ -2,25 +2,23 @@
 
 namespace App\Model\Users;
 
-use App\Exception\ValidationException;
 use App\Helper\Helper;
+use App\Model\Request;
 use App\Helper\ImageHelper;
-use App\Helper\ValidationHelper;
+use App\Exception\ValidationException;
 
-class UserUpdateRequest
+class UserUpdateRequest extends Request
 {
-    private ValidationHelper $validation;
-
     public ?int $userId = null;
     public ?string $name = null;
     public ?array $avatar = null;
 
     public function __construct()
     {
-        $this->validation = new ValidationHelper();
+        parent::__construct();
     }
 
-    public function validate() 
+    public function validate(): void
     {
         self::validateName($_POST['name'] ?? null);     
         self::validateAvatar($_FILES['avatar'] ?? null);     
@@ -28,9 +26,7 @@ class UserUpdateRequest
 
     private function validateName($name)
     {
-        $this->validation->rules("Nama", $name, [ "required" => true ]);
-
-        $this->name = $this->validation->result();
+        $this->name = $this->validation->rules("Nama", $name, [ "required" => true ]);
     }
 
     private function validateAvatar($avatar)

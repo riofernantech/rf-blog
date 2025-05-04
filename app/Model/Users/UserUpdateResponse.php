@@ -3,14 +3,17 @@
 namespace App\Model\Users;
 
 use App\Domain\User;
+use App\Model\Response;
 
-class UserUpdateResponse
+class UserUpdateResponse extends Response
 {
     public User $user;
 
-    public function __construct(User $user)
+    public function __construct(User $user, ?string $message = null, int $code = 200)
     {
         $this->user = $user;
+        $this->setMessage($message);
+        $this->setCode($code);
     }
 
     public function toArray(): array

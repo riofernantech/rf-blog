@@ -5,6 +5,7 @@ namespace App\Service;
 use App\Helper\Logger;
 use App\Helper\ImageHelper;
 use App\Config\Database;
+use App\Exception\DomainException;
 use App\Exception\NotFoundException;
 use App\Repository\PostRepository;
 use App\Repository\UserRepository;
@@ -31,14 +32,20 @@ class UserDeleteService
 
     public function execute(UserDeleteRequest $request): UserDeleteResponse
     {
-        $user = $this->userRepository->findById($request->userId);
-    
-        if ($user == null) {
-           throw new NotFoundException("User Tidak Ada");
-        }
-    
-        try {
+      
+      try {
           Database::beginTransaction();
+
+          $currUser = $this->userRepository->findById($request->currUserId);
+          $user = $this->userRepository->findById($request->userId);
+      
+          if ($user == null || $currUser == null) {
+            throw new NotFoundException("User tidak ditemukan");
+          }
+
+          if (!$currUser->isAdmin()) {
+            throw new DomainException("Anda tidak memiliki akses untuk menghapus user ini");
+          }
     
           $this->commentRepository->deleteByUserPosts($user->getId());
           $this->commentRepository->deleteByUserId($user->getId());
@@ -63,7 +70,7 @@ class UserDeleteService
           
           Logger::log()->warning('User deleted', ['username' => $user->getName()]);
 
-          return new UserDeleteResponse($user);
+          return new UserDeleteResponse($user, "User berhasil dihapus", 200);
         } catch (\Exception $e) {
           Database::rollbackTransaction();
           throw $e;

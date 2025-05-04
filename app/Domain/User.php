@@ -55,6 +55,8 @@ class User
   public function getPassword(): string { return $this->password; }
   public function getRole(): string { return $this->role; }
   public function getAvatar(): string { return $this->avatar; }
+  public function isMember(): bool { return $this->role == "member"; }
+  public function isAdmin(): bool { return $this->role == "admin"; }
 
   public function setName(string $name): void {
     if (strlen($name) < 5) {

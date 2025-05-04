@@ -64,7 +64,7 @@ class UserRegisterService
 
             Logger::log()->info('User Registered', ['username' => $user->getName()]);
 
-            return new UserRegisterResponse($user);
+            return new UserRegisterResponse($user, "User berhasil terdaftar", 200);
         } catch (\Exception $e) {
             Database::rollbackTransaction();
             throw $e;

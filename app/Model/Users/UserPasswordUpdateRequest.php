@@ -2,22 +2,20 @@
 
 namespace App\Model\Users;
 
-use App\Helper\ValidationHelper;
+use App\Model\Request;
 
-class UserPasswordUpdateRequest
+class UserPasswordUpdateRequest extends Request
 {
-    private ValidationHelper $validation;
-
     public ?int $userId = null;
     public ?string $oldPassword = null;
     public ?string $newPassword = null;
 
     public function __construct()
     {
-        $this->validation = new ValidationHelper();
+        parent::__construct();
     }
 
-    public function validate() 
+    public function validate(): void 
     {
         self::validateOldPassword($_POST['old_password'] ?? null);     
         self::validateNewPassword($_POST['new_password'] ?? null);     
@@ -25,16 +23,12 @@ class UserPasswordUpdateRequest
 
     private function validateOldPassword($oldPassword)
     {
-        $this->validation->rules("Password", $oldPassword, [ "required" => true ]);
-
-        $this->oldPassword = $this->validation->result();
+        $this->oldPassword = $this->validation->rules("Password", $oldPassword, [ "required" => true ]);
     }
 
     private function validateNewPassword($newPassword)
     {
-        $this->validation->rules("Password baru", $newPassword, [ "required" => true ]);
-
-        $this->newPassword = $this->validation->result();
+        $this->newPassword = $this->validation->rules("Password baru", $newPassword, [ "required" => true ]);
     }
 
  
