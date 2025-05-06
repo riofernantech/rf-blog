@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Model\Categories;
+
+use App\Domain\Category;
+use App\Model\Response;
+
+class CategoryCreateResponse extends Response
+{
+    public Category $category;
+
+    public function __construct(Category $category, ?string $message = null, int $code = 200)
+    {
+        $this->category = $category;
+        $this->setMessage($message);
+        $this->setCode($code);
+    }
+
+    public function toArray(): array
+    {
+        return [
+            "name" => $this->category->getName(),  
+            "desc" => $this->category->getDesc()   
+        ];
+    }
+}
