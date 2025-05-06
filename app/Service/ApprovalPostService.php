@@ -46,18 +46,17 @@ class ApprovalPostService
                 throw new DomainException("Hanya admin yang dapat akses");
             }
 
-            $messageResponse = "Post berhasil diapprove";
-
             if ($request->approval === "approve") {
                 $post->approve();
-                $postMessage = PostMessage::create($post->getId(), $request->message);
+                $messageResponse = "Post berhasil diapprove";
             } else if ($request->approval === "reject") {
                 $post->reject();
-                $postMessage = PostMessage::create($post->getId(), $request->message);
                 $messageResponse = "Post ditolak";
             } else {
                 throw new ValidationException("Perintah tidak diketahui");
             }
+
+            $postMessage = PostMessage::create($post->getId(), $request->message);
 
             $this->postRepository->update($post);
 

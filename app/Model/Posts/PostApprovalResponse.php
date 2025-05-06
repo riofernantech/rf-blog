@@ -9,7 +9,7 @@ class PostApprovalResponse extends Response
 {
     public Post $post;
 
-    public function __construct(Post $post, $message = null, $code = 200)
+    public function __construct(Post $post, ?string $message = null, int $code = 200)
     {
         $this->post = $post;
         $this->setMessage($message);

@@ -48,7 +48,7 @@ class RequestPublishPostService
             Database::commitTransaction();
 
             
-            return new PostReqPublishResponse($post);
+            return new PostReqPublishResponse($post, "Request publish berhasil", 200);
             
         } catch (\Exception $e) {
             Database::rollbackTransaction();

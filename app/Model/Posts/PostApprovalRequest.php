@@ -2,12 +2,10 @@
 
 namespace App\Model\Posts;
 
-use App\Helper\ValidationHelper;
+use App\Model\Request;
 
-class PostApprovalRequest
+class PostApprovalRequest extends Request
 {
-    private ValidationHelper $validation;
-
     public ?int $userId = null;
     public ?int $postId = null;
     public ?string $message = null;
@@ -15,10 +13,10 @@ class PostApprovalRequest
 
     public function __construct()
     {
-        $this->validation = new ValidationHelper();
+        parent::__construct();
     }
 
-    public function validate() 
+    public function validate(): void 
     {   
         self::validatePostId($_POST['post_id'] ?? null);     
         self::validateMessage($_POST['message'] ?? null);     
@@ -27,32 +25,26 @@ class PostApprovalRequest
 
     private function validatePostId($id)
     {
-        $this->validation->rules("Post ID", $id, [
+        $this->postId = $this->validation->rules("Post ID", $id, [
             "required" => true,
             "mustnum" => true
         ]);
-
-        $this->postId = intval($this->validation->result());
     }
 
     private function validateApproval($approval)
     {
-        $this->validation->rules("Approval", $approval, [
+        $this->approval = $this->validation->rules("Approval", $approval, [
             "required" => true,
             "mustinclude" => ["approve", "reject"]
         ]);
-
-        $this->approval = $this->validation->result();
     }
 
     private function validateMessage($message)
     {
-        $this->validation->rules("Message", $message, [
+        $this->message = $this->validation->rules("Message", $message, [
             "required" => true,
             "max" => 250
         ]);
-
-        $this->message = $this->validation->result();
     }
 
 }

@@ -4,11 +4,11 @@ namespace App\Service;
 
 use App\Helper\ImageHelper;
 use App\Config\Database;
-use App\Exception\NotFoundException;
 use App\Repository\PostRepository;
 use App\Repository\CategoryRepository;
 use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostUpdateResponse;
+use App\Exception\NotFoundException;
 use App\Exception\ValidationException;
 
 class UpdatePostService
@@ -30,15 +30,16 @@ class UpdatePostService
         try {
             Database::beginTransaction();
 
+            $post = $this->postRepository->findByIdAndUserId($request->postId, $request->userId);
+            if ($post == null) {
+                throw new NotFoundException("Post tidak ditemukan");
+            }
+            
             $category = $this->categoryRepository->findById($request->categoryId);
             if ($category == null) {
                 throw new ValidationException("Category tidak ada");
             }
             
-            $post = $this->postRepository->findByIdAndUserId($request->postId, $request->userId);
-            if ($post == null) {
-                throw new NotFoundException("Post tidak ditemukan");
-            }
 
             $thumbnail = $post->getThumbnail();
             $oldThumbnail = null;
@@ -65,7 +66,7 @@ class UpdatePostService
                 ImageHelper::deleteImage(["path" => "thumbnail", "name" => $oldThumbnail ]);
             }
             
-            return new PostUpdateResponse($post);
+            return new PostUpdateResponse($post, "Post berhasil diperbarui", 200);
             
         } catch (\Exception $e) {
             Database::rollbackTransaction();

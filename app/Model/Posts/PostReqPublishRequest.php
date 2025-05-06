@@ -2,13 +2,11 @@
 
 namespace App\Model\Posts;
 
-use App\Exception\ValidationException;
 use App\Helper\ValidationHelper;
+use App\Model\Request;
 
-class PostReqPublishRequest
+class PostReqPublishRequest extends Request
 {
-    private ValidationHelper $validation;
-
     public ?int $userId = null;
     public ?int $postId = null;
 
@@ -17,19 +15,17 @@ class PostReqPublishRequest
         $this->validation = new ValidationHelper();
     }
 
-    public function validate() 
+    public function validate(): void
     {   
         self::validatePostId($_POST['post_id'] ?? null);     
     }
 
-    private function validatePostId($id)
+    private function validatePostId($postId)
     {
-        $this->validation->rules("Post ID", $id, [
+        $this->postId = $this->validation->rules("Post ID", $postId, [
             "required" => true,
             "mustnum" => true
         ]);
-
-        $this->postId = intval($this->validation->result());
     }
 
 }

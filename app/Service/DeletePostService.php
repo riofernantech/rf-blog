@@ -43,7 +43,7 @@ class DeletePostService
             
             ImageHelper::deleteImage([ "path" => "thumbnail", "name" => $post->getThumbnail() ]);
             
-            return new PostDeleteResponse($post);
+            return new PostDeleteResponse($post, "Post berhasil dihapus", 200);
         } catch (\Exception $e) {
             Database::rollbackTransaction();
             throw $e;

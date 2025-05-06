@@ -2,34 +2,29 @@
 
 namespace App\Model\Posts;
 
-use App\Exception\ValidationException;
-use App\Helper\ValidationHelper;
+use App\Model\Request;
 
-class PostDeleteRequest
+class PostDeleteRequest extends Request
 {
-    private ValidationHelper $validation;
-
     public ?int $postId = null;
     public ?int $userId = null;
 
     public function __construct()
     {
-        $this->validation = new ValidationHelper();
+        parent::__construct();
     }
 
-    public function validate() 
+    public function validate(): void
     {
         self::validatePostId($_POST['post_id'] ?? null);     
     }
 
-    private function validatePostId($id)
+    private function validatePostId($postId)
     {
-        $this->validation->rules("Post ID", $id, [
+        $this->postId = $this->validation->rules("Post ID", $postId, [
             "required" => true,
             "mustnum" => true
         ]);
-
-        $this->postId = intval($this->validation->result());
     }
 
 }
