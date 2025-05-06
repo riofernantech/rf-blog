@@ -44,7 +44,7 @@ class CreateCommentService
             
             Database::commitTransaction();
             
-            return new CommentCreateResponse($comment, "Komentar berhasil dibuat");
+            return new CommentCreateResponse($comment, "Komentar berhasil dibuat", 201);
 
           } catch (\Exception $e) {
             Database::rollbackTransaction();

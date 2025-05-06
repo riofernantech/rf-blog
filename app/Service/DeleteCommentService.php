@@ -41,14 +41,14 @@ class DeleteCommentService
             $post = $this->postRepository->findById($comment->getPostId());
             if (!$post) { throw new NotFoundException('Post tidak ditemukan'); }
 
-            if ($user->getRole() === 'admin') {
+            $isAdmin = $user->getRole() === 'admin';
+            $isPostOwner = $post->getUserId() === $request->userId;
+            $isCommentOwner = $comment->getUserId() === $request->userId;
+
+            if ($isAdmin || $isPostOwner || $isCommentOwner) {
                 $this->commentRepository->deleteById($comment);
             } else {
-                if ($post->getUserId() === $request->userId || $comment->getUserId() === $request->userId) {
-                    $this->commentRepository->deleteById($comment);
-                } else {
-                    throw new DomainException('Anda tidak memiliki akses untuk menghapus komentar ini');
-                }
+                throw new DomainException('Anda tidak memiliki akses untuk menghapus komentar ini');
             }
 
             Database::commitTransaction();

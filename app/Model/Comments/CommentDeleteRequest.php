@@ -16,7 +16,7 @@ class CommentDeleteRequest extends Request
 
     public function validate(): void
     {
-        self::validateId($_POST['id'] ?? null);             
+        self::validateId($_POST['comment_id'] ?? null);             
     }
 
     private function validateId($commentId)

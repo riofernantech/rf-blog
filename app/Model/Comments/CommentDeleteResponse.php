@@ -9,7 +9,7 @@ class CommentDeleteResponse extends Response
 {
     public Comment $comment;
 
-    public function __construct(Comment $comment, $message = null, $code = 200)
+    public function __construct(Comment $comment, ?string $message = null, int $code = 200)
     {
         $this->comment = $comment;
         $this->setMessage($message);

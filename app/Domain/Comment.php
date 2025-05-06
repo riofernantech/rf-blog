@@ -60,6 +60,10 @@ class Comment
     if (empty($body)) {
         throw new DomainException("Komentar tidak boleh kosong");
     }
+    if (strlen($body) > 250) {
+        throw new DomainException("Komentar tidak boleh lebih dari 250 karakter");
+    }
+    
     $this->body = $body;
   }
 }
