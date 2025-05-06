@@ -8,12 +8,7 @@ class ValidationHelper
 {
   private $param;
 
-  private function result()
-  {
-    return $this->param;
-  }
-
-  public function rules(string $field, mixed $param, array $rules): void
+  public function rules(string $field, mixed $param, array $rules): mixed
   {
     $this->param = $param;
 
@@ -72,7 +67,7 @@ class ValidationHelper
       }
     }
 
-    $this->result();
+    return $this->param;
   }
 
   public function validateValidParam(string $field)

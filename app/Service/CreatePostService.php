@@ -3,7 +3,6 @@
 namespace App\Service;
 
 use App\Domain\Post;
-use App\Helper\Helper;
 use App\Config\Database;
 use App\Helper\ImageHelper;
 use App\Repository\PostRepository;
@@ -39,7 +38,7 @@ class CreatePostService
             $thumbnail = "default.png";
 
             if ($request->thumbnail) {
-                $thumbnail = ImageHelper::generateImageName($request->thumbnail, "thumbnail");
+                $thumbnail = ImageHelper::generateImageName($request->thumbnail);
             }
 
             $post = Post::createPost(
@@ -61,7 +60,7 @@ class CreatePostService
                 ImageHelper::uploadImage($request->thumbnail, 'thumbnail', $thumbnail);
             }
             
-            return new PostCreateResponse($post);
+            return new PostCreateResponse($post, "Post berhasil dibuat", 201);
 
         } catch (\Exception $e) {
             Database::rollbackTransaction();

@@ -5,12 +5,10 @@ namespace App\Model\Posts;
 use App\Exception\ValidationException;
 use App\Helper\Helper;
 use App\Helper\ImageHelper;
-use App\Helper\ValidationHelper;
+use App\Model\Request;
 
-class PostCreateRequest
+class PostCreateRequest extends Request
 {
-    private ValidationHelper $validation;
-
     public ?int $userId = null;
     public ?int $categoryId = null;
     public ?string $title = null;
@@ -20,7 +18,7 @@ class PostCreateRequest
 
     public function __construct()
     {
-        $this->validation = new ValidationHelper();
+        parent::__construct();
     }
 
     /**
@@ -37,28 +35,26 @@ class PostCreateRequest
 
     private function validateTitle($title): void
     {
-        $this->validation->rules("Judul", $title, [
+        $this->title = $this->validation->rules("Judul", $title, [
             "required" => true,
             "trim" => true
         ]);
-
-        $this->title = $this->validation->result();
     }
 
     private function validateTags($tags): void
     {   
-        $this->validation->rules("Tags", $tags, [
+        $result = $this->validation->rules("Tags", $tags, [
             "required" => false,
             "tojson" => true,
             "mustarray" => true,
             "maxarray" => 3
         ]);
 
-        $result = $this->validation->result() ? $this->validation->result() : [];
+        $result = $result ?? [];
 
         foreach ($result as $tag) 
         {
-            $this->validation->rules("Tag", $tag, [
+            $tagItem = $this->validation->rules("Tag", $tag, [
                 "required" => true,
                 "muststring" => true,
                 "mustexclude" => $this->tags,
@@ -66,39 +62,37 @@ class PostCreateRequest
                 "max" => 10
             ]);
 
-            array_push($this->tags, $tag);
+            array_push($this->tags, $tagItem);
         }
 
     }
 
     private function validateBody($body)
     {
-        $this->validation->rules("Konten", $body, ["required" => true]);
-        $this->body = $this->validation->result();
+        $this->body = $this->validation->rules("Konten", $body, ["required" => true]);
     }
     
     private function validateCategoryId($category_id)
     {
-        $this->validation->rules("Kategori", $category_id, [
+        $this->categoryId = $this->validation->rules("Kategori", $category_id, [
             "required" => true,
             "mustnum" => true
         ]);
-
-        $this->categoryId = intval($this->validation->result());
     }
 
-    private function validateThumbnail($thumbnail)
+    private function validateThumbnail($thumbnail): void
     {
-        if ( Helper::is_requestFileExist($thumbnail) && !is_null($thumbnail) ) {
-             $result = ImageHelper::validationImage($thumbnail);
-            if ($result["result"] == false) {
-                throw new ValidationException($result["message"]);
-            } elseif ($result["result"] == true) {
-                $this->thumbnail = $thumbnail;
-            }
-        } else {
+        if (!Helper::is_requestFileExist($thumbnail)) {
             $this->thumbnail = null;
+            return;
         }
 
+        $result = ImageHelper::validationImage($thumbnail);
+
+        if (!$result['result']) {
+            throw new ValidationException($result['message']);
+        }
+
+        $this->thumbnail = $thumbnail;
     }
 }

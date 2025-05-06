@@ -3,14 +3,17 @@
 namespace App\Model\Posts;
 
 use App\Domain\Post;
+use App\Model\Response;
 
-class PostCreateResponse
+class PostCreateResponse extends Response
 {
     public Post $post;
 
-    public function __construct(Post $post)
+    public function __construct(Post $post, ?string $message = null, int $code = 200)
     {
         $this->post = $post;
+        $this->setMessage($message);
+        $this->setCode($code);
     }
 
     public function toArray(): array
