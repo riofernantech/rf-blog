@@ -23,11 +23,11 @@ class CategoryCreateRequest extends Request
 
     private function validateName($name): void
     {
-        $this->name = $this->validation->rules("Komen", $name, [ "required" => true ]);
+        $this->name = $this->validation->rules("Kategori", $name, [ "required" => true ]);
     }
 
     private function validateDesc($desc): void
     {
-        $this->desc = $this->validation->rules("Post ID", $desc, [ "required" => true, "mustnum" => true ]);
+        $this->desc = $this->validation->rules("Deskripsi", $desc, [ "required" => true, "mustnum" => true ]);
     }
 }
