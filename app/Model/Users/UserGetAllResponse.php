@@ -2,15 +2,17 @@
 
 namespace App\Model\Users;
 
-use App\Domain\Post;
+use App\Model\Response;
 
-class UserShowAllResponse
+class UserGetAllResponse extends Response
 {
     public array $result;
 
-    public function __construct($result)
+    public function __construct($result, ?string $message = null, int $code = 200)
     {
         $this->result = $result;
+        $this->setCode($code);
+        $this->setMessage($message);
     }
 
     public function toArray(): array

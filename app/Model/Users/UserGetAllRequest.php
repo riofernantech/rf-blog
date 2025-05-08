@@ -2,7 +2,7 @@
 
 namespace App\Model\Users;
 
-class UserShowAllRequest
+class UserGetAllRequest
 {
     public int $page;
     public int $limit;
