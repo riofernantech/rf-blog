@@ -2,9 +2,9 @@
 
 namespace App\Model\Posts;
 
-class PostShowBySearchRequest
+class PostGetAllBySearchRequest
 {
-    public string $searc;
+    public string $search;
     public int $page;
     public int $limit;
     public string $order;

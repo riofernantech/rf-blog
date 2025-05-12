@@ -198,7 +198,7 @@ class Post {
         } else {
             $this->is_draft = 0;
             $this->is_published = 0;
-            $this->is_approved = "pending";
+            $this->pending();
         }
 
     }
@@ -254,8 +254,7 @@ class Post {
     static function generateSlug($string): string
     {
       $generator = new SlugGenerator();
-      $result = $generator->generate($string); 
-      return $result;
+      return $generator->generate($string); 
     }
 
 }

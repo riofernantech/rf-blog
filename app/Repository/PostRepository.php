@@ -14,7 +14,7 @@ class PostRepository
   }
   
   // find all posts with pagination 
-  public function getTotalPosts(): int 
+  public function getTotal(): int 
   {
     $statement = $this->connection->query("SELECT COUNT(*) as total FROM posts WHERE posts.is_published = 1");
     
@@ -22,7 +22,7 @@ class PostRepository
     return (int)$result['total'];
   }
 
-  public function findAllWithPagination($request): ?array
+  public function findAllPaginated(int $limit, int $offset, string $order): ?array
   {
       $statement = $this->connection->prepare(
         "SELECT posts.*, 
@@ -33,15 +33,13 @@ class PostRepository
         FROM posts 
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
-        WHERE posts.status = 1
-        ORDER BY posts.created_at $request->order
+        WHERE posts.is_published = 1
+        ORDER BY posts.created_at $order
         LIMIT :limit 
         OFFSET :offset"
       );
       
-      $offset = $request->getOffset();
-      
-      $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
+      $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
       $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
       $statement->execute();
       
@@ -57,13 +55,13 @@ class PostRepository
   }
   
   // find all posts category with pagination 
-  public function getTotalPostsCategory(string $category): int 
+  public function getTotalByCategory(string $category): int 
   {
     $statement = $this->connection->prepare(
       "SELECT COUNT(*) as total 
       FROM posts JOIN category 
       ON posts.category_id = category.id 
-      WHERE category.name = ? AND posts.status = 1"
+      WHERE category.name = ? AND posts.is_published = 1"
     );
     $statement->execute([$category]);
     
@@ -71,7 +69,12 @@ class PostRepository
     return (int)$result['total'];
   }
 
-  public function findByCategoryWithPagination($request): ?array
+  public function findByCategoryPaginated(
+    int $limit, 
+    int $offset, 
+    string $category, 
+    string $order
+  ): ?array
   {
       $statement = $this->connection->prepare(
         "SELECT posts.*, 
@@ -82,16 +85,14 @@ class PostRepository
         FROM posts 
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
-        WHERE category.name = :category AND posts.status = 1
-        ORDER BY posts.created_at $request->order
+        WHERE category.name = :category AND posts.is_published = 1
+        ORDER BY posts.created_at $order
         LIMIT :limit
         OFFSET :offset"
       );
-
-      $offset = $request->getOffset();
       
-      $statement->bindParam(':category', $request->category, $this->connection::PARAM_STR);
-      $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
+      $statement->bindParam(':category', $category, $this->connection::PARAM_STR);
+      $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
       $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
       $statement->execute();
 
@@ -107,14 +108,14 @@ class PostRepository
   }
   
   // find all posts search with pagination 
-  public function getTotalPostsSearch(string $search): int 
+  public function getTotalBySearch(string $search): int 
   {
     $statement = $this->connection->prepare(
       "SELECT COUNT(*) as total 
       FROM posts 
       JOIN category ON posts.category_id = category.id 
       JOIN users ON posts.user_id = users.id 
-      WHERE posts.status = 1 AND (
+      WHERE posts.is_published = 1 AND (
         posts.title LIKE :search
         OR category.name LIKE :search
         OR users.name LIKE :search
@@ -129,7 +130,12 @@ class PostRepository
     return (int)$result['total'];
   }
 
-  public function findBySearchWithPagination($request): ?array
+  public function findBySearchPaginated(
+    int $limit, 
+    int $offset, 
+    string $search, 
+    string $order
+  ): ?array
   {
       $statement = $this->connection->prepare(
         "SELECT posts.*, 
@@ -140,20 +146,19 @@ class PostRepository
         FROM posts 
         JOIN category ON posts.category_id = category.id 
         JOIN users ON posts.user_id = users.id 
-        WHERE posts.status = 1 AND (
+        WHERE posts.is_published = 1 AND (
           posts.title LIKE :search
           OR category.name LIKE :search
           OR users.name LIKE :search )
-        ORDER BY posts.created_at $request->order
+        ORDER BY posts.created_at $order
         LIMIT :limit
         OFFSET :offset"
       );
       
-      $offset = $request->getOffset();
-      $searchWildcard = "%$request->search%"; 
+      $searchWildcard = "%$search%"; 
 
       $statement->bindParam(':search', $searchWildcard, $this->connection::PARAM_STR);
-      $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
+      $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
       $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
       $statement->execute();
       
@@ -169,33 +174,43 @@ class PostRepository
   }
   
   // find all posts user with pagination 
-  public function getTotalPostsUser(int $user_id, int $is_draft): int 
+  public function getTotalByUser(int $user_id, int $is_draft, int $is_published): int 
   {
-    $statement = $this->connection->prepare("SELECT COUNT(*) as total FROM posts WHERE posts.user_id = ? AND posts.is_draft = ?");
-    $statement->execute([$user_id, $is_draft]);
+    $statement = $this->connection->prepare(
+      "SELECT COUNT(*) as total FROM posts 
+      WHERE posts.user_id = ? AND posts.is_draft = ? AND posts.is_published = ?"
+    );
+    $statement->execute([$user_id, $is_draft, $is_published]);
     
     $result = $statement->fetch($this->connection::FETCH_ASSOC);
     return (int)$result['total'];
   }
   
-  public function findByUserIdWithPagination($request): ?array
+  public function findByUserPaginated(
+    int $limit, 
+    int $offset, 
+    int $user_id,
+    int $is_draft,
+    int $is_published,
+    string $order
+  ): ?array
   {
     $statement = $this->connection->prepare(
-      "SELECT posts.*,
-       category.name as category_name 
+      "SELECT posts.*, category.name as category_name 
       FROM posts
       JOIN category ON posts.category_id = category.id 
-      WHERE posts.user_id = :user_id AND posts.status = :status
-      ORDER BY posts.created_at $request->order
+      WHERE posts.user_id = :user_id 
+        AND posts.is_published = :is_published 
+        AND posts.is_draft = :is_draft
+      ORDER BY posts.created_at $order
       LIMIT :limit
       OFFSET :offset"
     );
-
-    $offset = $request->getOffset();
     
-    $statement->bindParam(':user_id', $request->user_id, $this->connection::PARAM_INT);
-    $statement->bindParam(':status', $request->status, $this->connection::PARAM_STR);
-    $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
+    $statement->bindParam(':user_id', $user_id, $this->connection::PARAM_INT);
+    $statement->bindParam(':is_published', $is_published, $this->connection::PARAM_INT);
+    $statement->bindParam(':is_draft', $is_draft, $this->connection::PARAM_INT);
+    $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
     $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
     $statement->execute();
     
@@ -280,7 +295,7 @@ class PostRepository
     }
   }
 
-  public function findByIdAndSlug(int $id, string $slug, $relation = TRUE): ?array
+  public function findByIdAndSlug(int $id, string $slug, $include = true): ?array
   {
     $statement = $this->connection->prepare(
       "SELECT posts.*,
@@ -294,16 +309,17 @@ class PostRepository
        WHERE posts.id = ? AND slug LIKE ?"
       );
 
-    if ($relation == FALSE) {
-      $statement = $this->connection->prepare("SELECT * FROM posts WHERE id = ? AND slug = ?");
+    if (!$include) {
+      $statement = $this->connection->prepare(
+        "SELECT * FROM posts WHERE id = ? AND slug = ?" 
+      );
     }
 
     $statement->execute([$id, "%$slug%"]);
 
     try {
       if ($row = $statement->fetch($this->connection::FETCH_ASSOC)) {
-        $post = $row;
-        return $post;
+        return $row;
       } else {
         return null;
       }
@@ -367,20 +383,39 @@ class PostRepository
     }
   }
   
-  // public function updateStatus(Post $post): Post 
-  // {
-  //   try {
-  //       $statement = $this->connection->prepare("UPDATE posts SET status = ? WHERE posts.id = ? AND posts.user_id = ?");
-  //       $statement->execute([
-  //         $post->status, 
-  //         $post->id,
-  //         $post->user_id
-  //       ]);
-  //       return $post;
-  //   } catch (Exception $e) {
-  //     throw $e;
-  //   }
-  // }
+  public function updatePublish(Post $post): Post 
+  {
+    try {
+        $statement = $this->connection->prepare(
+          "UPDATE posts SET is_published = ? WHERE posts.id = ? AND posts.user_id = ?"
+        );
+        $statement->execute([
+          $post->isPublished(), 
+          $post->getId(),
+          $post->getUserId()
+        ]);
+        return $post;
+    } catch (\Exception $e) {
+      throw $e;
+    }
+  }
+
+  public function updateApproval(Post $post): Post 
+  {
+    try {
+        $statement = $this->connection->prepare(
+          "UPDATE posts SET is_approved = ? WHERE posts.id = ? AND posts.user_id = ?"
+        );
+        $statement->execute([
+          $post->isApproved(), 
+          $post->getId(),
+          $post->getUserId()
+        ]);
+        return $post;
+    } catch (\Exception $e) {
+      throw $e;
+    }
+  }
   
   public function deleteByIdAndUserId(Post $post): ?Post
   {

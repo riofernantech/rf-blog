@@ -2,7 +2,7 @@
 
 namespace App\Model\Posts;
 
-class PostShowAllRequest
+class PostGetAllRequest
 {
     public int $page;
     public int $limit;

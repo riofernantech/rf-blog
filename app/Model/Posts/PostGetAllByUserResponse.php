@@ -2,20 +2,23 @@
 
 namespace App\Model\Posts;
 
-use App\Domain\Post;
+use App\Model\Response;
 
-class PostShowAllResponse
+class PostGetAllByUserResponse extends Response
 {
     public array $result;
 
-    public function __construct($result)
+    public function __construct($result, ?string $message = null, int $code = 200)
     {
         $this->result = $result;
+        $this->setMessage($message);
+        $this->setCode($code);
     }
 
     public function toArray(): array
     {
         return [
+            "user_id" => $this->result["user_id"],
             "posts" => $this->result["posts"],
             "totalpages" => $this->result["totalpages"],
             "page" => $this->result["page"]

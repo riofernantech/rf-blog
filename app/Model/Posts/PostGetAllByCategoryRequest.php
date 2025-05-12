@@ -2,18 +2,16 @@
 
 namespace App\Model\Posts;
 
-class PostShowByUserRequest
+class PostGetAllByCategoryRequest
 {
-    public int $user_id;
-    public int $status;
+    public string $category;
     public int $page;
     public int $limit;
     public string $order;
 
-    public function __construct(int $user_id, int $status, int $page, int $limit, string $order = "DESC")
+    public function __construct(string $category, int $page, int $limit, string $order = "DESC")
     {
-        $this->user_id = $user_id;
-        $this->status = $status;
+        $this->category = $category;
         $this->page = $page;
         $this->limit = $limit;
         $this->order = $order;
