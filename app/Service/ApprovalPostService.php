@@ -46,14 +46,18 @@ class ApprovalPostService
                 throw new DomainException("Hanya admin yang dapat akses");
             }
 
-            if ($request->approval === "approve") {
-                $post->approve();
-                $messageResponse = "Post berhasil diapprove";
-            } else if ($request->approval === "reject") {
-                $post->reject();
-                $messageResponse = "Post ditolak";
-            } else {
-                throw new ValidationException("Perintah tidak diketahui");
+            switch ($request->approval) {
+                case "approve":
+                    $post->approve();
+                    $post->publish();
+                    $messageResponse = "Post berhasil diapprove";
+                    break;
+                case "reject":
+                    $post->reject();
+                    $messageResponse = "Post ditolak";
+                    break;
+                default:
+                    throw new ValidationException("Parameter tidak valid");
             }
 
             $postMessage = PostMessage::create($post->getId(), $request->message);

@@ -192,15 +192,17 @@ class Post {
             throw new DomainException("Post sudah diajukan");
         }
 
-        if ($this->is_approved == "approved") {
-            $this->is_draft = 0;
-            $this->is_published = 1;
-        } else {
-            $this->is_draft = 0;
-            $this->is_published = 0;
-            $this->pending();
-        }
+        $this->is_draft = 0;
+        $this->is_published = 0;
+        $this->pending();
+    }
 
+    public function publish(): void {
+        if ($this->is_published == 1) {
+            throw new DomainException("Post sudah dipublish");
+        }
+        $this->is_published = 1;
+        $this->is_draft = 0;
     }
 
     public function unpublish(): void {
@@ -216,14 +218,9 @@ class Post {
     }
 
     public function approve(): void {
-        if ($this->is_published == 1) {
-            throw new DomainException("Post sudah dipublish");
-        }
         if ($this->is_approved != "pending" || $this->is_draft != 0) {
             throw new DomainException("Post harus berada di tahap request untuk disetujui");
         }
-        $this->is_draft = 0;
-        $this->is_published = 1;
         $this->is_approved = "approved";
     }
     
@@ -235,8 +232,7 @@ class Post {
         if ($this->is_draft == 1) {
             throw new DomainException("Tidak bisa reject draft");
         }
-        $this->is_draft = 1;
-        $this->is_published = 0;
+        self::toDraft();
         $this->is_approved = "reject";
     }
 

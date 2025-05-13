@@ -5,7 +5,7 @@ namespace App\Model\Posts;
 use App\Domain\Post;
 use App\Model\Response;
 
-class PostReqPublishResponse extends Response
+class PostPublishResponse extends Response
 {
     public Post $post;
 
