@@ -3,7 +3,6 @@
 namespace App\Service;
 
 use App\Config\Database;
-use App\Domain\Category;
 use App\Exception\DomainException;
 use App\Exception\NotFoundException;
 use App\Repository\UserRepository;
@@ -41,10 +40,7 @@ class UpdateCategoryService
                 throw new DomainException("Tidak ada yang diubah");
             }
 
-            $category = Category::create(
-                $request->name, 
-                $request->desc
-            );
+            $category->update( $request->name, $request->desc );
 
             $this->categoryRepository->update($category);
             

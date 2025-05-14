@@ -19,6 +19,7 @@ class CategoryUpdateResponse extends Response
     public function toArray(): array
     {
         return [
+            "id" => $this->category->getId(),
             "name" => $this->category->getName(),  
             "desc" => $this->category->getDesc()   
         ];

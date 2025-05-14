@@ -3,8 +3,8 @@
 namespace App\Service;
 
 use App\Domain\Post;
+use App\Exception\NotFoundException;
 use App\Repository\PostRepository;
-use App\Exception\ValidationException;
 use App\Model\Posts\PostGetAllRequest;
 use App\Model\Posts\PostGetAllResponse;
 use App\Model\Posts\PostGetAllByUserRequest;
@@ -29,7 +29,7 @@ class GetPostService
     /**
      * @param PostGetAllRequest $request
      * @return PostGetAllResponse
-     * @throws ValidationException
+     * @throws NotfoundException
      */
     public function getAll(PostGetAllRequest $request): PostGetAllResponse
     {
@@ -43,7 +43,7 @@ class GetPostService
             );
 
             if ($posts == null) {
-                throw new ValidationException("Data tidak ditemukan");
+                throw new NotFoundException("Data tidak ditemukan");
             }
 
             $totalPosts = $this->postRepository->getTotal();
@@ -65,7 +65,7 @@ class GetPostService
     /**
      * @param PostGetAllByCategoryRequest $request
      * @return PostGetAllByCategoryResponse
-     * @throws ValidationException
+     * @throws NotfoundException
      */
     public function getAllByCategory(PostGetAllByCategoryRequest $request): PostGetAllByCategoryResponse
     {
@@ -80,7 +80,7 @@ class GetPostService
             );
 
             if ($posts == null) {
-                throw new ValidationException("Data tidak ditemukan");
+                throw new NotFoundException("Data tidak ditemukan");
             }
 
             $totalPosts = $this->postRepository->getTotalByCategory($request->category);
@@ -103,7 +103,7 @@ class GetPostService
     /**
      * @param PostGetAllBySearchRequest $request
      * @return PostGetAllBySearchResponse
-     * @throws ValidationException
+     * @throws NotfoundException
      */
     public function getAllBySearch(PostGetAllBySearchRequest $request): PostGetAllBySearchResponse
     {
@@ -118,7 +118,7 @@ class GetPostService
             );
 
             if ($posts == null) {
-                throw new ValidationException("Data tidak ditemukan");
+                throw new NotFoundException("Data tidak ditemukan");
             }
 
             $totalPosts = $this->postRepository->getTotalBySearch($request->search);
@@ -141,7 +141,7 @@ class GetPostService
     /**
      * @param PostGetAllByUserRequest $request
      * @return PostGetAllByUserResponse
-     * @throws ValidationException
+     * @throws NotfoundException
      */
     public function getAllByUser(PostGetAllByUserRequest $request): PostGetAllByUserResponse
     {
@@ -158,7 +158,7 @@ class GetPostService
             );
 
             if ($posts == null) {
-                throw new ValidationException("Tidak ada postingan");
+                throw new NotFoundException("Tidak ada postingan");
             }
 
             $totalPosts = $this->postRepository->getTotalByUser(
@@ -196,14 +196,14 @@ class GetPostService
     /**
      * @param int $postId
      * @return Post|null
-     * @throws ValidationException
+     * @throws NotFoundException
      */
     public function getById(int $postId): ?Post
     {
         try {
             $post = $this->postRepository->findById($postId);
             if ($post == null) {
-                throw new ValidationException("Post tidak ditemukan");
+                throw new NotFoundException("Post tidak ditemukan");
             }
             return $post;
         } catch (\Exception $e) {
@@ -214,7 +214,7 @@ class GetPostService
     /**
      * @param PostGetByIdAndSlugRequest $request
      * @return PostGetByIdAndSlugResponse
-     * @throws ValidationException
+     * @throws NotFoundException
      */
     public function getByIdAndSlug(PostGetByIdAndSlugRequest $request): PostGetByIdAndSlugResponse
     {
@@ -226,7 +226,7 @@ class GetPostService
             );
             
             if ($post == null || $post["is_published"] == 0) { 
-                throw new ValidationException("Post tidak ditemukan"); 
+                throw new NotFoundException("Post tidak ditemukan"); 
             }
             
             return new PostGetByIdAndSlugResponse($post, "Menampilkan data post berdasarkan id dan slug");

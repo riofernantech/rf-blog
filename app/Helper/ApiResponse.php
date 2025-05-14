@@ -4,7 +4,7 @@ namespace App\Helper;
 
 class ApiResponse
 {
-    public static function success($data = null, string $message = null, int $code = 200): array
+    public static function success($data = null, ?string $message = null, int $code = 200): array
     {
         return [
             'status' => 'success',
