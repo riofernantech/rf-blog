@@ -16,6 +16,12 @@ use App\Middleware\MustNotLoginMiddleware;
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
 
+Router::post('/api/post/create', PostController::class, 'create', [MustLoginMiddleware::class]);
+Router::post('/api/post/update', PostController::class, 'update', [MustLoginMiddleware::class]);
+Router::post('/api/post/delete', PostController::class, 'delete', [MustLoginMiddleware::class]);
+Router::post('/api/post/publish', PostController::class, 'publish', [MustLoginMiddleware::class]);
+Router::post('/api/post/approval', PostController::class, 'approval', [MustLoginMiddleware::class]);
+
 Router::post('/api/user/register', UserController::class, 'register', [MustNotLoginMiddleware::class]);
 Router::post('/api/user/login', UserController::class, 'login', [MustNotLoginMiddleware::class]);
 Router::post('/api/user/update', UserController::class, 'update', [MustLoginMiddleware::class]);

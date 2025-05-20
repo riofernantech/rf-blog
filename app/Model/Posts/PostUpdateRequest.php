@@ -25,9 +25,9 @@ class PostUpdateRequest extends Request
     public function validate(): void
     {
         self::validatePostId($_POST['post_id'] ?? null);             
-        self::validateCategoryId($_POST['category_id'] ?? null);             
         self::validateTitle($_POST['title'] ?? null);     
         self::validateBody($_POST['body'] ?? null);
+        self::validateCategoryId($_POST['category_id'] ?? null);             
         self::validateTags($_POST['tags'] ?? null);  
         self::validateThumbnail($_FILES['thumbnail'] ?? null);     
     }
