@@ -3,85 +3,82 @@
 namespace App\Controller;
 
 use App\App\View;
-use App\Config\Database;
-use App\Exception\ValidationException;
-use App\Repository\SessionRepository;
-use App\Repository\UserRepository;
-use App\Repository\CommentRepository;
-use App\Model\Comments\CommentAddRequest;
-use App\Model\Comments\CommentDeleteRequest;
+use App\Helper\ApiResponse;
+use App\Factories\SessionFactory;
+use App\Factories\CreateCommentFactory;
+use App\Factories\DeleteCommentFactory;
 use App\Service\SessionService;
-use App\Service\CommentService;
+use App\Service\CreateCommentService;
+use App\Service\DeleteCommentService;
+use App\Model\Comments\CommentCreateRequest;
+use App\Model\Comments\CommentDeleteRequest;
+use App\Exception\AppException;
 
 class CommentController
 {
   private SessionService $sessionService;
-  private CommentService $commentService;
+  private CreateCommentService $createCommentService;
+  private DeleteCommentService $deleteCommentService;
   
   public function __construct()
   {
-    $connection = Database::getConnection();
-
-    $userRepository = new UserRepository($connection);
-    $sessionRepository = new SessionRepository($connection);
-    $this->sessionService = new SessionService($sessionRepository, $userRepository);
-
-    $commentRepository = new CommentRepository($connection);
-    $this->commentService = new CommentService($commentRepository);
+    $this->sessionService = SessionFactory::create();
+    $this->createCommentService = CreateCommentFactory::create();
+    $this->deleteCommentService = DeleteCommentFactory::create();
   }
   
-  // ***
-  // serve add comment
-  // ***
-  public function postAdd()
+  public function create()
   {
     $user = $this->sessionService->current();
-    $request = new CommentAddRequest();
-    $request->user_id = $user->id;
+
+    $request = new CommentCreateRequest();
+    $request->userId = $user->getId();
 
     try {
       $request->validate();
-      $comment = $this->commentService->add($request)->toArray();
-      view::renderJson($comment, 200);
-    } catch (ValidationException $exception) {
-      view::renderJson($exception->getMessage(), 301);
+      $result = $this->createCommentService->execute($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
     }
   }
   
-  // ***
-  // serve delete comment
-  // ***
-  public function postDelete()
+
+  public function delete()
   {
     $user = $this->sessionService->current();
+    
     $request = new CommentDeleteRequest();
-    $request->user_id = $user->id;
+    $request->userId = $user->getId();
 
     try {
       $request->validate();
-      $comment = $this->commentService->delete($request)->toArray();
-      view::renderJson($comment, 200);
-    } catch (ValidationException $exception) {
-      view::renderJson($exception->getMessage(), 301);
+      $result = $this->deleteCommentService->execute($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
     }
   }
 
-  // ***
-  // serve delete comment that the comment is in your post
-  // ***
-  public function deleteByUserPost()
-  {
-    $user = $this->sessionService->current();
-    $request = new CommentDeleteRequest();
-    $request->user_id = $user->id;
-
-    try {
-      $request->validate();
-      $comment = $this->commentService->deleteByUserPost($request)->toArray();
-      view::renderJson($comment, 200);
-    } catch (ValidationException $exception) {
-      view::renderJson($exception->getMessage(), 301);
-    }
-  }
   
 }

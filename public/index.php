@@ -5,11 +5,11 @@ require_once __DIR__ . '/../vendor/autoload.php';
 use App\App\Router;
 use App\Controller\HomeController;
 use App\Controller\AuthController;
+use App\Controller\DashboardController;
+use App\Controller\AdminController;
 use App\Controller\UserController;
 use App\Controller\PostController;
 use App\Controller\CommentController;
-use App\Controller\DashboardController;
-use App\Controller\AdminController;
 use App\Middleware\MustLoginMiddleware;
 use App\Middleware\MustNotLoginMiddleware;
 
@@ -27,6 +27,9 @@ Router::post('/api/user/login', UserController::class, 'login', [MustNotLoginMid
 Router::post('/api/user/update', UserController::class, 'update', [MustLoginMiddleware::class]);
 Router::post('/api/user/updatepassword', UserController::class, 'updatePassword', [MustLoginMiddleware::class]);
 Router::post('/api/user/delete', UserController::class, 'delete', [MustLoginMiddleware::class]);
+
+Router::post('/api/comment/create', CommentController::class, 'create', [MustLoginMiddleware::class]);
+Router::post('/api/comment/delete', CommentController::class, 'delete', [MustLoginMiddleware::class]);
 
 Router::run();
 
