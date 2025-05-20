@@ -22,7 +22,7 @@ class GetUserService
      * @return UserGetAllResponse
      * @throws \Exception
      */
-    public function getAllPagination(UserGetAllRequest $request): UserGetAllResponse
+    public function getAll(UserGetAllRequest $request): UserGetAllResponse
     {
         $request->order = strtoupper($request->order);
         if (!in_array($request->order, ['ASC', 'DESC'])) {

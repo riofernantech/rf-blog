@@ -2,14 +2,16 @@
 
 namespace App\Model\Comments;
 
-class CommentShowAllRequest
+class CommentGetByUserPostsRequest
 {
+    public int $userId;
     public int $page;
     public int $limit;
     public string $order;
 
-    public function __construct(int $page, int $limit, string $order = "DESC")
+    public function __construct(int $userId, int $page, int $limit, string $order = "DESC")
     {
+        $this->userId = $userId;
         $this->page = $page;
         $this->limit = $limit;
         $this->order = $order;

@@ -47,7 +47,7 @@ class CommentRepository
     
   }
 
-  public function findAllWithPagination($request): ?array
+  public function findAllPaginated(int $limit, int $offset, string $order): ?array
   {
     $statement = $this->connection->prepare(
       "SELECT comments.id, comments.date, comments.body, comments.post_id, comments.user_id, 
@@ -55,14 +55,12 @@ class CommentRepository
        FROM comments 
        JOIN users ON comments.user_id = users.id
        JOIN posts ON comments.post_id = posts.id 
-       ORDER BY comments.date $request->order
+       ORDER BY comments.date $order
        LIMIT :limit
        OFFSET :offset"
     );
 
-    $offset = $request->getOffset();
-
-    $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
+    $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
     $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
     $statement->execute();
     
@@ -127,10 +125,10 @@ class CommentRepository
     }
   }
   
-  public function findByPostId(int $post_id, $relation = TRUE): ?array
+  public function findByPostId(int $post_id, $include = true): ?array
   {
     $statement = $this->connection->prepare("SELECT comments.id, comments.date, comments.body, comments.post_id, comments.user_id, users.name as user_name, users.avatar as user_avatar FROM comments JOIN users ON comments.user_id = users.id WHERE comments.post_id = ?");
-    if ($relation == FALSE) {
+    if ($include == FALSE) {
       $statement = $this->connection->prepare("SELECT * FROM comments WHERE comments.post_id = ?");
     }
     
@@ -149,7 +147,7 @@ class CommentRepository
     
   }
 
-  public function findByUserPosts($request): ?array
+  public function findByUserPosts(int $limit, int $offset, int $user_id, string $order): ?array
   {
     $statement = $this->connection->prepare(
       "SELECT comments.id, comments.date, comments.body, comments.post_id, comments.user_id, 
@@ -158,14 +156,13 @@ class CommentRepository
        JOIN users ON comments.user_id = users.id 
        JOIN posts ON comments.post_id = posts.id 
        WHERE posts.user_id = :user_id
+       ORDER BY comments.date $order
        LIMIT :limit
        OFFSET :offset"
     );
 
-    $offset = $request->getOffset();
-
-    $statement->bindParam(':user_id', $request->user_id, $this->connection::PARAM_STR);
-    $statement->bindParam(':limit', $request->limit, $this->connection::PARAM_INT);
+    $statement->bindParam(':user_id', $user_id, $this->connection::PARAM_STR);
+    $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
     $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
     $statement->execute();
     

@@ -2,15 +2,17 @@
 
 namespace App\Model\Comments;
 
-use App\Domain\Comment;
+use App\Model\Response;
 
-class CommentShowByUserPostsResponse
+class CommentGetAllResponse extends Response
 {
     public array $result;
 
-    public function __construct($result)
+    public function __construct($result, ?string $message = null, int $code = 200)
     {
         $this->result = $result;
+        $this->setMessage($message);
+        $this->setCode($code);
     }
 
     public function toArray(): array
