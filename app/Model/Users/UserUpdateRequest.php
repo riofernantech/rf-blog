@@ -31,17 +31,17 @@ class UserUpdateRequest extends Request
 
     private function validateAvatar($avatar)
     {
-         // if avatar is send
-        if ( Helper::is_requestFileExist($avatar) && $avatar != null ) {
-             $result = ImageHelper::validationImage($avatar);
-            if ($result["result"] == false) {
-                throw new ValidationException($result["message"]);
-            } elseif ($result["result"] == true) {
-                $this->avatar = $avatar;
-            }
-        } else {
+        if (!Helper::is_requestFileExist($avatar)) {
             $this->avatar = null;
+            return;
         }
 
+        $result = ImageHelper::validationImage($avatar);
+
+        if (!$result['result']) {
+            throw new ValidationException($result['message']);
+        }
+
+        $this->avatar = $avatar;
     }
 }

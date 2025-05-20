@@ -3,112 +3,170 @@
 namespace App\Controller;
 
 use App\App\View;
-use App\Config\Database;
-use App\Exception\ValidationException;
-use App\Repository\UserRepository;
-use App\Repository\SessionRepository;
-use App\Repository\PostRepository;
-use App\Repository\CommentRepository;
-use App\Model\Users\UserRegisterRequest;
-use App\Model\Users\UserLoginRequest;
-use App\Model\Users\UserPasswordUpdateRequest;
-use App\Model\Users\UserUpdateRequest;
-use App\Model\Users\UserDeleteRequest;
-use App\Service\UserService;
+use App\Helper\ApiResponse;
+use App\Exception\AppException;
+use App\Factories\SessionFactory;
+use App\Factories\UserDeleteFactory;
+use App\Factories\UserRegisterFactory;
+use App\Factories\UserLoginFactory;
+use App\Factories\UserUpdateFactory;
+use App\Factories\UserUpdatePasswordFactory;
 use App\Service\SessionService;
+use App\Service\UserLoginService;
+use App\Service\UserUpdateService;
+use App\Service\UserRegisterService;
+use App\Service\UserDeleteService;
+use App\Service\UserUpdatePasswordService;
+use App\Model\Users\UserLoginRequest;
+use App\Model\Users\UserDeleteRequest;
+use App\Model\Users\UserUpdateRequest;
+use App\Model\Users\UserRegisterRequest;
+use App\Model\Users\UserPasswordUpdateRequest;
 
 class UserController
 {
-  
-  private UserService $userService;
   private SessionService $sessionService;
+  private UserRegisterService $userRegisterService;
+  private UserLoginService $userLoginService;
+  private UserUpdateService $userUpdateService;
+  private UserUpdatePasswordService $userUpdatePasswordService;
+  private UserDeleteService $userDeleteService;
   
   public function __construct()
   {
-    $connection = Database::getConnection();
-   
-    $userRepository = new UserRepository($connection);
-    $sessionRepository = new SessionRepository($connection);
-    $postRepository = new PostRepository($connection);
-    $commentRepository = new CommentRepository($connection);
-    
-    $this->userService = new UserService($userRepository, $postRepository, $commentRepository);
-    $this->sessionService = new SessionService($sessionRepository, $userRepository);
-    
+    $this->sessionService = SessionFactory::create();
+    $this->userRegisterService = UserRegisterFactory::create();
+    $this->userLoginService = UserLoginFactory::create();
+    $this->userUpdateService = UserUpdateFactory::create();
+    $this->userUpdatePasswordService = UserUpdatePasswordFactory::create();
+    $this->userDeleteService = UserDeleteFactory::create();
   }
   
-  public function postRegister()
+  public function register()
   {
     $request = new UserRegisterRequest();
 
     try {
       $request->validate();
-      $user = $this->userService->register($request)->toArray();
-      view::renderJson($user, 201);
-    } catch (ValidationException $exception) {
-      view::renderJson($exception->getMessage(), 301);
+      $result = $this->userRegisterService->execute($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
     }
   }
   
-  public function postLogin()
+  public function login()
   {
     $request = new UserLoginRequest();
-    
+
     try {
       $request->validate();
-      $user = $this->userService->login($request)->toArray();
-      $this->sessionService->create($user["id"]);
-      view::renderJson($user, 200);
-    } catch (ValidationException $exception) {
-      view::renderJson($exception->getMessage(), 300);
+      $result = $this->userLoginService->execute($request);
+      $session = $this->sessionService->create($result->toArray()['id']);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
     }
   }
   
-  public function postUpdate()
+  public function update()
   {
     $user = $this->sessionService->current();
 
     $request = new UserUpdateRequest();
-    $request->id = $user->id;
+    $request->userId = $user->getId();
 
     try {
       $request->validate();
-      $user = $this->userService->updateProfile($request)->toArray();
-      view::renderJson($user, 200);
-    } catch (ValidationException $exception) {
-      view::renderJson($exception->getMessage(), 301);
+      $result = $this->userUpdateService->execute($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
     }
+   
   }
   
-  public function postUpdatePassword()
+  public function updatePassword()
   {
     $user = $this->sessionService->current();
-
+    
     $request = new UserPasswordUpdateRequest();
-    $request->id = $user->id;
-       
+    $request->userId = $user->getId();
+
     try {
       $request->validate();
-      $user = $this->userService->updatePassword($request)->toArray();
-      view::renderJson($user, 200);
-    } catch (ValidationException $exception) {
-      view::renderJson($exception->getMessage(), 301);
+      $result = $this->userUpdatePasswordService->execute($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
     }
   }
 
-  public function postDelete()
+  public function delete()
   {
     $user = $this->sessionService->current();
 
     $request = new UserDeleteRequest();
-       
+    $request->currUserId = $user->getId();
+
     try {
       $request->validate();
-      $user = $this->userService->deleteUserAndDAta($request)->toArray();
-      view::renderJson($user, 200);
-    } catch (ValidationException $exception) {
-      view::renderJson($exception->getMessage(), 301);
+      $result = $this->userDeleteService->execute($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
     }
+       
   }
   
 }

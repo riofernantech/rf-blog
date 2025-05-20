@@ -19,7 +19,7 @@ class ImageHelper
             ];
         }
         
-        $imageValidFormat = ["png", "jpg", "jpeg", "gif"];
+        $imageValidFormat = ["png", "jpg", "jpeg", "gif", "PNG", "JPG", "JPEG", "GIF"];
         $imageFormat = explode(".", $imageName);
         $imageFormat = end($imageFormat);
     

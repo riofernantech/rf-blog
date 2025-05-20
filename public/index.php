@@ -16,9 +16,15 @@ use App\Middleware\MustNotLoginMiddleware;
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
 
-// ***
-// all routes bellow are return html for response
-// ***
+Router::post('/api/user/register', UserController::class, 'register', [MustNotLoginMiddleware::class]);
+Router::post('/api/user/login', UserController::class, 'login', [MustNotLoginMiddleware::class]);
+Router::post('/api/user/update', UserController::class, 'update', [MustLoginMiddleware::class]);
+Router::post('/api/user/updatepassword', UserController::class, 'updatePassword', [MustLoginMiddleware::class]);
+Router::post('/api/user/delete', UserController::class, 'delete', [MustLoginMiddleware::class]);
+
+Router::run();
+
+/*
 
 // public view guest 
 Router::get('/', HomeController::class, 'index', []);
@@ -77,7 +83,7 @@ Router::post('/api/post/delete', PostController::class, 'postDelete', [MustLogin
 Router::post('/api/tinymce/upload/image', PostController::class, 'tinymceImageUpload', [MustLoginMiddleware::class]);
 
 // user serve
-Router::post('/api/users/register', UserController::class, 'postRegister', [MustNotLoginMiddleware::class]);
+Router::post('/api/users/register', UserController::class, 'register', [MustNotLoginMiddleware::class]);
 Router::post('/api/users/login', UserController::class, 'postLogin', [MustNotLoginMiddleware::class]);
 Router::post('/api/user/edit', UserController::class, 'postUpdate', [MustLoginMiddleware::class]);
 Router::post('/api/user/editpassword', UserController::class, 'postUpdatePassword', [MustLoginMiddleware::class]);
@@ -91,3 +97,4 @@ Router::post('/api/comment/deletebypost', CommentController::class, 'deleteByUse
 
 Router::run();
 
+*/

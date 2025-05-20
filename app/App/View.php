@@ -21,7 +21,7 @@ class View
         }
     }
     
-    public static function renderJson(array $response, int $httpCode)
+    public static function renderJson(array $response, int $httpCode = 200)
     {
       http_response_code($httpCode);
       header('Content-Type: application/json');

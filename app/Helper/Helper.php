@@ -6,7 +6,7 @@ use Ausi\SlugGenerator\SlugGenerator;
 
 class Helper
 {
-  static function is_requestFileExist(array $request): bool
+  static function is_requestFileExist(?array $request): bool
   {
     //if (isset($request["tmp_name"]) && !is_array($request["tmp_name"])) {
     if (isset($request["tmp_name"]) && is_string($request["tmp_name"])) {
