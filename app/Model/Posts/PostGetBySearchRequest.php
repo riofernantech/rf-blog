@@ -2,16 +2,16 @@
 
 namespace App\Model\Posts;
 
-class PostGetAllByCategoryRequest
+class PostGetBySearchRequest
 {
-    public string $category;
+    public string $search;
     public int $page;
     public int $limit;
     public string $order;
 
-    public function __construct(string $category, int $page, int $limit, string $order = "DESC")
+    public function __construct(string $search, int $page, int $limit, string $order = "DESC")
     {
-        $this->category = $category;
+        $this->search = $search;
         $this->page = $page;
         $this->limit = $limit;
         $this->order = $order;

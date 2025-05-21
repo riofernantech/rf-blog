@@ -2,7 +2,7 @@
 
 namespace App\Model\Posts;
 
-class PostGetAllByUserRequest
+class PostGetByUserRequest
 {
     public int $userId;
     public int $isDraft;

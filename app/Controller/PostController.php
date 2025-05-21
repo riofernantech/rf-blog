@@ -5,28 +5,29 @@ namespace App\Controller;
 use App\App\View;
 use App\Helper\ApiResponse;
 use App\Exception\AppException;
+use App\Service\GetPostService;
 use App\Service\SessionService;
+use App\Factories\GetPostFactory;
+use App\Factories\SessionFactory;
 use App\Service\CreatePostService;
 use App\Service\DeletePostService;
 use App\Service\UpdatePostService;
-use App\Service\ApprovalPostService;
 use App\Service\PublishPostService;
-use App\Factories\SessionFactory;
 use App\Factories\CreatePostFactory;
 use App\Factories\DeletePostFactory;
 use App\Factories\UpdatePostFactory;
+use App\Service\ApprovalPostService;
 use App\Factories\PublishPostFactory;
 use App\Factories\ApprovalPostFactory;
-use App\Model\Posts\PostApprovalRequest;
 use App\Model\Posts\PostCreateRequest;
 use App\Model\Posts\PostDeleteRequest;
+use App\Model\Posts\PostGetAllRequest;
 use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostPublishRequest;
-use App\Model\Posts\PostShowAllRequest;
-use App\Model\Posts\PostShowByUserRequest;
-use App\Model\Posts\PostShowBySearchRequest;
-use App\Model\Posts\PostUpdateStatusRequest;
-use App\Model\Posts\PostShowByCategoryRequest;
+use App\Model\Posts\PostApprovalRequest;
+use App\Model\Posts\PostGetByCategoryRequest;
+use App\Model\Posts\PostGetBySearchRequest;
+use App\Model\Posts\PostGetByUserRequest;
 
 class PostController
 {
@@ -36,6 +37,7 @@ class PostController
   private DeletePostService $deletePostService;
   private PublishPostService $publishPostService;
   private ApprovalPostService $approvalPostService;
+  private GetPostService $getPostService;
   
   private $dataPerPage;
 
@@ -47,10 +49,113 @@ class PostController
     $this->deletePostService = DeletePostFactory::create();
     $this->publishPostService = PublishPostFactory::create();
     $this->approvalPostService = ApprovalPostFactory::create();
+    $this->getPostService = GetPostFactory::create();
     
     $this->dataPerPage = $_ENV["DATA_PER_PAGE"];
   }
   
+
+  public function showAll(int $page)
+  {
+    $order = isset($_GET["order"]) ? $_GET["order"] : "DESC";
+    $request = new PostGetAllRequest($page, $this->dataPerPage, $order);
+
+    try {
+      $result = $this->getPostService->getAll($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
+    }
+  }
+
+  public function showByCategory(string $category, int $page)
+  {
+    $order = isset($_GET["order"]) ? $_GET["order"] : "DESC";
+    $request = new PostGetByCategoryRequest($category, $page, $this->dataPerPage, $order);
+
+    try {
+      $result = $this->getPostService->getByCategory($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
+    }
+  }
+
+  public function showBySearch(string $search, int $page)
+  {
+    $order = isset($_GET["order"]) ? $_GET["order"] : "DESC";
+    $request = new PostGetBySearchRequest($search, $page, $this->dataPerPage, $order);
+
+    try {
+      $result = $this->getPostService->getBySearch($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
+    }
+  }
+
+  public function showByUser(int $userId, int $page)
+  {
+    $order = isset($_GET["order"]) ? $_GET["order"] : "DESC";
+    $isDraft = 0;
+    $isPublished = 1;
+
+    $request = new PostGetByUserRequest(
+      $userId, 
+      $isDraft,
+      $isPublished,
+      $page, 
+      $this->dataPerPage,
+      $order
+    );
+
+    try {
+      $result = $this->getPostService->getByUser($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
+    }
+  }
 
   public function create()
   {

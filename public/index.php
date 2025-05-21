@@ -17,6 +17,11 @@ use App\Middleware\MustNotLoginMiddleware;
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
 
+Router::get('/api/post/page/([1-9]+)', PostController::class, 'showAll', []);
+Router::get('/api/post/category/([0-9a-z\-]+)/page/([1-9]+)', PostController::class, 'showByCategory', []);
+Router::get('/api/post/search/([0-9a-zA-Z]*)/page/([1-9]+)', PostController::class, 'showBySearch', []);
+Router::get('/api/post/user/([1-9]+)/page/([1-9]+)', PostController::class, 'showByUser', []);
+
 Router::post('/api/post/create', PostController::class, 'create', [MustLoginMiddleware::class]);
 Router::post('/api/post/update', PostController::class, 'update', [MustLoginMiddleware::class]);
 Router::post('/api/post/delete', PostController::class, 'delete', [MustLoginMiddleware::class]);

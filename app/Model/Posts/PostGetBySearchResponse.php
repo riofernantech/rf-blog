@@ -4,7 +4,7 @@ namespace App\Model\Posts;
 
 use App\Model\Response;
 
-class PostGetAllBySearchResponse extends Response
+class PostGetBySearchResponse extends Response
 {
     public array $result;
 

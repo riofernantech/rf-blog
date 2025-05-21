@@ -3,16 +3,16 @@
 namespace App\Service;
 
 use App\Domain\Post;
-use App\Exception\NotFoundException;
 use App\Repository\PostRepository;
+use App\Exception\NotFoundException;
 use App\Model\Posts\PostGetAllRequest;
 use App\Model\Posts\PostGetAllResponse;
-use App\Model\Posts\PostGetAllByUserRequest;
-use App\Model\Posts\PostGetAllByUserResponse;
-use App\Model\Posts\PostGetAllBySearchRequest;
-use App\Model\Posts\PostGetAllBySearchResponse;
-use App\Model\Posts\PostGetAllByCategoryRequest;
-use App\Model\Posts\PostGetAllByCategoryResponse;
+use App\Model\Posts\PostGetByUserRequest;
+use App\Model\Posts\PostGetByUserResponse;
+use App\Model\Posts\PostGetBySearchRequest;
+use App\Model\Posts\PostGetBySearchResponse;
+use App\Model\Posts\PostGetByCategoryRequest;
+use App\Model\Posts\PostGetByCategoryResponse;
 use App\Model\Posts\PostGetByIdAndSlugRequest;
 use App\Model\Posts\PostGetByIdAndSlugResponse;
 
@@ -26,11 +26,6 @@ class GetPostService
         $this->postRepository = $postRepository;
     }
     
-    /**
-     * @param PostGetAllRequest $request
-     * @return PostGetAllResponse
-     * @throws NotfoundException
-     */
     public function getAll(PostGetAllRequest $request): PostGetAllResponse
     {
         $request->order = self::handleOrderBy($request->order);
@@ -62,12 +57,7 @@ class GetPostService
         }
     }
     
-    /**
-     * @param PostGetAllByCategoryRequest $request
-     * @return PostGetAllByCategoryResponse
-     * @throws NotfoundException
-     */
-    public function getAllByCategory(PostGetAllByCategoryRequest $request): PostGetAllByCategoryResponse
+    public function getByCategory(PostGetByCategoryRequest $request): PostGetByCategoryResponse
     {
         $request->order = self::handleOrderBy($request->order);
 
@@ -93,19 +83,14 @@ class GetPostService
                 "page" => $request->page
             ];
 
-            return new PostGetAllByCategoryResponse($result, "Menampilkan semua data post berdasarkan kategori");
+            return new PostGetByCategoryResponse($result, "Menampilkan semua data post berdasarkan kategori");
 
         } catch (\Exception $e) {
         throw $e;
         }
     }
 
-    /**
-     * @param PostGetAllBySearchRequest $request
-     * @return PostGetAllBySearchResponse
-     * @throws NotfoundException
-     */
-    public function getAllBySearch(PostGetAllBySearchRequest $request): PostGetAllBySearchResponse
+    public function getBySearch(PostGetBySearchRequest $request): PostGetBySearchResponse
     {
         $request->order = self::handleOrderBy($request->order);
         
@@ -131,19 +116,14 @@ class GetPostService
                 "page" => $request->page
             ];
 
-            return new PostGetAllBySearchResponse($result, "Menampilkan semua data post berdasarkan pencarian");
+            return new PostGetBySearchResponse($result, "Menampilkan semua data post berdasarkan pencarian");
 
         } catch (\Exception $e) {
         throw $e;
         }
     }
 
-    /**
-     * @param PostGetAllByUserRequest $request
-     * @return PostGetAllByUserResponse
-     * @throws NotfoundException
-     */
-    public function getAllByUser(PostGetAllByUserRequest $request): PostGetAllByUserResponse
+    public function getByUser(PostGetByUserRequest $request): PostGetByUserResponse
     {
         $request->order = self::handleOrderBy($request->order);
 
@@ -176,7 +156,7 @@ class GetPostService
                 "page" => $request->page
             ];
 
-            return new PostGetAllByUserResponse($result, "Menampilkan semua data post berdasarkan user");
+            return new PostGetByUserResponse($result, "Menampilkan semua data post berdasarkan user");
 
         } catch (\Exception $e) {
         throw $e;

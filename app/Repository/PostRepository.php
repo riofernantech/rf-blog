@@ -25,7 +25,19 @@ class PostRepository
   public function findAllPaginated(int $limit, int $offset, string $order): ?array
   {
       $statement = $this->connection->prepare(
-        "SELECT posts.*, 
+        "SELECT 
+          posts.id,
+          posts.user_id,
+          posts.category_id,
+          posts.title,
+          posts.thumbnail,
+          posts.slug,
+          posts.tags,
+          posts.is_draft,
+          posts.is_published,
+          posts.is_approved,
+          posts.created_at,
+          posts.updated_at,
           category.name AS category_name, 
           category.desc AS category_desc, 
           users.name AS user_name, 
@@ -77,7 +89,19 @@ class PostRepository
   ): ?array
   {
       $statement = $this->connection->prepare(
-        "SELECT posts.*, 
+        "SELECT 
+          posts.id,
+          posts.user_id,
+          posts.category_id,
+          posts.title,
+          posts.thumbnail,
+          posts.slug,
+          posts.tags,
+          posts.is_draft,
+          posts.is_published,
+          posts.is_approved,
+          posts.created_at,
+          posts.updated_at, 
           category.name AS category_name, 
           category.desc AS category_desc, 
           users.name AS user_name, 
@@ -138,7 +162,19 @@ class PostRepository
   ): ?array
   {
       $statement = $this->connection->prepare(
-        "SELECT posts.*, 
+        "SELECT 
+          posts.id,
+          posts.user_id,
+          posts.category_id,
+          posts.title,
+          posts.thumbnail,
+          posts.slug,
+          posts.tags,
+          posts.is_draft,
+          posts.is_published,
+          posts.is_approved,
+          posts.created_at,
+          posts.updated_at, 
           category.name AS category_name, 
           category.desc AS category_desc, 
           users.name AS user_name, 
@@ -196,7 +232,20 @@ class PostRepository
   ): ?array
   {
     $statement = $this->connection->prepare(
-      "SELECT posts.*, category.name as category_name 
+      "SELECT 
+        posts.id,
+        posts.user_id,
+        posts.category_id,
+        posts.title,
+        posts.thumbnail,
+        posts.slug,
+        posts.tags,
+        posts.is_draft,
+        posts.is_published,
+        posts.is_approved,
+        posts.created_at,
+        posts.updated_at, 
+        category.name as category_name 
       FROM posts
       JOIN category ON posts.category_id = category.id 
       WHERE posts.user_id = :user_id 

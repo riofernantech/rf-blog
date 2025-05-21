@@ -4,7 +4,7 @@ namespace App\Model\Posts;
 
 use App\Model\Response;
 
-class PostGetAllByCategoryResponse extends Response
+class PostGetByCategoryResponse extends Response
 {
     public array $result;
 
