@@ -35,7 +35,7 @@ class ApprovalPostService
         try {
             Database::beginTransaction();
 
-            $post = $this->postRepository->findByIdAndUserId($request->postId, $request->userId);
+            $post = $this->postRepository->findById($request->postId);
             if ($post == null) {
                 throw new NotFoundException("Post tidak ditemukan");
             }
