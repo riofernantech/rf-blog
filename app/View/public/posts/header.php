@@ -139,12 +139,11 @@
                   </span>
                 </a>
                 <div class="dropdown-menu">
-                  <a class="dropdown-item" href="/category/linux">
-                    Linux
-                  </a>
-                  <a class="dropdown-item" href="/category/programming">
-                    Programming
-                  </a>
+                  <?php foreach ($model["categories"] as $category) : ?>
+                    <a class="dropdown-item" href="/category/<?= $category['name']; ?>">
+                      <?= $category['name']; ?>
+                    </a>  
+                  <?php endforeach; ?>
                 </div>
               </li>
             </ul>

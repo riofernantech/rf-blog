@@ -94,7 +94,7 @@ class GetCommentService
         try {
             $comments = $this->commentRepository->findByPostId($postId);
             if ($comments == null) {
-                throw new NotFoundException("Data tidak ditemukan");
+                return new CommentGetByPostResponse([], "Belum ada komentar pada post ini");
             }
             return new CommentGetByPostResponse($comments, "Menampilkan semua data komentar dari post");
         } catch (\Exception $e) {

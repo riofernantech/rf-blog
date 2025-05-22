@@ -17,8 +17,6 @@ class PostGetByIdAndSlugResponse extends Response
 
     public function toArray(): array
     {
-        return [
-            $this->result
-        ];
+        return $this->result;
     }
 }

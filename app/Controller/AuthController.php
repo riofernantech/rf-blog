@@ -2,10 +2,8 @@
 
 namespace App\Controller;
 
-use App\Config\Database;
 use App\App\View;
-use App\Repository\UserRepository;
-use App\Repository\SessionRepository;
+use App\Factories\SessionFactory;
 use App\Service\SessionService;
 
 class AuthController
@@ -14,12 +12,7 @@ class AuthController
   
   public function __construct()
   {
-    $connection = Database::getConnection();
-   
-    $userRepository = new UserRepository($connection);
-    $sessionRepository = new SessionRepository($connection);
-    $this->sessionService = new SessionService($sessionRepository, $userRepository);
-    
+    $this->sessionService = SessionFactory::create();
   }
   
   public function login() 

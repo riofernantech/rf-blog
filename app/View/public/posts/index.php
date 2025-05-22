@@ -152,14 +152,14 @@
                 let order = getOrder();
                 
                 try {
-                    let url = `http://localhost:8000/api/page/${page}/order/${order}`;
+                    let url = `http://localhost:8000/api/post/page/${page}?order=${order}`;
 
                     if (category) {
-                      url = `http://localhost:8000/api/category/${category}/page/${page}/order/${order}`;
+                      url = `http://localhost:8000/api/post/category/${category}/page/${page}?order=${order}`;
                     }
 
                     if (search) {
-                      url = `http://localhost:8000/api/search/${search}/page/${page}/order/${order}`;
+                      url = `http://localhost:8000/api/post/search/${search}/page/${page}?order=${order}`;
                     } 
 
                     const response = await fetch(url);
@@ -172,7 +172,7 @@
                       
                     let data = await response.json();
                     
-                    if ( data.code == 301) {
+                    if ( data.code == 400) {
                       loader.style.display = "none";
                       return [];
                     }

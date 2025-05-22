@@ -3,103 +3,83 @@
 namespace App\Controller;
 
 use App\App\View;
-use App\Config\Database;
-use App\Exception\ValidationException;
-use App\Repository\UserRepository;
-use App\Repository\SessionRepository;
-use App\Repository\PostRepository;
-use App\Repository\CommentRepository;
+use App\Exception\AppException;
+use App\Factories\GetCategoryFactory;
+use App\Factories\GetCommentFactory;
+use App\Factories\GetPostFactory;
+use App\Factories\SessionFactory;
+use App\Model\Posts\PostGetByIdAndSlugRequest;
+use App\Service\GetCategoryService;
 use App\Service\SessionService;
-use App\Service\PostService;
-use App\Service\CommentService;
+use App\Service\GetCommentService;
+use App\Service\GetPostService;
 
 class HomeController
 {
   private SessionService $sessionService;
-  private PostService $postService;
-  private CommentService $commentService;
-  
-  private $dataPerPage;
+  private GetPostService $getPostService;
+  private GetCommentService $getCommentService;
+  private GetCategoryService $getCategoryService;
 
   public function __construct()
   {
-    $connection = Database::getConnection();
-    
-    $userRepository = new UserRepository($connection);
-    $sessionRepository = new SessionRepository($connection);
-    $postRepository = new PostRepository($connection);
-    $commentRepository = new CommentRepository($connection);
-    
-    $this->sessionService = new SessionService($sessionRepository, $userRepository);
-    $this->postService = new PostService($postRepository, $commentRepository);
-    $this->commentService = new CommentService($commentRepository);
-    
-    $this->dataPerPage = $_ENV["DATA_PER_PAGE"];
+    $this->sessionService = SessionFactory::create();
+    $this->getPostService = GetPostFactory::create();
+    $this->getCommentService = GetCommentFactory::create();
+    $this->getCategoryService = GetCategoryFactory::create();
   }
 
-  // ***
-  // view list posts for guest
-  // render view and return all post
-  // ***
   public function index()
   { 
-    $limit = $this->dataPerPage;
-    
     $data["title"] = "Home";
     $data["user"] = $this->sessionService->current();
+    $data["categories"] = $this->getCategoryService->getAll()->toArray();
     $data["category"] = null;
     $data["search"] = null;
+
     View::render("public/posts/header", $data);
     View::render("public/posts/index", $data);
   }
   
-  // ***
-  // view list posts for guest
-  // render view and return all post
-  // ***
   public function showByCategory($category)
   { 
-    $limit = $this->dataPerPage;
-    
     $data["title"] = "Category";
     $data["user"] = $this->sessionService->current();
+    $data["categories"] = $this->getCategoryService->getAll()->toArray();
     $data["category"] = $category;
     $data["search"] = null;
+
     View::render("public/posts/header", $data);
     View::render("public/posts/index", $data);
   }
   
-  // ***
-  // view list posts for guest
-  // render view and return all post
-  // ***
   public function showBySearch($search)
   { 
-    $limit = $this->dataPerPage;
-    
     $data["title"] = "Search";
     $data["user"] = $this->sessionService->current();
+    $data["categories"] = $this->getCategoryService->getAll()->toArray();
     $data["category"] = null;
     $data["search"] = $search;
+
     View::render("public/posts/header", $data);
     View::render("public/posts/index", $data);
   }
 
-  // ***
-  // view post for guest
-  // render view and return single post with comments
-  // ***
   public function show($post_id, $post_slug)
   {
+    $request = new PostGetByIdAndSlugRequest($post_id, $post_slug);
+
     try {
       $data["title"] = "Show";
       $data["user"] = $this->sessionService->current();
-      $data["post"] = $this->postService->showByIdAndSlug($post_id, $post_slug);
-      $data["comments"] = $this->commentService->showByPost($data["post"]["id"]);
+      $data["post"] = $this->getPostService->getByIdAndSlug($request)->toArray();
+      $data["categories"] = $this->getCategoryService->getAll()->toArray();
+      $data["comments"] = $this->getCommentService->getByPost($data["post"]["id"])->toArray();
       $data["totalComments"] = count($data["comments"]);
+
       View::render("public/posts/header", $data);
       View::render("public/posts/show", $data);
-    } catch (ValidationException $exception) {
+    } catch (AppException $exception) {
       view::redirect("/");
     }
   }

@@ -21,7 +21,7 @@ class GetCategoryService
         try {
             $categories = $this->categoryRepository->findAll();
             if ($categories == null) {
-                throw new NotFoundException("Data tidak ditemukan");
+                return new CategoryGetAllResponse([], "Belum ada kategori");
             }
             return new CategoryGetAllResponse($categories, "Menampilkan semua data kategori", 200);
         } catch (\Exception $e) {

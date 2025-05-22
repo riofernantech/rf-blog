@@ -17,6 +17,26 @@ use App\Middleware\MustNotLoginMiddleware;
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
 
+
+
+// view routes
+
+// public view guest 
+Router::get('/', HomeController::class, 'index', []);
+Router::get('/category/([0-9a-z\-]+)', HomeController::class, 'showByCategory', []);
+Router::get('/search/([0-9a-zA-Z]*)', HomeController::class, 'showBySearch', []);
+Router::get('/show/([0-9]+)/([0-9a-z\-]+)', HomeController::class, 'show', []);
+
+Router::get('/user/register', AuthController::class, 'register', [MustNotLoginMiddleware::class]);
+Router::get('/user/login', AuthController::class, 'login', [MustNotLoginMiddleware::class]);
+Router::get('/user/logout', AuthController::class, 'logout', []);
+
+// notfound page
+Router::get('/notfound', HomeController::class, 'notFound', []);
+
+
+
+// API routes
 Router::get('/api/post/page/([1-9]+)', PostController::class, 'showAll', []);
 Router::get('/api/post/category/([0-9a-z\-]+)/page/([1-9]+)', PostController::class, 'showByCategory', []);
 Router::get('/api/post/search/([0-9a-zA-Z]*)/page/([1-9]+)', PostController::class, 'showBySearch', []);
