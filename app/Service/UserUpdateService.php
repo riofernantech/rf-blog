@@ -45,15 +45,17 @@ class UserUpdateService
                 throw new NotFoundException("User tidak ditemukan");
             }
 
-            if ($request->name == $user->getName() && !$request->avatar) {
+            if ($request->name === $user->getName() && !$request->avatar) {
                 throw new ValidationException("Tidak ada yang diubah");
             }
 
             if ($request->name != $user->getName()) {
                 $userName = $this->userRepository->findByName($request->name);
-                if ($userName != null) {
+                
+                if ($userName && $userName->getId() !== $user->getId()) {
                     throw new ValidationException("Nama telah digunakan");
                 }
+
                 $user->setName($request->name);
             }
 

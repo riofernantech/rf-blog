@@ -175,7 +175,7 @@
                     <div class="chat-bubbles">
                       
                     <?php foreach ($model["comments"] as $comment) : ?>
-                      <?php if( $model["user"] != null && $comment["user_id"] == $model["user"]->id ): ?>
+                      <?php if( $model["user"] != null && $comment["user_id"] == $model["user"]->getId() ): ?>
                       <div class="chat-item">
                         <div class="row align-items-end justify-content-end">
                           <div class="col col-lg-6">

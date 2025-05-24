@@ -65,9 +65,9 @@
           <div class="nav-item dropdown">
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown"
               aria-label="Open user menu">
-              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->avatar; ?>)"></span>
+              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>)"></span>
               <div class="d-none d-xl-block ps-2">
-                <div><?= $model["user"]->name; ?></div>
+                <div><?= $model["user"]->getName(); ?></div>
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
@@ -122,6 +122,9 @@
                 <div class="dropdown-menu">
                   <a class="dropdown-item" href="/dashboard/post/page/1">
                     Daftar Postingan
+                  </a>
+                  <a class="dropdown-item" href="/dashboard/postrequest/page/1">
+                    Daftar Request
                   </a>
                   <a class="dropdown-item" href="/dashboard/postdraft/page/1">
                     Daftar Draft

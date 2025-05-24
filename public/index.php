@@ -27,6 +27,17 @@ Router::get('/category/([0-9a-z\-]+)', HomeController::class, 'showByCategory', 
 Router::get('/search/([0-9a-zA-Z]*)', HomeController::class, 'showBySearch', []);
 Router::get('/show/([0-9]+)/([0-9a-z\-]+)', HomeController::class, 'show', []);
 
+// user dashboard view
+Router::get('/dashboard', DashboardController::class, 'index', [MustLoginMiddleware::class]);
+Router::get('/dashboard/post/page/([1-9]+)', DashboardController::class, 'viewPostsPublished', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/postrequest/page/([1-9]+)', DashboardController::class, 'viewPostsRequest', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/postdraft/page/([1-9]+)', DashboardController::class, 'viewPostsDraft', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/post/create', DashboardController::class, 'viewCreatePost', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/post/edit/([0-9]+)', DashboardController::class, 'viewEditPost', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/comments/page/([1-9]+)', DashboardController::class, 'viewComments', [MustLoginMiddleware::class]); 
+Router::get('/dashboard/profile/edit', DashboardController::class, 'viewEditProfile', [MustLoginMiddleware::class]);
+Router::get('/dashboard/profile/editpassword', DashboardController::class, 'viewEditPassword', [MustLoginMiddleware::class]);
+
 Router::get('/user/register', AuthController::class, 'register', [MustNotLoginMiddleware::class]);
 Router::get('/user/login', AuthController::class, 'login', [MustNotLoginMiddleware::class]);
 Router::get('/user/logout', AuthController::class, 'logout', []);

@@ -124,7 +124,7 @@
 
                 // Kirim permintaan Ajax
                 let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/user/editpassword", true);
+                xhr.open("POST", "http://localhost:8000/api/user/updatepassword", true);
                 xhr.onreadystatechange = function () {
                     if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
                         // Permintaan Ajax selesai, tanggapi respons dari server

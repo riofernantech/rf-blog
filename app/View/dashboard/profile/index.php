@@ -29,7 +29,7 @@
                   <div class="row align-items-center">
                     <div class="col-auto">
                       <span class="avatar avatar-xl">
-                          <img id="preview" src="/assets/image/avatar/<?= $model["user"]->avatar; ?>" width="100%" height="100%">
+                          <img id="preview" src="/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>" width="100%" height="100%">
                       </span>
                     </div>
                     <div class="col-auto">
@@ -43,7 +43,7 @@
                   <p class="card-subtitle">Kamu bisa ubah nama kamu</p>
                   <div class="row g-3">
                     <div class="col-md-5">
-                      <input id="username" type="text" class="form-control" value="<?= $model["user"]->name; ?>">
+                      <input id="username" type="text" class="form-control" value="<?= $model["user"]->getName(); ?>">
                     </div>
 
                     <h3 class="card-title mt-4">Password</h3>
@@ -141,7 +141,7 @@
 
                 // Kirim permintaan Ajax
                 let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/user/edit", true);
+                xhr.open("POST", "http://localhost:8000/api/user/update", true);
                 xhr.onreadystatechange = function () {
                     if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
                         // Permintaan Ajax selesai, tanggapi respons dari server

@@ -106,7 +106,7 @@
 
                 // Kirim permintaan Ajax
                 let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/users/login", true);
+                xhr.open("POST", "http://localhost:8000/api/user/login", true);
                 xhr.onreadystatechange = function () {
                     if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200 ) {
                         // Permintaan Ajax selesai, tanggapi respons dari server
@@ -119,9 +119,7 @@
                             alertify.error(response.data);
                             console.log(response)
                         }
-                    } else {
-                        //alert("error");
-                    }
+                    } 
                 };
                 xhr.send(formData);
             }

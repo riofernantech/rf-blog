@@ -76,19 +76,19 @@
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-              <a href="/users/login" class="dropdown-item">Login</a>
+              <a href="/user/login" class="dropdown-item">Login</a>
             </div>
           <?php else: ?>
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
-              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->avatar; ?>)"></span>
+              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>)"></span>
               <div class="d-none d-xl-block ps-2">
-                <div><?= $model["user"]->name; ?></div>
+                <div><?= $model["user"]->getName(); ?></div>
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
               <a href="/dashboard/profile/edit" class="dropdown-item">Profile</a>
               <a href="/dashboard" class="dropdown-item">Dashboard</a>
-              <a href="/users/logout" class="dropdown-item">Log Out</a>
+              <a href="/user/logout" class="dropdown-item">Log Out</a>
             </div>
           <?php endif; ?>
             

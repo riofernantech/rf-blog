@@ -19,7 +19,7 @@
             <div class="col-md-6 order-md-first">
               <div class="card">
                 <div class="card-body">
-                  <img id="thumbnail-preview" src="/assets/image/thumbnail/<?= $model["post"]->thumbnail; ?>" class="object-fit-contain border rounded mb-2" width="250" height="150">
+                  <img id="thumbnail-preview" src="/assets/image/thumbnail/<?= $model["post"]->getThumbnail(); ?>" class="object-fit-contain border rounded mb-2" width="250" height="150">
                   <div class="mb-3">
                     <div class="form-label">Thumbnail</div>
                     <div class="markdown text-secondary">Kamu bisa menambakan Thumbnail, jika tidak maka thumbnail akan
@@ -35,15 +35,14 @@
                 <div class="card-body">
                   <div class="mb-3">
                     <label class="form-label">Judul</label>
-                    <input id="title-post" type="text" class="form-control" placeholder="Judul postingan" value="<?= $model["post"]->title; ?>" required>
-                    <input id="post-status" type="hidden" name="status" value="<?= $model["post"]->status; ?>">
-                    <input id="post-id" type="hidden" name="id" value="<?= $model["post"]->id; ?>">
+                    <input id="title-post" type="text" class="form-control" placeholder="Judul postingan" value="<?= $model["post"]->getTitle(); ?>" required>
+                    <input id="post-id" type="hidden" name="id" value="<?= $model["post"]->getId(); ?>">
                   </div>
                   <div class="mb-3">
                     <label class="form-label">Pilih Kategori</label>
                     <select type="text" class="form-select category_id" id="select-users" value="">
                       <?php foreach($model["categories"] as $category): ?>
-                        <?php if($category["id"] == $model["post"]->category_id): ?>
+                        <?php if($category["id"] == $model["post"]->getCategoryId()): ?>
                           <option selected value="<?= $category["id"]; ?>"> <?= $category["name"]; ?> </option>
                         <?php else: ?>
                           <option value="<?= $category["id"]; ?>"> <?= $category["name"]; ?> </option>
@@ -55,7 +54,7 @@
                     <label class="form-label">Tag</label>
                     <div class="markdown text-secondary">(opsional), kosongkan jika tidak ingin memberi tag</div>
                     <div class="mt-3 col-6">
-                      <?php $tags = $model["post"]->tags; ?>
+                      <?php $tags = $model["post"]->getTags(); ?>
                       <?php for ($i=0; $i < 3; $i++) : ?>
 
                         <?php if (isset($tags[$i])): ?>
@@ -79,7 +78,7 @@
                   <div class="mb-3">
                     <label class="form-label">Deskripsi</label>
                     <form method="post">
-                      <textarea id="tinymce-mytextarea"><?= $model["post"]->body; ?></textarea>
+                      <textarea id="tinymce-mytextarea"><?= $model["post"]->getBody(); ?></textarea>
                     </form>
                   </div>
                 </div>
@@ -126,7 +125,7 @@
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
+                  Copyright &copy; 2025
                   <a href="." class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
@@ -195,7 +194,6 @@
         // Ambil data dari input
         let idValue = document.getElementById("post-id").value;
         let titleValue = document.getElementById("title-post").value;
-        let statusValue = document.getElementById("post-status").value;
         let thumbnailValue = document.getElementById("thumbnail");
         let categoryValue = document.querySelector(".category_id").value;
         let tagsValue = handleTags();
