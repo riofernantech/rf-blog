@@ -74,9 +74,8 @@
             <span class="mt-2" id="loader"></span>
 
             <div class="mt-5 d-flex col-11 justify-content-end gap-3 mx-auto">
-              <a href=" #" class="btn btn-primary">Batal</a>
-              <button id="submit-draft" type="submit" class="btn btn-secondary">Simpan ke Draft</button>
-              <button id="submit" type="submit" class="btn btn-success">Posting</button>
+              <a href="" class="btn btn-primary">Batal</a>
+              <button id="submit" type="submit" class="btn btn-success">Simpan</button>
             </div>
 
           </div>
@@ -178,14 +177,13 @@
       save(0);
     });
     
-    async function save(status) {
+    async function save() {
         loader.style.display = "inline-block";
         tinymce.activeEditor.uploadImages();
         alertify.set('notifier','position', 'top-center');
        
         // Ambil data dari input
         let titleValue = document.getElementById("title-post").value;
-        let statusValue = status;
         let thumbnailValue = document.getElementById("thumbnail");
         let categoryValue = document.querySelector(".category_id").value;
         let tagsValue = handleTags();
@@ -204,28 +202,27 @@
         let formData = new FormData();
         formData.append("title", titleValue);
         formData.append("body", bodyContent);
-        formData.append("status", statusValue);
         formData.append("thumbnail", thumbnailValue.files[0]);
         formData.append("category_id", categoryValue);
         formData.append("tags", JSON.stringify(tagsValue));
 
         // Kirim permintaan Ajax
         let xhr = new XMLHttpRequest();
-        xhr.open("POST", "http://localhost:8000/api/post/add", true);
+        xhr.open("POST", "http://localhost:8000/api/post/create", true);
         xhr.onreadystatechange = function () {
-            if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200 ) {
+            if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 201 ) {
                 // Permintaan Ajax selesai, tanggapi respons dari server
                 let response = JSON.parse(xhr.responseText);
                 if ( response.code == 201  ) {
                   loader.style.display = "none";
-                  alertify.success('Post ditambahkan');  
+                  alertify.success(response.message);  
                   console.log(response);
                   setTimeout(() => {
                     window.location.reload();
                   }, 1000)
                 } else {
                   loader.style.display = "none";
-                  alertify.error(response.data);
+                  alertify.error(response.message);
                   console.log(response);
                 }
             } else {

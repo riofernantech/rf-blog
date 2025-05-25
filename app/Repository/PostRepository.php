@@ -18,6 +18,8 @@ class PostRepository
   {
     $statement = $this->connection->query("SELECT COUNT(*) as total FROM posts WHERE posts.is_published = 1");
     
+    $statement->execute();
+
     $result = $statement->fetch($this->connection::FETCH_ASSOC);
     return (int)$result['total'];
   }
@@ -55,6 +57,67 @@ class PostRepository
       $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
       $statement->execute();
       
+    try {
+      if ($row = $statement->fetchAll($this->connection::FETCH_ASSOC)){
+        return $row;
+      } else {
+        return null;
+      }
+    } finally {
+      $statement->closeCursor();
+    }
+  }
+
+  public function getTotalByReqPublish(): int 
+  {
+    $statement = $this->connection->prepare(
+      "SELECT COUNT(*) as total FROM posts WHERE posts.is_draft = 0 AND posts.is_published = 0"
+    );
+
+    $statement->execute();
+    
+    $result = $statement->fetch($this->connection::FETCH_ASSOC);
+    return (int)$result['total'];
+  }
+  
+  public function findByReqPublishPaginated(
+    int $limit, 
+    int $offset, 
+    string $order
+  ): ?array
+  {
+    $statement = $this->connection->prepare(
+      "SELECT 
+        posts.id,
+        posts.user_id,
+        posts.category_id,
+        posts.title,
+        posts.thumbnail,
+        posts.slug,
+        posts.tags,
+        posts.is_draft,
+        posts.is_published,
+        posts.is_approved,
+        posts.created_at,
+        posts.updated_at,
+        category.name AS category_name, 
+        category.desc AS category_desc, 
+        users.name AS user_name, 
+        users.avatar AS user_avatar 
+      FROM posts
+      JOIN category ON posts.category_id = category.id 
+      JOIN users ON posts.user_id = users.id 
+      WHERE posts.is_published = 0 
+        AND posts.is_draft = 0
+      ORDER BY posts.created_at $order
+      LIMIT :limit
+      OFFSET :offset"
+    );
+
+    $statement->bindParam(':limit', $limit, $this->connection::PARAM_INT);
+    $statement->bindParam(':offset', $offset, $this->connection::PARAM_INT);
+    $statement->execute();
+    
     try {
       if ($row = $statement->fetchAll($this->connection::FETCH_ASSOC)){
         return $row;

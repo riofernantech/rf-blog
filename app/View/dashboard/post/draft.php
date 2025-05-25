@@ -56,7 +56,7 @@
                                 Pilihan
                               </button>
                               <ul class="dropdown-menu">
-                                <li><button class="dropdown-item" onclick="updateStatus(<?= $post["id"]; ?>)">Posting</button></li>
+                                <li><button class="dropdown-item" onclick="updatePublish(<?= $post["id"]; ?>)">Posting</button></li>
                                 <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
                                 <li><button class="dropdown-item" style="color:red;" onclick="deletePost(<?= $post["id"]; ?>)">Hapus</button></li>
                             </ul>
@@ -172,30 +172,27 @@
             
             alertify.set('notifier','position', 'top-center');
             
-            function updateStatus(postId) {
-                let toPublic = 1;
-                // Buat objek FormData untuk mengirim data ke server
+            function updatePublish(postId) {
+                let toPublic = "publish";
                 let formData = new FormData();
-                formData.append("id", postId);
-                formData.append("status", toPublic);
+                formData.append("post_id", postId);
+                formData.append("publication", toPublic);
 
-                // Kirim permintaan Ajax
                 let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/updatestatus", true);
+                xhr.open("POST", "http://localhost:8000/api/post/publish", true);
                 xhr.onreadystatechange = function () {
                     if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
+
                         let response = JSON.parse(xhr.responseText);
                         
                         if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Berhasil diPosting');
+                            alertify.success(response.message);
                             setTimeout(() => {
                               window.location.reload();
                             }, 1000)
                         } else {
                             console.log(response);
-                            alertify.error(response.data);
+                            alertify.error(response.message);
                         }
                         
                     } else {
@@ -206,27 +203,25 @@
             }
            
             function deletePost(postId) {
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", postId);
 
-                // Kirim permintaan Ajax
+                let formData = new FormData();
+                formData.append("post_id", postId);
+
                 let xhr = new XMLHttpRequest();
                 xhr.open("POST", "http://localhost:8000/api/post/delete", true);
                 xhr.onreadystatechange = function () {
                     if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
+
                         let response = JSON.parse(xhr.responseText);
                         
                         if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Post diHapus');
+                            alertify.success(response.message);
                             setTimeout(() => {
                               window.location.reload();
                             }, 1000)
                         } else {
                             console.log(response);
-                            alertify.error(response.data);
+                            alertify.error(response.message);
                         }
                         
                     } else {

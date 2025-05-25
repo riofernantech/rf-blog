@@ -65,9 +65,9 @@
           <div class="nav-item dropdown">
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown"
               aria-label="Open user menu">
-              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->avatar; ?>)"></span>
+              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>)"></span>
               <div class="d-none d-xl-block ps-2">
-                <div><?= $model["user"]->name; ?></div>
+                <div><?= $model["user"]->getName(); ?></div>
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
@@ -120,14 +120,11 @@
                   </span>
                 </a>
                 <div class="dropdown-menu">
-                  <a class="dropdown-item" href="/admin/post/page/1">
-                    Daftar Postingan
+                  <a class="dropdown-item" href="/admin/posts/page/1">
+                    Semua Postingan
                   </a>
-                  <a class="dropdown-item" href="/admin/postdraft/page/1">
-                    Daftar Draft
-                  </a>
-                  <a class="dropdown-item" href="/admin/comments/page/1">
-                    Daftar Komentar
+                  <a class="dropdown-item" href="/admin/reqpublish/page/1">
+                    Menunggu Persetujuan
                   </a>
                 </div>
               </li>
@@ -153,68 +150,18 @@
                   </span>
                 </a>
                 <div class="dropdown-menu">
-                  <a class="dropdown-item" href="/admin/management/users/page/1">
+                  <a class="dropdown-item" href="/admin/categories">
+                    Categories
+                  </a>
+                  <a class="dropdown-item" href="/admin/users/page/1">
                     Users
                   </a>
-                  <a class="dropdown-item" href="/admin/management/posts/page/1">
-                    Posts
-                  </a>
-                  <a class="dropdown-item" href="/admin/management/comments/page/1">
+                  <a class="dropdown-item" href="/admin/comments/page/1">
                     Comments
                   </a>
                 </div>
               </li>
 
-              <li class="nav-item nav-post dropdown" data-title="Notification">
-                <a class="nav-link dropdown-toggle" href="#navbar-help" data-bs-toggle="dropdown"
-                  data-bs-auto-close="outside" role="button" aria-expanded="false">
-                  <span
-                    class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/lifebuoy -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                      stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M15 15l3.35 3.35" />
-                      <path d="M9 15l-3.35 3.35" />
-                      <path d="M5.65 5.65l3.35 3.35" />
-                      <path d="M18.35 5.65l-3.35 3.35" />
-                    </svg>
-                  </span>
-                  <span class="nav-link-title">
-                    Notifikasi
-                  </span>
-                </a>
-                <div class="dropdown-menu">
-                  <a class="dropdown-item" href="/dashboard/post/page/1">
-                    Buat Notifikasi
-                  </a>
-                  <a class="dropdown-item" href="/dashboard/postdraft/page/1">
-                    Notifikasi
-                  </a>
-                  <a class="dropdown-item" href="/dashboard/postdraft/page/1">
-                    Persetujuan
-                  </a>
-                </div>
-              </li>
-
-              <li class="nav-item nav-profile" data-title="Edit Profile">
-                <a class="nav-link" href="/admin/profile/edit">
-                  <span
-                    class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/home -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                      stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
-                      <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-                      <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
-                    </svg>
-                  </span>
-                  <span class="nav-link-title">
-                    Profile
-                  </span>
-                </a>
-              </li>
             </ul>
 
           </div>

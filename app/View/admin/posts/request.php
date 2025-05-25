@@ -5,28 +5,13 @@
           <div class="row g-2 align-items-center">
             <div class="col">
               <h2 class="page-title">
-                Postingan User
+                Postingan
               </h2>
               <div class="page-pretitle mt-2">
-                Daftar postingan semua user yang telah di publikasi, admin bisa mengelola dengan menu pilihan
+                Daftar semua postingan dari user yang telah di publikasi, kamu bisa memgelola dengan menu pilihan
               </div>
             </div>
             <!-- Page title actions -->
-            <div class="col-auto ms-auto">
-              <div class="btn-list">
-                <a href="/dashboard/post/create" class="btn btn-primary">
-                  <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
-                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                    stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M12 5l0 14" />
-                    <path d="M5 12l14 0" />
-                  </svg>
-                  Buat Postingan
-                </a>
-
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -44,6 +29,7 @@
                         <th>Thumbnail</th>
                         <th>Judul</th>
                         <th>Tanggal</th>
+                        <th>User</th>
                         <th class="w-1"></th>
                       </tr>
                     </thead>
@@ -63,6 +49,11 @@
                           </td>
                           <td class="text-secondary" data-label="Role">
                             <?= date("d M Y", strtotime($post["created_at"])); ?>
+                          </td>
+                          <td data-label="User">
+                            <div class="font-weight-medium text-wrap" style="width: 200px;">
+                              <?= $post["user_name"]; ?>
+                            </div>
                           </td>
                           <td>
                             <div class="dropdown">
@@ -101,26 +92,26 @@
                       <!-- if page > 1 -->
                       <?php if($model["page"] > 1): ?>
                         <li class="page-item">
-                          <a class="page-link" href="/admin/post/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
+                          <a class="page-link" href="/admin/management/posts/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
                         </li>
-                        <li class="page-item"><a class="page-link" href="/admin/post/page/<?= $model["page"] - 1; ?> "><?= $model["page"] - 1; ?></a></li>
+                        <li class="page-item"><a class="page-link" href="/admin/management/posts/page/<?= $model["page"] - 1; ?> "><?= $model["page"] - 1; ?></a></li>
                       <?php else: ?>
                         <li class="page-item disabled">
-                          <a class="page-link" href="/admin/post/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
+                          <a class="page-link" href="/admin/management/posts/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
                         </li>
                       <?php endif; ?>
                      
-                      <li class="page-item active"><a class="page-link" href="/admin/post/page/<?= $model["page"]; ?> "><?= $model["page"]; ?></a></li>
+                      <li class="page-item active"><a class="page-link" href="/admin/management/posts/page/<?= $model["page"]; ?> "><?= $model["page"]; ?></a></li>
                      
                       <!-- if page < totalpages -->
                       <?php if($model["page"] < $model["totalpages"]): ?>
-                        <li class="page-item"><a class="page-link" href="/admin/post/page/<?= $model["page"] + 1; ?> "><?= $model["page"] + 1; ?></a></li>
+                        <li class="page-item"><a class="page-link" href="/admin/management/posts/page/<?= $model["page"] + 1; ?> "><?= $model["page"] + 1; ?></a></li>
                         <li class="page-item">
-                          <a class="page-link" href="/admin/post/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
+                          <a class="page-link" href="/admin/management/posts/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
                         </li>
                       <?php else: ?>
                         <li class="page-item disabled">
-                          <a class="page-link" href="/admin/post/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
+                          <a class="page-link" href="/admin/management/posts/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
                         </li>
                       <?php endif; ?>
                       

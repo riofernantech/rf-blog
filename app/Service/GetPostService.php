@@ -53,7 +53,38 @@ class GetPostService
             return new PostGetAllResponse($result, "Menampilkan semua data post");
 
         } catch (\Exception $e) {
-        throw $e;
+            throw $e;
+        }
+    }
+
+    public function getByReqPublish(PostGetAllRequest $request): PostGetAllResponse
+    {
+        $request->order = self::handleOrderBy($request->order);
+
+        try {
+            $posts = $this->postRepository->findByReqPublishPaginated(
+                $request->limit, 
+                $request->getOffset(), 
+                $request->order
+            );
+
+            if ($posts == null) {
+                throw new NotFoundException("Data tidak ditemukan");
+            }
+
+            $totalPosts = $this->postRepository->getTotalByReqPublish();
+            $totalPages = (int) ceil($totalPosts / $request->limit);
+            
+            $result = [
+                "posts" => $posts,
+                "totalpages" => $totalPages,
+                "page" => $request->page
+            ];
+
+            return new PostGetAllResponse($result, "Menampilkan semua post request publish");
+
+        } catch (\Exception $e) {
+            throw $e;
         }
     }
     
@@ -119,7 +150,7 @@ class GetPostService
             return new PostGetBySearchResponse($result, "Menampilkan semua data post berdasarkan pencarian");
 
         } catch (\Exception $e) {
-        throw $e;
+            throw $e;
         }
     }
 
@@ -159,7 +190,7 @@ class GetPostService
             return new PostGetByUserResponse($result, "Menampilkan semua data post berdasarkan user");
 
         } catch (\Exception $e) {
-        throw $e;
+            throw $e;
         }
     }
 

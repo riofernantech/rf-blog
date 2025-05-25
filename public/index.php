@@ -42,6 +42,13 @@ Router::get('/user/register', AuthController::class, 'register', [MustNotLoginMi
 Router::get('/user/login', AuthController::class, 'login', [MustNotLoginMiddleware::class]);
 Router::get('/user/logout', AuthController::class, 'logout', []);
 
+Router::get('/admin/dashboard', AdminController::class, 'index', []); 
+Router::get('/admin/posts/page/([1-9]+)', AdminController::class, 'viewAllPosts', []); 
+Router::get('/admin/reqpublish/page/([1-9]+)', AdminController::class, 'viewReqPublish', []); 
+Router::get('/admin/users/page/([1-9]+)', AdminController::class, 'viewAllUsers', []);
+Router::get('/admin/comments/page/([1-9]+)', AdminController::class, 'viewAllComments', []);
+Router::get('/admin/categories', AdminController::class, 'viewAllCategories', []);
+
 // notfound page
 Router::get('/notfound', HomeController::class, 'notFound', []);
 

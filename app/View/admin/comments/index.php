@@ -44,7 +44,7 @@
                           <td data-label="Title">
                             <div class="font-weight-medium text-wrap" style="width: 200px;">
                             
-                              <?php if($model["user"]->id == $comment["user_id"]) : ?>
+                              <?php if($model["user"]->getId() == $comment["user_id"]) : ?>
                                 Anda
                               <?php else: ?>
                                 <?= $comment["user_name"]; ?>

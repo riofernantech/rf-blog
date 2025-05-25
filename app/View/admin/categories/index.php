@@ -5,10 +5,10 @@
           <div class="row g-2 align-items-center">
             <div class="col">
               <h2 class="page-title">
-                Komentar
+                Kategori
               </h2>
               <div class="page-pretitle mt-2">
-                Daftar komentar di postingan kamu yang telah di publikasi, kamu bisa mengelola dengan menu pilihan
+                Daftar Kategori
               </div>
             </div>
           </div>
@@ -25,38 +25,22 @@
                   <table class="table table-vcenter text-nowrap card-table">
                     <thead>
                       <tr>
-                        <th>Avatar</th>
-                        <th>User</th>
                         <th>Tanggal</th>
-                        <th>komentar</th>
+                        <th>Kategori</th>
                         <th class="w-1">Pilihan</th>
                       </tr>
                     </thead>
                     <tbody>
-                    <?php if(isset($model["comments"])): ?>
-                      <?php foreach ($model["comments"] as $comment) : ?>
+                    <?php if(isset($model["categories"])): ?>
+                      <?php foreach ($model["categories"] as $category) : ?>
                         <tr>
-                          <td data-label="Thumbnail">
-                            <div class="d-flex py-1 align-items-center">
-                              <span class="avatar me-2" style="background-image: url(/assets/image/avatar/<?= $comment["user_avatar"]; ?>)"></span>
-                            </div>
-                          </td>
                           <td data-label="Title">
                             <div class="font-weight-medium text-wrap" style="width: 200px;">
-                            
-                              <?php if($model["user"]->id == $comment["user_id"]) : ?>
-                                Anda
-                              <?php else: ?>
-                                <?= $comment["user_name"]; ?>
-                              <?php endif; ?>
-
+                              <?= $category["name"]; ?>
                             </div>
                           </td>
                           <td data-label="Title">
-                              <?= $comment["date"]; ?>
-                          </td>
-                          <td data-label="Role">
-                            <?= $comment["body"]; ?>
+                              <?= $category["desc"]; ?>
                           </td>
                           <td>
                             <div class="dropdown">
@@ -85,41 +69,6 @@
                     <?= $model["error"] ; ?>
                 </div>
             <?php endif; ?>
-            
-            <div class="col-12">
-                <div class="card">
-                  <div class="card-body col-5 mx-auto">
-                    <ul class="pagination">
-                      <!-- if page > 1 -->
-                      <?php if($model["page"] > 1): ?>
-                        <li class="page-item">
-                          <a class="page-link" href="/admin/comments/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
-                        </li>
-                        <li class="page-item"><a class="page-link" href="/admin/comments/page/<?= $model["page"] - 1; ?> "><?= $model["page"] - 1; ?></a></li>
-                      <?php else: ?>
-                        <li class="page-item disabled">
-                          <a class="page-link" href="/admin/comments/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
-                        </li>
-                      <?php endif; ?>
-                     
-                      <li class="page-item active"><a class="page-link" href="/admin/comments/page/<?= $model["page"]; ?> "><?= $model["page"]; ?></a></li>
-                     
-                      <!-- if page < totalpages -->
-                      <?php if($model["page"] < $model["totalpages"]): ?>
-                        <li class="page-item"><a class="page-link" href="/admin/comments/page/<?= $model["page"] + 1; ?> "><?= $model["page"] + 1; ?></a></li>
-                        <li class="page-item">
-                          <a class="page-link" href="/admin/comments/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
-                        </li>
-                      <?php else: ?>
-                        <li class="page-item disabled">
-                          <a class="page-link" href="/admin/comments/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
-                        </li>
-                      <?php endif; ?>
-                      
-                    </ul>
-                  </div>
-                </div>
-              </div>
             
           </div>
         </div>
