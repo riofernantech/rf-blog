@@ -101,4 +101,9 @@ class GetCommentService
             throw $e;
         }
     }
+
+    public function getTotalByUserPosts(int $userId): int
+    {
+        return $this->commentRepository->getTotalByUserPosts($userId);
+    }
 }

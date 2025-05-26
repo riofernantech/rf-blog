@@ -80,12 +80,7 @@ class CommentRepository
 
   public function getTotal()
   {
-    $statement = $this->connection->prepare(
-      "SELECT COUNT(*) as total 
-       FROM comments 
-       JOIN users ON comments.user_id = users.id 
-       JOIN posts ON comments.post_id = posts.id"
-    );
+    $statement = $this->connection->prepare("SELECT COUNT(*) as total FROM comments");
 
     $statement->execute();
     

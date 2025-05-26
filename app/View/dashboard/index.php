@@ -23,6 +23,27 @@
           <div class="row row-deck row-cards">
 
             <!-- v1 -->
+             <div class="col-sm-6 col-lg-3">
+              <div class="card">
+                <div class="card-body">
+                  <div class="col-auto ms-auto border bg-blue-lt">
+                    <div class="btn-list p-4">
+                      <a href="/dashboard/post/create" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
+                          stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M12 5l0 14" />
+                          <path d="M5 12l14 0" />
+                        </svg>
+                        Buat Postingan
+                      </a>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
             <div class="col-sm-6 col-lg-3">
               <div class="card" onclick="window.location.href = '<?= $baseUrl ?>/dashboard/post/page/1'">
                 <div class="card-body">
@@ -41,24 +62,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-sm-6 col-lg-3">
-              <div class="card">
-                <div class="card-body">
-                  <div class="d-flex align-items-center">
-                    <div class="subheader">View</div>
-                  </div>
-                  <div class="h1 mb-3">120</div>
-                  <div class="d-flex mb-2">
-                    <div>Total Pengunjung</div>
-                  </div>
-                  <div class="progress progress-sm">
-                    <div class="progress-bar bg-success" style="width: 100%" role="progressbar" aria-valuenow="75"
-                      aria-valuemin="0" aria-valuemax="100" aria-label="75% Complete">
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            
             <div class="col-sm-6 col-lg-3">
               <div class="card" onclick="window.location.href = '<?= $baseUrl ?>/dashboard/comments/page/1'">
                 <div class="card-body">

@@ -203,12 +203,6 @@ class GetPostService
         return $request;
     }
 
-
-    /**
-     * @param int $postId
-     * @return Post|null
-     * @throws NotFoundException
-     */
     public function getById(int $postId): ?Post
     {
         try {
@@ -222,11 +216,6 @@ class GetPostService
         }
     }
     
-    /**
-     * @param PostGetByIdAndSlugRequest $request
-     * @return PostGetByIdAndSlugResponse
-     * @throws NotFoundException
-     */
     public function getByIdAndSlug(PostGetByIdAndSlugRequest $request): PostGetByIdAndSlugResponse
     {
         try {
@@ -244,5 +233,15 @@ class GetPostService
         } catch (\Exception $e) {
             throw $e;
         }
+    }
+
+    public function getTotal(): int
+    {
+        return $this->postRepository->getTotal();
+    }
+
+    public function getTotalByUser(int $userId, int $isDraft = 0, int $isPublished = 1): int
+    {
+        return $this->postRepository->getTotalByUser($userId, $isDraft, $isPublished);
     }
 }

@@ -35,19 +35,17 @@ class DashboardController
     $this->dataPerPage = $_ENV["DATA_DASHBOARD_PER_PAGE"];
   }
 
-
   public function index()
   { 
-    $data["user"] = $this->sessionService->current();
     $data["title"] = "Dashboard";
-    $data["totalposts"] = 100;
-    $data["totalcomments"] = 100;
+    $data["user"] = $this->sessionService->current();
+    $data["totalposts"] = $this->getPostService->getTotalByUser($data["user"]->getId());
+    $data["totalcomments"] = $this->getCommentService->getTotalByUserPosts($data["user"]->getId());
     
     View::render("dashboard/header", $data);
     View::render("dashboard/index", $data);
   }
 
-  
   public function viewPostsPublished(int $page)
   {
     $limit = $this->dataPerPage;
@@ -139,7 +137,6 @@ class DashboardController
     }
   }
 
- 
   public function viewComments(int $page)
   {
     $limit = $this->dataPerPage;
@@ -200,7 +197,6 @@ class DashboardController
       View::render("dashboardt/post/create", $data);
     }
   }
-  
   
   public function viewEditProfile()
   {
