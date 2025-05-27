@@ -55,7 +55,14 @@ class DashboardController
     $data["user"] = $this->sessionService->current();
     $data["title"] = "Posts";
     $data["page"] = $page;
-    $request = new PostGetByUserRequest($data["user"]->getId(), $isDraft, $isPublished, $page, $limit);
+    
+    $request = new PostGetByUserRequest(
+      $data["user"]->getId(), 
+      $isDraft, 
+      $isPublished, 
+      $page, 
+      $limit
+    );
 
     try {
       $response = $this->getPostService->getByUser($request)->toArray();
@@ -83,7 +90,14 @@ class DashboardController
     $data["user"] = $this->sessionService->current();
     $data["title"] = "Posts";
     $data["page"] = $page;
-    $request = new PostGetByUserRequest($data["user"]->getId(), $isDraft, $isPublished, $page, $limit);
+
+    $request = new PostGetByUserRequest(
+      $data["user"]->getId(), 
+      $isDraft, 
+      $isPublished, 
+      $page, 
+      $limit
+    );
 
     try {
       $response = $this->getPostService->getByUser($request)->toArray();

@@ -173,9 +173,9 @@
   </script>
   <script>
     document.getElementById("loader").style.display = "none";
+    alertify.set('notifier','position', 'top-center');
     let thumbInput = document.getElementById("thumbnail");
     let thumbPreview = document.getElementById("thumbnail-preview");
-   
    
     thumbInput.onchange = evt => { 
       const [file] = thumbInput.files;
@@ -189,9 +189,7 @@
     async function updatePost() {
         document.getElementById("loader").style.display = "inline-block";
         tinymce.activeEditor.uploadImages();
-        alertify.set('notifier','position', 'top-center');
        
-        // Ambil data dari input
         let idValue = document.getElementById("post-id").value;
         let titleValue = document.getElementById("title-post").value;
         let thumbnailValue = document.getElementById("thumbnail");
@@ -202,42 +200,33 @@
           return;
         }
         
-        // Ambil konten dari TinyMCE secara async
         let bodyContent = await new Promise(resolve => {
           resolve(tinymce.activeEditor.getContent());
         });
 
-        // Buat objek FormData untuk mengirim data ke server
         let formData = new FormData();
-        formData.append("id", idValue);
+        formData.append("post_id", idValue);
         formData.append("title", titleValue);
         formData.append("body", bodyContent);
-        formData.append("status", statusValue);
         formData.append("thumbnail", thumbnailValue.files[0]);
         formData.append("category_id", categoryValue);
         formData.append("tags", JSON.stringify(tagsValue));
 
-        // Kirim permintaan Ajax
         let xhr = new XMLHttpRequest();
         xhr.open("POST", "http://localhost:8000/api/post/update", true);
         xhr.onreadystatechange = function () {
-            if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200 ) {
-                // Permintaan Ajax selesai, tanggapi respons dari server
-                let response = JSON.parse(xhr.responseText);
-                if ( response.code == 200  ) {
-                  document.getElementById("loader").style.display = "none";
-                  alertify.success('Post diupdate');  
-                  console.log(response);
-                  setTimeout(() => {
-                    window.location.reload();
-                  }, 1000)
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                if (xhr.status === 200) {
+                    let response = JSON.parse(xhr.responseText);
+                    alertify.success(response.message);
+                    setTimeout(() => { window.location.reload(); }, 1000);
+                } else if (xhr.status === 400) {
+                    alertify.error(response.message);
+                } else if (xhr.status === 500) {
+                    alertify.error("Terjadi kesalahan server (500)");
                 } else {
-                  document.getElementById("loader").style.display = "none";
-                  alertify.error(response.data);
-                  console.log(response);
+                    alertify.error("Terjadi kesalahan (" + xhr.status + ")");
                 }
-            } else {
-              // alertify.error('Error');
             }
         };
         xhr.send(formData);

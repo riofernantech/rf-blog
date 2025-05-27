@@ -160,8 +160,8 @@ class Post {
         $this->thumbnail = $thumbnail;
     }
     
-    public function setSlug(string $slug): void {
-        $this->slug = self::generateSlug($this->title);
+    public function setSlug(string $title): void {
+        $this->slug = self::generateSlug($title);
     }
 
     public function setTags(array $tags): void { 

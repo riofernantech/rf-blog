@@ -27,6 +27,8 @@
                       <tr>
                         <th>Thumbnail</th>
                         <th>Judul</th>
+                        <th>Persetujuan</th>
+                        <th>Pesan</th>
                         <th>Tanggal</th>
                         <th class="w-1"></th>
                       </tr>
@@ -36,19 +38,45 @@
                     <?php if(isset($model["posts"])): ?>
                       <?php foreach ($model["posts"] as $post) : ?>
                         <tr>
+
                           <td data-label="Thumbnail">
                             <div class="d-flex py-1 align-items-center">
                               <span class="avatar me-2" style="background-image: url(/assets/image/thumbnail/<?= $post["thumbnail"]; ?>)"></span>
                             </div>
                           </td>
+
                           <td data-label="Title">
                             <div class="font-weight-medium text-wrap" style="width: 200px;">
                               <?= $post["title"]; ?>
                             </div>
                           </td>
-                          <td class="text-secondary" data-label="Role">
+
+                          <td data-label="Approval">
+                            <div class="font-weight-medium text-wrap" style="width: 200px;">
+                              <?php if ($post["is_approved"] == "approved"): ?>
+                                <span class="badge bg-green text-green-fg"><?= $post["is_approved"]; ?></span>
+                              <?php elseif ($post["is_approved"] == "pending"): ?>
+                                <span class="badge bg-yellow text-yellow-fg"><?= $post["is_approved"]; ?></span>
+                              <?php elseif ($post["is_approved"] == "reject"): ?>
+                                <span class="badge bg-red text-red-fg"><?= $post["is_approved"]; ?></span>
+                              <?php endif; ?>
+                            </div>
+                          </td>
+   
+                          <td data-label="Message">
+                            <?php if ($post["post_message"]): ?>
+                              <button type="button" class="btn" onclick='clickMessage(<?= json_encode($post["post_message"]); ?>)'> Lihat pesan </button>
+                            <?php else: ?>
+                              <div class="font-weight-medium text-wrap" style="width: 200px;">
+                                 Tidak ada pesan
+                              </div>
+                            <?php endif; ?>
+                          </td>
+
+                          <td class="text-secondary" data-label="Date">
                               <?= date("d M Y", strtotime($post["created_at"])); ?>
                           </td>
+
                           <td>
                             <div class="dropdown">
                               <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
@@ -58,7 +86,7 @@
                               <ul class="dropdown-menu">
                                 <li><button class="dropdown-item" onclick="updatePublish(<?= $post["id"]; ?>)">Posting</button></li>
                                 <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
-                                <li><button class="dropdown-item" style="color:red;" onclick="deletePost(<?= $post["id"]; ?>)">Hapus</button></li>
+                                <li><button class="dropdown-item" style="color:red;" onclick="clickDelete(<?= $post["id"]; ?>)">Hapus</button></li>
                             </ul>
                             </div>
                           </td>
@@ -116,6 +144,55 @@
           </div>
         </div>
       </div>
+
+      <!-- Modal Pesan-->
+      <div class="modal" id="rf-message" tabindex="-1">
+        <div class="modal-dialog border-wide border-info rounded-2" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Admin Message</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeMessage()"></button>
+            </div>
+            <div class="modal-body">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Delete-->
+      <div class="rf-alert modal" id="rf-delete">
+        <div class="modal-dialog modal-sm col-8" role="document">
+          <div class="modal-content">
+            <div class="modal-status bg-danger"></div>
+            <div class="modal-body text-center py-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon mb-2 text-danger icon-lg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M12 9v2m0 4v.01" />
+                <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+              </svg>
+              <h3>Hapus Postingan?</h3>
+              <div class="text-secondary">Postingan akan terhapus permanen!</div>
+            </div>
+            <div class="modal-footer">
+              <div class="w-100">
+                <div class="row">
+                  <div class="col">
+                    <button href="#" id="delete-cancel" class="btn w-100" >
+                      Batal
+                    </button>
+                  </div>
+                  <div class="col">
+                    <button href="#" id="delete-confirm" class="btn btn-danger w-100" >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <footer class="footer footer-transparent d-print-none">
         <div class="container-xl">
           <div class="row text-center align-items-center flex-row-reverse">
@@ -173,30 +250,26 @@
             alertify.set('notifier','position', 'top-center');
             
             function updatePublish(postId) {
-                let toPublic = "publish";
+
                 let formData = new FormData();
                 formData.append("post_id", postId);
-                formData.append("publication", toPublic);
+                formData.append("publication", "publish");
 
                 let xhr = new XMLHttpRequest();
                 xhr.open("POST", "http://localhost:8000/api/post/publish", true);
                 xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
+                    if (xhr.readyState === XMLHttpRequest.DONE) {
+                        if (xhr.status === 200) {
+                            let response = JSON.parse(xhr.responseText);
                             alertify.success(response.message);
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
-                        } else {
-                            console.log(response);
+                            setTimeout(() => { window.location.reload(); }, 1000);
+                        } else if (xhr.status === 400) {
                             alertify.error(response.message);
+                        } else if (xhr.status === 500) {
+                            alertify.error("Terjadi kesalahan server (500)");
+                        } else {
+                            alertify.error("Terjadi kesalahan (" + xhr.status + ")");
                         }
-                        
-                    } else {
-                        //alert("error");
                     }
                 };
                 xhr.send(formData);
@@ -210,27 +283,55 @@
                 let xhr = new XMLHttpRequest();
                 xhr.open("POST", "http://localhost:8000/api/post/delete", true);
                 xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
+                    if (xhr.readyState === XMLHttpRequest.DONE) {
+                        if (xhr.status === 200) {
+                            let response = JSON.parse(xhr.responseText);
                             alertify.success(response.message);
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
-                        } else {
-                            console.log(response);
+                            setTimeout(() => { window.location.reload(); }, 1000);
+                        } else if (xhr.status === 400) {
                             alertify.error(response.message);
+                        } else if (xhr.status === 500) {
+                            alertify.error("Terjadi kesalahan server (500)");
+                        } else {
+                            alertify.error("Terjadi kesalahan (" + xhr.status + ")");
                         }
-                        
-                    } else {
-                        //alert("error");
                     }
                 };
                 xhr.send(formData);
             }
             
+
+            function clickMessage(message) {
+                let alert = document.getElementById("rf-message");
+                alert.querySelector(".modal-body").innerText = message;
+                alert.style.display = "block";
+            }
+
+            function closeMessage() {
+                let alert = document.getElementById("rf-message");
+                alert.style.display = "none";
+            }
+            
+            function clickDelete(postId) {
+                let alert = document.getElementById("rf-delete");
+                alert.dataset.id = postId;
+                alert.style.display = "block";
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                let alert = document.getElementById("rf-delete");
+
+                alert.addEventListener("click", function (event) {
+                    if (event.target.id === "delete-confirm") {
+                        deletePost(alert.dataset.id);
+                        alert.style.display = "none";
+                    }
+
+                    if (event.target.id === "delete-cancel") {
+                        alert.style.display = "none";
+                    }
+                });
+            });
           
   </script>
 

@@ -42,7 +42,7 @@ class PublishPostService
                 default => throw new ValidationException("Parameter tidak valid")
             };
             
-            $this->postRepository->update($post);
+            $this->postRepository->updatePublish($post);
 
             Database::commitTransaction();
             

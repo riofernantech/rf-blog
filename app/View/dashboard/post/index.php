@@ -72,9 +72,7 @@
                               </button>
                               <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="/show/<?= $post["id"]; ?>/<?= $post["slug"]; ?>">Tinjau</a></li>
-                                <li><button class="dropdown-item" onclick="updateStatus(<?= $post["id"]; ?>)">Pindah ke Draft</button></li>
-                                <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
-                                <li><button class="dropdown-item" style="color:red;" onclick="clickDelete(<?= $post["id"]; ?>)">Hapus</button></li>
+                                <li><button class="dropdown-item" style="color:red;" onclick="clickUnpublish(<?= $post["id"]; ?>)">Unpublish</button></li>
                               </ul>
                             </div>
                           </td>
@@ -133,6 +131,7 @@
         </div>
       </div>
 
+      <!-- Modal Unpublish-->
       <div class="rf-alert modal" id="rf-alert">
         <div class="modal-dialog modal-sm col-8" role="document">
           <div class="modal-content">
@@ -143,7 +142,7 @@
                 <path d="M12 9v2m0 4v.01" />
                 <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
               </svg>
-              <h3>Hapus Postingan?</h3>
+              <h3>Unpublish Postingan?</h3>
               <div class="text-secondary">Postingan akan terhapus permanen! Pindah ke draft jika tidak ingin terhapus permanen.</div>
             </div>
             <div class="modal-footer">
@@ -222,61 +221,26 @@
             alertify.set('notifier','position', 'top-center');
             document.getElementById("rf-alert").style.display = "none";         
             
-            function updateStatus(postId) {
-                let draft = 0;
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", postId);
-                formData.append("status", draft);
+            function handleUnpublish(postId) {
 
-                // Kirim permintaan Ajax
+                let formData = new FormData();
+                formData.append("post_id", postId);
+                formData.append("publication", "unpublish");
+
                 let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/updatestatus", true);
+                xhr.open("POST", "http://localhost:8000/api/post/publish", true);
                 xhr.onreadystatechange = function () {
                     if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
+
                         let response = JSON.parse(xhr.responseText);
                         
                         if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Post Dipindah ke Draft');
+                            alertify.success(response.message);
                             setTimeout(() => {
                               window.location.reload();
                             }, 1000)
                         } else {
-                            console.log(response);
-                            alertify.error(response.data);
-                        }
-                        
-                    } else {
-                        //alert("error");
-                    }
-                };
-                xhr.send(formData);
-            }
-           
-            function deletePost(postId) {
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", postId);
-
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/delete", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Post diHapus');
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
-                        } else {
-                            console.log(response);
-                            alertify.error(response.data);
+                            alertify.error(response.message);
                         }
                         
                     } else {
@@ -291,7 +255,7 @@
 
                 alert.addEventListener("click", function (event) {
                     if (event.target.id === "delete-confirm") {
-                         deletePost(alert.dataset.id);
+                         handleUnpublish(alert.dataset.id);
                         alert.style.display = "none";
                     }
 
@@ -301,9 +265,9 @@
                 });
             });
 
-            function clickDelete(id) {
+            function clickUnpublish(postId) {
                 let alert = document.getElementById("rf-alert");
-                alert.dataset.id = id;
+                alert.dataset.id = postId;
                 alert.style.display = "block";
             }
             

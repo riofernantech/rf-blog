@@ -27,6 +27,8 @@
                       <tr>
                         <th>Thumbnail</th>
                         <th>Judul</th>
+                        <th>Persetujuan</th>
+                        <th>Pesan</th>
                         <th>Tanggal</th>
                         <th class="w-1"></th>
                       </tr>
@@ -41,12 +43,36 @@
                               <span class="avatar me-2" style="background-image: url(/assets/image/thumbnail/<?= $post["thumbnail"]; ?>)"></span>
                             </div>
                           </td>
+
                           <td data-label="Title">
                             <div class="font-weight-medium text-wrap" style="width: 200px;">
                               <?= $post["title"]; ?>
                             </div>
                           </td>
-                          <td class="text-secondary" data-label="Role">
+
+                          <td data-label="Approval">
+                            <div class="font-weight-medium text-wrap" style="width: 200px;">
+                              <?php if ($post["is_approved"] == "approved"): ?>
+                                <span class="badge bg-green text-green-fg"><?= $post["is_approved"]; ?></span>
+                              <?php elseif ($post["is_approved"] == "pending"): ?>
+                                <span class="badge bg-yellow text-yellow-fg"><?= $post["is_approved"]; ?></span>
+                              <?php elseif ($post["is_approved"] == "reject"): ?>
+                                <span class="badge bg-red text-red-fg"><?= $post["is_approved"]; ?></span>
+                              <?php endif; ?>
+                            </div>
+                          </td>
+   
+                          <td data-label="Message">
+                            <?php if ($post["post_message"]): ?>
+                              <button type="button" class="btn" onclick='clickMessage(<?= json_encode($post["post_message"]); ?>)'> Lihat pesan </button>
+                            <?php else: ?>
+                              <div class="font-weight-medium text-wrap" style="width: 200px;">
+                                 Tidak ada pesan
+                              </div>
+                            <?php endif; ?>
+                          </td>
+
+                          <td class="text-secondary" data-label="Date">
                               <?= date("d M Y", strtotime($post["created_at"])); ?>
                           </td>
                           <td>
@@ -56,9 +82,7 @@
                                 Pilihan
                               </button>
                               <ul class="dropdown-menu">
-                                <li><button class="dropdown-item" onclick="updateStatus(<?= $post["id"]; ?>)">Posting</button></li>
-                                <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
-                                <li><button class="dropdown-item" style="color:red;" onclick="deletePost(<?= $post["id"]; ?>)">Hapus</button></li>
+                                <li><button class="dropdown-item" style="color:red;" onclick="cancelReq(<?= $post["id"]; ?>)">Batal</button></li>
                             </ul>
                             </div>
                           </td>
@@ -172,65 +196,26 @@
             
             alertify.set('notifier','position', 'top-center');
             
-            function updateStatus(postId) {
-                let toPublic = 1;
-                // Buat objek FormData untuk mengirim data ke server
+            function cancelReq(postId) {
                 let formData = new FormData();
-                formData.append("id", postId);
-                formData.append("status", toPublic);
+                formData.append("post_id", postId);
+                formData.append("publication", "publish");
 
-                // Kirim permintaan Ajax
                 let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/updatestatus", true);
+                xhr.open("POST", "http://localhost:8000/api/post/publish", true);
                 xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Berhasil diPosting');
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
+                    if (xhr.readyState === XMLHttpRequest.DONE) {
+                        if (xhr.status === 200) {
+                            let response = JSON.parse(xhr.responseText);
+                            alertify.success(response.message);
+                            setTimeout(() => { window.location.reload(); }, 1000);
+                        } else if (xhr.status === 400) {
+                            alertify.error(response.message);
+                        } else if (xhr.status === 500) {
+                            alertify.error("Terjadi kesalahan server (500)");
                         } else {
-                            console.log(response);
-                            alertify.error(response.data);
+                            alertify.error("Terjadi kesalahan (" + xhr.status + ")");
                         }
-                        
-                    } else {
-                        //alert("error");
-                    }
-                };
-                xhr.send(formData);
-            }
-           
-            function deletePost(postId) {
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", postId);
-
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/delete", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Post diHapus');
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
-                        } else {
-                            console.log(response);
-                            alertify.error(response.data);
-                        }
-                        
-                    } else {
-                        //alert("error");
                     }
                 };
                 xhr.send(formData);

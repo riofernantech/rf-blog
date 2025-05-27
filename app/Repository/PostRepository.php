@@ -308,9 +308,11 @@ class PostRepository
         posts.is_approved,
         posts.created_at,
         posts.updated_at, 
-        category.name as category_name 
+        category.name as category_name,
+        post_message.body as post_message
       FROM posts
-      JOIN category ON posts.category_id = category.id 
+      JOIN category ON posts.category_id = category.id
+      LEFT JOIN post_message ON posts.id = post_message.post_id
       WHERE posts.user_id = :user_id 
         AND posts.is_published = :is_published 
         AND posts.is_draft = :is_draft
@@ -499,10 +501,13 @@ class PostRepository
   {
     try {
         $statement = $this->connection->prepare(
-          "UPDATE posts SET is_published = ? WHERE posts.id = ? AND posts.user_id = ?"
+          "UPDATE posts SET is_draft = ?, is_published = ?, is_approved = ? 
+           WHERE posts.id = ? AND posts.user_id = ?"
         );
         $statement->execute([
-          $post->isPublished(), 
+          $post->isDraft(), 
+          $post->isPublished(),
+          $post->isApproved(),
           $post->getId(),
           $post->getUserId()
         ]);
