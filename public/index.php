@@ -65,6 +65,7 @@ Router::post('/api/post/update', PostController::class, 'update', [MustLoginMidd
 Router::post('/api/post/delete', PostController::class, 'delete', [MustLoginMiddleware::class]);
 Router::post('/api/post/publish', PostController::class, 'publish', [MustLoginMiddleware::class]);
 Router::post('/api/post/approval', PostController::class, 'approval', [MustLoginMiddleware::class]);
+Router::post('/api/post/unreqpublish', PostController::class, 'unReqPublish', [MustLoginMiddleware::class]);
 
 Router::post('/api/user/register', UserController::class, 'register', [MustNotLoginMiddleware::class]);
 Router::post('/api/user/login', UserController::class, 'login', [MustNotLoginMiddleware::class]);

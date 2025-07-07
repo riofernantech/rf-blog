@@ -25,9 +25,12 @@ use App\Model\Posts\PostGetAllRequest;
 use App\Model\Posts\PostUpdateRequest;
 use App\Model\Posts\PostPublishRequest;
 use App\Model\Posts\PostApprovalRequest;
-use App\Model\Posts\PostGetByCategoryRequest;
-use App\Model\Posts\PostGetBySearchRequest;
+use App\Service\UnReqPublishPostService;
 use App\Model\Posts\PostGetByUserRequest;
+use App\Factories\UnReqPublishPostFactory;
+use App\Model\Posts\PostGetBySearchRequest;
+use App\Model\Posts\PostUnReqPublishRequest;
+use App\Model\Posts\PostGetByCategoryRequest;
 
 class PostController
 {
@@ -37,6 +40,7 @@ class PostController
   private DeletePostService $deletePostService;
   private PublishPostService $publishPostService;
   private ApprovalPostService $approvalPostService;
+  private UnReqPublishPostService $unReqPublishPostService;
   private GetPostService $getPostService;
   
   private $dataPerPage;
@@ -49,6 +53,7 @@ class PostController
     $this->deletePostService = DeletePostFactory::create();
     $this->publishPostService = PublishPostFactory::create();
     $this->approvalPostService = ApprovalPostFactory::create();
+    $this->unReqPublishPostService = UnReqPublishPostFactory::create();
     $this->getPostService = GetPostFactory::create();
     
     $this->dataPerPage = $_ENV["DATA_PER_PAGE"];
@@ -273,6 +278,33 @@ class PostController
     try {
       $request->validate();
       $result = $this->approvalPostService->execute($request);
+      $response = ApiResponse::success(
+        $result->toArray(), 
+        $result->getMessage(),
+        $result->getCode()
+      );
+      View::renderJson($response, $result->getCode());
+
+    } catch (AppException $exception) {
+      $response = ApiResponse::error(
+        $exception->getMessage(), 
+        $exception->getCode()
+      );
+      View::renderJson($response, $exception->getCode());
+    }
+    
+  }
+
+  public function unReqPublish()
+  {
+    $user = $this->sessionService->current();
+
+    $request = new PostUnReqPublishRequest();
+    $request->userId = $user->getId();
+
+    try {
+      $request->validate();
+      $result = $this->unReqPublishPostService->execute($request);
       $response = ApiResponse::success(
         $result->toArray(), 
         $result->getMessage(),

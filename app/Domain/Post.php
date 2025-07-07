@@ -212,6 +212,16 @@ class Post {
         $this->toDraft();
     }
 
+    public function unRequestPublish(): void {
+        if ($this->is_draft == 1) {
+            throw new DomainException("Post belum diajukan");
+        }
+        if ($this->is_published == 1) {
+            throw new DomainException("Post sudah dipublish");
+        }
+        $this->toDraft();
+    }
+
     private function toDraft(): void {
         $this->is_draft = 1;
         $this->is_published = 0;

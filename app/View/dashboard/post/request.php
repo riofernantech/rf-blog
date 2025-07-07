@@ -199,10 +199,9 @@
             function cancelReq(postId) {
                 let formData = new FormData();
                 formData.append("post_id", postId);
-                formData.append("publication", "publish");
-
+                
                 let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/publish", true);
+                xhr.open("POST", "http://localhost:8000/api/post/unreqpublish", true);
                 xhr.onreadystatechange = function () {
                     if (xhr.readyState === XMLHttpRequest.DONE) {
                         if (xhr.status === 200) {
