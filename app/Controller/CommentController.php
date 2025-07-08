@@ -10,8 +10,8 @@ use App\Factories\DeleteCommentFactory;
 use App\Service\SessionService;
 use App\Service\CreateCommentService;
 use App\Service\DeleteCommentService;
-use App\Model\Comments\CommentCreateRequest;
-use App\Model\Comments\CommentDeleteRequest;
+use App\Model\Comments\CommentCreateReq;
+use App\Model\Comments\CommentDeleteReq;
 use App\Exception\AppException;
 
 class CommentController
@@ -31,7 +31,7 @@ class CommentController
   {
     $user = $this->sessionService->current();
 
-    $request = new CommentCreateRequest();
+    $request = new CommentCreateReq();
     $request->userId = $user->getId();
 
     try {
@@ -58,7 +58,7 @@ class CommentController
   {
     $user = $this->sessionService->current();
     
-    $request = new CommentDeleteRequest();
+    $request = new CommentDeleteReq();
     $request->userId = $user->getId();
 
     try {

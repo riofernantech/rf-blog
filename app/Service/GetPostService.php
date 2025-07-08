@@ -3,18 +3,15 @@
 namespace App\Service;
 
 use App\Domain\Post;
-use App\Repository\PostRepository;
 use App\Exception\NotFoundException;
-use App\Model\Posts\PostGetAllRequest;
-use App\Model\Posts\PostGetAllResponse;
-use App\Model\Posts\PostGetByUserRequest;
-use App\Model\Posts\PostGetByUserResponse;
-use App\Model\Posts\PostGetBySearchRequest;
-use App\Model\Posts\PostGetBySearchResponse;
-use App\Model\Posts\PostGetByCategoryRequest;
-use App\Model\Posts\PostGetByCategoryResponse;
-use App\Model\Posts\PostGetByIdAndSlugRequest;
-use App\Model\Posts\PostGetByIdAndSlugResponse;
+use App\Repository\PostRepository;
+use App\Model\Posts\PostGetAllReq;
+use App\Model\Posts\PostGetByUserReq;
+use App\Model\Posts\PostGetBySearchReq;
+use App\Model\Posts\PostGetByCategoryReq;
+use App\Model\Posts\PostGetByIdAndSlugReq;
+use App\Model\Posts\PostGetByIdAndSlugRes;
+use App\Model\Posts\PostPaginationRes;
 
 class GetPostService
 {
@@ -26,7 +23,7 @@ class GetPostService
         $this->postRepository = $postRepository;
     }
     
-    public function getAll(PostGetAllRequest $request): PostGetAllResponse
+    public function getAll(PostGetAllReq $request): PostPaginationRes
     {
         $request->order = self::handleOrderBy($request->order);
 
@@ -50,14 +47,14 @@ class GetPostService
                 "page" => $request->page
             ];
 
-            return new PostGetAllResponse($result, "Menampilkan semua data post");
+            return new PostPaginationRes($result, "Menampilkan semua data post");
 
         } catch (\Exception $e) {
             throw $e;
         }
     }
 
-    public function getByReqPublish(PostGetAllRequest $request): PostGetAllResponse
+    public function getByReqPublish(PostGetAllReq $request): PostPaginationRes
     {
         $request->order = self::handleOrderBy($request->order);
 
@@ -81,14 +78,14 @@ class GetPostService
                 "page" => $request->page
             ];
 
-            return new PostGetAllResponse($result, "Menampilkan semua post request publish");
+            return new PostPaginationRes($result, "Menampilkan semua post request publish");
 
         } catch (\Exception $e) {
             throw $e;
         }
     }
     
-    public function getByCategory(PostGetByCategoryRequest $request): PostGetByCategoryResponse
+    public function getByCategory(PostGetByCategoryReq $request): PostPaginationRes
     {
         $request->order = self::handleOrderBy($request->order);
 
@@ -114,14 +111,14 @@ class GetPostService
                 "page" => $request->page
             ];
 
-            return new PostGetByCategoryResponse($result, "Menampilkan semua data post berdasarkan kategori");
+            return new PostPaginationRes($result, "Menampilkan semua data post berdasarkan kategori");
 
         } catch (\Exception $e) {
         throw $e;
         }
     }
 
-    public function getBySearch(PostGetBySearchRequest $request): PostGetBySearchResponse
+    public function getBySearch(PostGetBySearchReq $request): PostPaginationRes
     {
         $request->order = self::handleOrderBy($request->order);
         
@@ -147,14 +144,14 @@ class GetPostService
                 "page" => $request->page
             ];
 
-            return new PostGetBySearchResponse($result, "Menampilkan semua data post berdasarkan pencarian");
+            return new PostPaginationRes($result, "Menampilkan semua data post berdasarkan pencarian");
 
         } catch (\Exception $e) {
             throw $e;
         }
     }
 
-    public function getByUser(PostGetByUserRequest $request): PostGetByUserResponse
+    public function getByUser(PostGetByUserReq $request): PostPaginationRes
     {
         $request->order = self::handleOrderBy($request->order);
 
@@ -187,7 +184,7 @@ class GetPostService
                 "page" => $request->page
             ];
 
-            return new PostGetByUserResponse($result, "Menampilkan semua data post berdasarkan user");
+            return new PostPaginationRes($result, "Menampilkan semua data post berdasarkan user");
 
         } catch (\Exception $e) {
             throw $e;
@@ -216,7 +213,7 @@ class GetPostService
         }
     }
     
-    public function getByIdAndSlug(PostGetByIdAndSlugRequest $request): PostGetByIdAndSlugResponse
+    public function getByIdAndSlug(PostGetByIdAndSlugReq $request): PostGetByIdAndSlugRes
     {
         try {
             $post = $this->postRepository->findByIdAndSlug(
@@ -229,7 +226,7 @@ class GetPostService
                 throw new NotFoundException("Post tidak ditemukan"); 
             }
             
-            return new PostGetByIdAndSlugResponse($post, "Menampilkan data post berdasarkan id dan slug");
+            return new PostGetByIdAndSlugRes($post, "Menampilkan data post berdasarkan id dan slug");
         } catch (\Exception $e) {
             throw $e;
         }

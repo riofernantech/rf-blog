@@ -4,14 +4,14 @@ namespace App\Service;
 
 use App\Config\Database;
 use App\Domain\PostMessage;
-use App\Model\Posts\PostApprovalRequest;
-use App\Model\Posts\PostApprovalResponse;
-use App\Repository\UserRepository;
-use App\Repository\PostMessageRepository;
-use App\Repository\PostRepository;
 use App\Exception\DomainException;
 use App\Exception\NotFoundException;
 use App\Exception\ValidationException;
+use App\Repository\PostRepository;
+use App\Repository\UserRepository;
+use App\Repository\PostMessageRepository;
+use App\Model\Posts\PostRes;
+use App\Model\Posts\PostApprovalReq;
 
 class ApprovalPostService
 {
@@ -30,7 +30,7 @@ class ApprovalPostService
         $this->postMessageRepository = $postMessageRepository;
     }
 
-    public function execute(PostApprovalRequest $request): PostApprovalResponse
+    public function execute(PostApprovalReq $request): PostRes
     {
         try {
             Database::beginTransaction();
@@ -72,7 +72,7 @@ class ApprovalPostService
 
             Database::commitTransaction();
             
-            return new PostApprovalResponse($post, $messageResponse, 200);
+            return new PostRes($post, $messageResponse, 200);
             
         } catch (\Exception $e) {
             Database::rollbackTransaction();

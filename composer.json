@@ -3,7 +3,7 @@
     "description": "personal blog",
     "type": "project",
     "scripts": {
-        "test": "php vendor/bin/phpunit --colors=always --testdox"
+        "test": "php vendor/bin/phpunit --colors=always --testdox "
     },
     "autoload": {
         "psr-4": {

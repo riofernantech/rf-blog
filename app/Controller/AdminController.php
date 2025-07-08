@@ -14,9 +14,9 @@ use App\Service\GetCommentService;
 use App\Service\GetCategoryService;
 use App\Factories\GetCommentFactory;
 use App\Factories\GetCategoryFactory;
-use App\Model\Posts\PostGetAllRequest;
-use App\Model\Users\UserGetAllRequest;
-use App\Model\Comments\CommentGetAllRequest;
+use App\Model\Posts\PostGetAllReq;
+use App\Model\Users\UserGetAllReq;
+use App\Model\Comments\CommentGetAllReq;
 
 class AdminController
 {
@@ -58,7 +58,7 @@ class AdminController
     $data["title"] = "Users";
     $data["page"] = $page;
     
-    $request = new UserGetAllRequest($page, $limit);
+    $request = new UserGetAllReq($page, $limit);
 
     try {
       $response = $this->getUserService->getAll($request)->toArray();
@@ -85,7 +85,7 @@ class AdminController
     $data["title"] = "Users Posts";
     $data["page"] = $page;
 
-    $request = new PostGetAllRequest($page, $limit);
+    $request = new PostGetAllReq($page, $limit);
     
     try {
       $response = $this->getPostService->getAll($request)->toArray();
@@ -112,7 +112,7 @@ class AdminController
     $data["title"] = "Users Posts";
     $data["page"] = $page;
 
-    $request = new PostGetAllRequest($page, $limit);
+    $request = new PostGetAllReq($page, $limit);
     
     try {
       $response = $this->getPostService->getByReqPublish($request)->toArray();
@@ -158,7 +158,7 @@ class AdminController
     $data["user"] = $this->sessionService->current();
     $data["title"] = "Users Comments";
     $data["page"] = $page;
-    $request = new CommentGetAllRequest($page, $limit);
+    $request = new CommentGetAllReq($page, $limit);
     
     try {
       $response = $this->getCommentService->getAll($request)->toArray();

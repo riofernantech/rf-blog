@@ -3,12 +3,12 @@
 namespace App\Service;
 
 use App\Config\Database;
-use App\Exception\NotFoundException;
 use App\Helper\ImageHelper;
+use App\Exception\NotFoundException;
 use App\Repository\PostRepository;
-use App\Model\Posts\PostDeleteRequest;
-use App\Model\Posts\PostDeleteResponse;
 use App\Repository\CommentRepository;
+use App\Model\Posts\PostRes;
+use App\Model\Posts\PostDeleteReq;
 
 class DeletePostService
 {
@@ -24,7 +24,7 @@ class DeletePostService
         $this->commentRepository = $commentRepository;
     }
 
-    public function execute(PostDeleteRequest $request): PostDeleteResponse
+    public function execute(PostDeleteReq $request): PostRes
     {
         try {
             Database::beginTransaction();
@@ -43,7 +43,7 @@ class DeletePostService
             
             ImageHelper::deleteImage([ "path" => "thumbnail", "name" => $post->getThumbnail() ]);
             
-            return new PostDeleteResponse($post, "Post berhasil dihapus", 200);
+            return new PostRes($post, "Post berhasil dihapus", 200);
         } catch (\Exception $e) {
             Database::rollbackTransaction();
             throw $e;

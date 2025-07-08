@@ -13,24 +13,24 @@ use App\Service\CreatePostService;
 use App\Service\DeletePostService;
 use App\Service\UpdatePostService;
 use App\Service\PublishPostService;
+use App\Service\UnReqPublishPostService;
+use App\Factories\UnReqPublishPostFactory;
 use App\Factories\CreatePostFactory;
 use App\Factories\DeletePostFactory;
 use App\Factories\UpdatePostFactory;
 use App\Service\ApprovalPostService;
 use App\Factories\PublishPostFactory;
 use App\Factories\ApprovalPostFactory;
-use App\Model\Posts\PostCreateRequest;
-use App\Model\Posts\PostDeleteRequest;
-use App\Model\Posts\PostGetAllRequest;
-use App\Model\Posts\PostUpdateRequest;
-use App\Model\Posts\PostPublishRequest;
-use App\Model\Posts\PostApprovalRequest;
-use App\Service\UnReqPublishPostService;
-use App\Model\Posts\PostGetByUserRequest;
-use App\Factories\UnReqPublishPostFactory;
-use App\Model\Posts\PostGetBySearchRequest;
-use App\Model\Posts\PostUnReqPublishRequest;
-use App\Model\Posts\PostGetByCategoryRequest;
+use App\Model\Posts\PostCreateReq;
+use App\Model\Posts\PostDeleteReq;
+use App\Model\Posts\PostGetAllReq;
+use App\Model\Posts\PostUpdateReq;
+use App\Model\Posts\PostPublishReq;
+use App\Model\Posts\PostApprovalReq;
+use App\Model\Posts\PostGetByUserReq;
+use App\Model\Posts\PostGetBySearchReq;
+use App\Model\Posts\PostUnReqPublishReq;
+use App\Model\Posts\PostGetByCategoryReq;
 
 class PostController
 {
@@ -63,7 +63,7 @@ class PostController
   public function showAll(int $page)
   {
     $order = isset($_GET["order"]) ? $_GET["order"] : "DESC";
-    $request = new PostGetAllRequest($page, $this->dataPerPage, $order);
+    $request = new PostGetAllReq($page, $this->dataPerPage, $order);
 
     try {
       $result = $this->getPostService->getAll($request);
@@ -86,7 +86,7 @@ class PostController
   public function showByCategory(string $category, int $page)
   {
     $order = isset($_GET["order"]) ? $_GET["order"] : "DESC";
-    $request = new PostGetByCategoryRequest($category, $page, $this->dataPerPage, $order);
+    $request = new PostGetByCategoryReq($category, $page, $this->dataPerPage, $order);
 
     try {
       $result = $this->getPostService->getByCategory($request);
@@ -109,7 +109,7 @@ class PostController
   public function showBySearch(string $search, int $page)
   {
     $order = isset($_GET["order"]) ? $_GET["order"] : "DESC";
-    $request = new PostGetBySearchRequest($search, $page, $this->dataPerPage, $order);
+    $request = new PostGetBySearchReq($search, $page, $this->dataPerPage, $order);
 
     try {
       $result = $this->getPostService->getBySearch($request);
@@ -135,7 +135,7 @@ class PostController
     $isDraft = 0;
     $isPublished = 1;
 
-    $request = new PostGetByUserRequest(
+    $request = new PostGetByUserReq(
       $userId, 
       $isDraft,
       $isPublished,
@@ -166,7 +166,7 @@ class PostController
   {
     $user = $this->sessionService->current();
 
-    $request = new PostCreateRequest();
+    $request = new PostCreateReq();
     $request->userId = $user->getId();
 
     try {
@@ -192,7 +192,7 @@ class PostController
   {
     $user = $this->sessionService->current();
 
-    $request = new PostUpdateRequest();
+    $request = new PostUpdateReq();
     $request->userId = $user->getId();
 
     try {
@@ -218,7 +218,7 @@ class PostController
   {
     $user = $this->sessionService->current();
 
-    $request = new PostDeleteRequest();
+    $request = new PostDeleteReq();
     $request->userId = $user->getId();
 
     try {
@@ -245,7 +245,7 @@ class PostController
   {
     $user = $this->sessionService->current();
 
-    $request = new PostPublishRequest();
+    $request = new PostPublishReq();
     $request->userId = $user->getId();
 
     try {
@@ -272,7 +272,7 @@ class PostController
   {
     $user = $this->sessionService->current();
 
-    $request = new PostApprovalRequest();
+    $request = new PostApprovalReq();
     $request->userId = $user->getId();
 
     try {
@@ -299,7 +299,7 @@ class PostController
   {
     $user = $this->sessionService->current();
 
-    $request = new PostUnReqPublishRequest();
+    $request = new PostUnReqPublishReq();
     $request->userId = $user->getId();
 
     try {

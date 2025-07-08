@@ -7,8 +7,8 @@ use App\Exception\DomainException;
 use App\Exception\NotFoundException;
 use App\Repository\UserRepository;
 use App\Repository\CategoryRepository;
-use App\Model\Categories\CategoryUpdateRequest;
-use App\Model\Categories\CategoryUpdateResponse;
+use App\Model\Categories\CategoryRes;
+use App\Model\Categories\CategoryUpdateReq;
 
 class UpdateCategoryService
 {
@@ -21,7 +21,7 @@ class UpdateCategoryService
         $this->userRepository = $userRepository;    
     }
 
-    public function execute(CategoryUpdateRequest $request): CategoryUpdateResponse
+    public function execute(CategoryUpdateReq $request): CategoryRes
     {
         try {
             Database::beginTransaction();
@@ -46,7 +46,7 @@ class UpdateCategoryService
             
             Database::commitTransaction();
             
-            return new CategoryUpdateResponse($category, "Kategori berhasil diubah", 200);
+            return new CategoryRes($category, "Kategori berhasil diubah", 200);
 
           } catch (\Exception $e) {
             Database::rollbackTransaction();

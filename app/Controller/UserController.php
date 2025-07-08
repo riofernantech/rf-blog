@@ -17,11 +17,11 @@ use App\Service\UserUpdateService;
 use App\Service\UserRegisterService;
 use App\Service\UserDeleteService;
 use App\Service\UserUpdatePasswordService;
-use App\Model\Users\UserLoginRequest;
-use App\Model\Users\UserDeleteRequest;
-use App\Model\Users\UserUpdateRequest;
-use App\Model\Users\UserRegisterRequest;
-use App\Model\Users\UserPasswordUpdateRequest;
+use App\Model\Users\UserLoginReq;
+use App\Model\Users\UserDeleteReq;
+use App\Model\Users\UserUpdateReq;
+use App\Model\Users\UserRegisterReq;
+use App\Model\Users\UserPasswordUpdateReq;
 
 class UserController
 {
@@ -44,7 +44,7 @@ class UserController
   
   public function register()
   {
-    $request = new UserRegisterRequest();
+    $request = new UserRegisterReq();
 
     try {
       $request->validate();
@@ -67,7 +67,7 @@ class UserController
   
   public function login()
   {
-    $request = new UserLoginRequest();
+    $request = new UserLoginReq();
 
     try {
       $request->validate();
@@ -93,7 +93,7 @@ class UserController
   {
     $user = $this->sessionService->current();
 
-    $request = new UserUpdateRequest();
+    $request = new UserUpdateReq();
     $request->userId = $user->getId();
 
     try {
@@ -120,7 +120,7 @@ class UserController
   {
     $user = $this->sessionService->current();
     
-    $request = new UserPasswordUpdateRequest();
+    $request = new UserPasswordUpdateReq();
     $request->userId = $user->getId();
 
     try {
@@ -146,7 +146,7 @@ class UserController
   {
     $user = $this->sessionService->current();
 
-    $request = new UserDeleteRequest();
+    $request = new UserDeleteReq();
     $request->currUserId = $user->getId();
 
     try {

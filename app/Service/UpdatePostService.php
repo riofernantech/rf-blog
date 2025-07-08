@@ -2,14 +2,14 @@
 
 namespace App\Service;
 
-use App\Helper\ImageHelper;
 use App\Config\Database;
+use App\Helper\ImageHelper;
+use App\Exception\ValidationException;
+use App\Exception\NotFoundException;
 use App\Repository\PostRepository;
 use App\Repository\CategoryRepository;
-use App\Model\Posts\PostUpdateRequest;
-use App\Model\Posts\PostUpdateResponse;
-use App\Exception\NotFoundException;
-use App\Exception\ValidationException;
+use App\Model\Posts\PostRes;
+use App\Model\Posts\PostUpdateReq;
 
 class UpdatePostService
 {
@@ -25,7 +25,7 @@ class UpdatePostService
         $this->categoryRepository = $categoryRepository;
     }
 
-    public function execute(PostUpdateRequest $request): PostUpdateResponse
+    public function execute(PostUpdateReq $request): PostRes
     {
         try {
             Database::beginTransaction();
@@ -66,7 +66,7 @@ class UpdatePostService
                 ImageHelper::deleteImage(["path" => "thumbnail", "name" => $oldThumbnail ]);
             }
             
-            return new PostUpdateResponse($post, "Post berhasil diperbarui", 200);
+            return new PostRes($post, "Post berhasil diperbarui", 200);
             
         } catch (\Exception $e) {
             Database::rollbackTransaction();

@@ -2,11 +2,11 @@
 
 namespace App\Service;
 
-use App\Model\Users\UserLoginRequest;
-use App\Model\Users\UserLoginResponse;
 use App\Repository\UserRepository;
 use App\Exception\ValidationException;
 use App\Helper\Logger;
+use App\Model\Users\UserRes;
+use App\Model\Users\UserLoginReq;
 
 class UserLoginService
 {
@@ -17,7 +17,7 @@ class UserLoginService
       $this->userRepository = $userRepository;
     }
 
-    public function execute(UserLoginRequest $request): UserLoginResponse
+    public function execute(UserLoginReq $request): UserRes
     {
         $user = $this->userRepository->findByName($request->name);
 
@@ -27,8 +27,7 @@ class UserLoginService
 
         if (password_verify($request->password, $user->getPassword())) {
             Logger::log()->info('User LogIn', ['username' => $user->getName()]);
-            $response = new UserLoginResponse($user, "Login berhasil", 200);
-            return $response;
+            return new UserRes($user, "Login berhasil", 200);
         } else {
             throw new ValidationException("User atau password salah");
         }

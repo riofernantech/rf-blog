@@ -13,8 +13,8 @@ use App\Service\GetCategoryService;
 use App\Factories\GetCommentFactory;
 use App\Factories\GetCategoryFactory;
 use App\Exception\ValidationException;
-use App\Model\Comments\CommentGetByUserPostsRequest;
-use App\Model\Posts\PostGetByUserRequest;
+use App\Model\Comments\CommentGetByUserPostsReq;
+use App\Model\Posts\PostGetByUserReq;
 
 class DashboardController
 {
@@ -56,7 +56,7 @@ class DashboardController
     $data["title"] = "Posts";
     $data["page"] = $page;
     
-    $request = new PostGetByUserRequest(
+    $request = new PostGetByUserReq(
       $data["user"]->getId(), 
       $isDraft, 
       $isPublished, 
@@ -91,7 +91,7 @@ class DashboardController
     $data["title"] = "Posts";
     $data["page"] = $page;
 
-    $request = new PostGetByUserRequest(
+    $request = new PostGetByUserReq(
       $data["user"]->getId(), 
       $isDraft, 
       $isPublished, 
@@ -126,7 +126,7 @@ class DashboardController
     $data["title"] = "Posts";
     $data["page"] = $page;
 
-    $request = new PostGetByUserRequest(
+    $request = new PostGetByUserReq(
       $data["user"]->getId(), 
       $isDraft,
       $isPublished, 
@@ -158,7 +158,7 @@ class DashboardController
     $data["user"] = $this->sessionService->current();
     $data["title"] = "Comments";
     $data["page"] = $page;
-    $request = new CommentGetByUserPostsRequest($data["user"]->getId(), $page, $limit);
+    $request = new CommentGetByUserPostsReq($data["user"]->getId(), $page, $limit);
     
     try {
       $response = $this->getCommentService->getByUserPosts($request)->toArray();

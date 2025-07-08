@@ -7,8 +7,8 @@ use App\Domain\Category;
 use App\Exception\DomainException;
 use App\Repository\UserRepository;
 use App\Repository\CategoryRepository;
-use App\Model\Categories\CategoryCreateResponse;
-use App\Model\Categories\CategoryCreateRequest;
+use App\Model\Categories\CategoryRes;
+use App\Model\Categories\CategoryCreateReq;
 
 class CreateCategoryService
 {
@@ -21,7 +21,7 @@ class CreateCategoryService
         $this->userRepository = $userRepository;    
     }
 
-    public function execute(CategoryCreateRequest $request): CategoryCreateResponse
+    public function execute(CategoryCreateReq $request): CategoryRes
     {
         try {
             Database::beginTransaction();
@@ -45,7 +45,7 @@ class CreateCategoryService
             
             Database::commitTransaction();
             
-            return new CategoryCreateResponse($category, "Kategori berhasil dibuat", 201);
+            return new CategoryRes($category, "Kategori berhasil dibuat", 201);
 
           } catch (\Exception $e) {
             Database::rollbackTransaction();

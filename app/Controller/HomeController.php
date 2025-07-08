@@ -8,11 +8,11 @@ use App\Factories\GetCategoryFactory;
 use App\Factories\GetCommentFactory;
 use App\Factories\GetPostFactory;
 use App\Factories\SessionFactory;
-use App\Model\Posts\PostGetByIdAndSlugRequest;
 use App\Service\GetCategoryService;
 use App\Service\SessionService;
 use App\Service\GetCommentService;
 use App\Service\GetPostService;
+use App\Model\Posts\PostGetByIdAndSlugReq;
 
 class HomeController
 {
@@ -67,7 +67,7 @@ class HomeController
 
   public function show($post_id, $post_slug)
   {
-    $request = new PostGetByIdAndSlugRequest($post_id, $post_slug);
+    $request = new PostGetByIdAndSlugReq($post_id, $post_slug);
 
     try {
       $data["title"] = "Show";

@@ -2,6 +2,8 @@
 
 namespace App\Service;
 
+use App\Model\Users\UserGetAllReq;
+use App\Model\Users\UserGetAllRes;
 use App\Repository\UserRepository;
 use App\Exception\ValidationException;
 use App\Model\Users\UserGetAllRequest;
@@ -22,7 +24,7 @@ class GetUserService
      * @return UserGetAllResponse
      * @throws \Exception
      */
-    public function getAll(UserGetAllRequest $request): UserGetAllResponse
+    public function getAll(UserGetAllReq $request): UserGetAllRes
     {
         $request->order = strtoupper($request->order);
         if (!in_array($request->order, ['ASC', 'DESC'])) {
@@ -44,7 +46,7 @@ class GetUserService
                 "page" => $request->page
             ];
 
-            return new UserGetAllResponse($result, "Menampilkan semua data user");
+            return new UserGetAllRes($result, "Menampilkan semua data user");
 
         } catch (\Exception $e) {
         throw $e;

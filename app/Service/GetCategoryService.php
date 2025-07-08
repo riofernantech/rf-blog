@@ -2,9 +2,8 @@
 
 namespace App\Service;
 
-use App\Exception\NotFoundException;
 use App\Repository\CategoryRepository;
-use App\Model\Categories\CategoryGetAllResponse;
+use App\Model\Categories\CategoryGetAllRes;
 
 class GetCategoryService
 {
@@ -16,14 +15,14 @@ class GetCategoryService
         $this->categoryRepository = $categoryRepository;
     }
     
-    public function getAll(): CategoryGetAllResponse
+    public function getAll(): CategoryGetAllRes
     {
         try {
             $categories = $this->categoryRepository->findAll();
             if ($categories == null) {
-                return new CategoryGetAllResponse([], "Belum ada kategori");
+                return new CategoryGetAllRes([], "Belum ada kategori");
             }
-            return new CategoryGetAllResponse($categories, "Menampilkan semua data kategori", 200);
+            return new CategoryGetAllRes($categories, "Menampilkan semua data kategori", 200);
         } catch (\Exception $e) {
             throw $e;
         }

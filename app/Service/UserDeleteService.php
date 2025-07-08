@@ -2,16 +2,16 @@
 
 namespace App\Service;
 
+use App\Config\Database;
 use App\Helper\Logger;
 use App\Helper\ImageHelper;
-use App\Config\Database;
-use App\Exception\DomainException;
-use App\Exception\NotFoundException;
 use App\Repository\PostRepository;
 use App\Repository\UserRepository;
 use App\Repository\CommentRepository;
-use App\Model\Users\UserDeleteRequest;
-use App\Model\Users\UserDeleteResponse;
+use App\Exception\DomainException;
+use App\Exception\NotFoundException;
+use App\Model\Users\UserRes;
+use App\Model\Users\UserDeleteReq;
 
 class UserDeleteService
 {
@@ -30,7 +30,7 @@ class UserDeleteService
         $this->commentRepository = $commentRepository;
     }
 
-    public function execute(UserDeleteRequest $request): UserDeleteResponse
+    public function execute(UserDeleteReq $request): userRes
     {
       
       try {
@@ -70,7 +70,7 @@ class UserDeleteService
           
           Logger::log()->warning('User deleted', ['username' => $user->getName()]);
 
-          return new UserDeleteResponse($user, "User berhasil dihapus", 200);
+          return new UserRes($user, "User berhasil dihapus", 200);
         } catch (\Exception $e) {
           Database::rollbackTransaction();
           throw $e;

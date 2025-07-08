@@ -6,9 +6,9 @@ use App\Config\Database;
 use App\Exception\NotFoundException;
 use App\Exception\ValidationException;
 use App\Repository\PostRepository;
-use App\Model\Posts\PostPublishRequest;
-use App\Model\Posts\PostPublishResponse;
 use App\Repository\UserRepository;
+use App\Model\Posts\PostRes;
+use App\Model\Posts\PostPublishReq;
 
 class PublishPostService
 {
@@ -24,7 +24,7 @@ class PublishPostService
         $this->userRepository = $userRepository;
     }
 
-    public function execute(PostPublishRequest $request): PostPublishResponse
+    public function execute(PostPublishReq $request): PostRes
     {
         try {
             Database::beginTransaction();
@@ -46,7 +46,7 @@ class PublishPostService
 
             Database::commitTransaction();
             
-            return new PostPublishResponse($post, $responseMessage, 200);
+            return new PostRes($post, $responseMessage, 200);
             
         } catch (\Exception $e) {
             Database::rollbackTransaction();

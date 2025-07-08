@@ -11,8 +11,8 @@ use App\Service\CreateCategoryService;
 use App\Service\UpdateCategoryService;
 use App\Factories\CreateCategoryFactory;
 use App\Factories\UpdateCategoryFactory;
-use App\Model\Categories\CategoryCreateRequest;
-use App\Model\Categories\CategoryUpdateRequest;
+use App\Model\Categories\CategoryCreateReq;
+use App\Model\Categories\CategoryUpdateReq;
 
 class CategoryController
 {
@@ -31,7 +31,7 @@ class CategoryController
   {
     $user = $this->sessionService->current();
 
-    $request = new CategoryCreateRequest();
+    $request = new CategoryCreateReq();
     $request->userId = $user->getId();
 
     try {
@@ -58,7 +58,7 @@ class CategoryController
   {
     $user = $this->sessionService->current();
     
-    $request = new CategoryUpdateRequest();
+    $request = new CategoryUpdateReq();
     $request->userId = $user->getId();
 
     try {

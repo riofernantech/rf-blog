@@ -4,11 +4,11 @@ namespace App\Service;
 
 use App\Config\Database;
 use App\Repository\UserRepository;
+use App\Exception\DomainException;
 use App\Exception\NotFoundException;
 use App\Exception\ValidationException;
-use App\Model\Users\UserPasswordUpdateRequest;
-use App\Model\Users\UserPasswordUpdateResponse;
-use App\Exception\DomainException;
+use App\Model\Users\UserRes;
+use App\Model\Users\UserPasswordUpdateReq;
 
 class UserUpdatePasswordService
 {
@@ -19,7 +19,7 @@ class UserUpdatePasswordService
       $this->userRepository = $userRepository;
     }
 
-    public function execute(UserPasswordUpdateRequest $request): UserPasswordUpdateResponse
+    public function execute(UserPasswordUpdateReq $request): UserRes
     {
         try {
             Database::beginTransaction();
@@ -42,7 +42,7 @@ class UserUpdatePasswordService
             $this->userRepository->update($user);
             Database::commitTransaction();
 
-            return new UserPasswordUpdateResponse($user, "Password berhasil diubah", 200);
+            return new UserRes($user, "Password berhasil diubah", 200);
         } catch (\Exception $e) {
             Database::rollbackTransaction();
             throw $e;

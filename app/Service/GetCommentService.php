@@ -4,11 +4,10 @@ namespace App\Service;
 
 use App\Exception\NotFoundException;
 use App\Repository\CommentRepository;
-use App\Model\Comments\CommentGetAllRequest;
-use App\Model\Comments\CommentGetAllResponse;
-use App\Model\Comments\CommentGetByPostResponse;
-use App\Model\Comments\CommentGetByUserPostsRequest;
-use App\Model\Comments\CommentGetByUserPostsResponse;
+use App\Model\Comments\CommentGetAllReq;
+use App\Model\Comments\CommentGetByPostRes;
+use App\Model\Comments\CommentPaginationRes;
+use App\Model\Comments\CommentGetByUserPostsReq;
 
 class GetCommentService
 {
@@ -19,7 +18,7 @@ class GetCommentService
         $this->commentRepository = $commentRepository;
     }
     
-    public function getAll(CommentGetAllRequest $request): CommentGetAllResponse
+    public function getAll(CommentGetAllReq $request): CommentPaginationRes
     {
         self::handleOrderBy($request->order);
 
@@ -43,13 +42,13 @@ class GetCommentService
                 "page" => $request->page
             ];
 
-            return new CommentGetAllResponse($result, "Menampilkan semua data komentar");
+            return new CommentPaginationRes($result, "Menampilkan semua data komentar");
         } catch (\Exception $e) {
             throw $e;
         }
     }
 
-    public function getByUserPosts(CommentGetByUserPostsRequest $request): CommentGetByUserPostsResponse
+    public function getByUserPosts(CommentGetByUserPostsReq $request): CommentPaginationRes
     {
         self::handleOrderBy($request->order);
 
@@ -73,7 +72,7 @@ class GetCommentService
                 "page" => $request->page
             ];
 
-            return new CommentGetByUserPostsResponse($result, "Menampilkan semua data komentar dari post user"); 
+            return new CommentPaginationRes($result, "Menampilkan semua data komentar dari post user"); 
           
         } catch (\Exception $e) {
             throw $e;
@@ -89,14 +88,14 @@ class GetCommentService
         return $request;
     }
 
-    public function getByPost(int $postId): CommentGetByPostResponse
+    public function getByPost(int $postId): CommentGetByPostRes
     {
         try {
             $comments = $this->commentRepository->findByPostId($postId);
             if ($comments == null) {
-                return new CommentGetByPostResponse([], "Belum ada komentar pada post ini");
+                return new CommentGetByPostRes([], "Belum ada komentar pada post ini");
             }
-            return new CommentGetByPostResponse($comments, "Menampilkan semua data komentar dari post");
+            return new CommentGetByPostRes($comments, "Menampilkan semua data komentar dari post");
         } catch (\Exception $e) {
             throw $e;
         }

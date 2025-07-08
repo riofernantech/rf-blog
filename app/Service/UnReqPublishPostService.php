@@ -5,9 +5,8 @@ namespace App\Service;
 use App\Config\Database;
 use App\Exception\NotFoundException;
 use App\Repository\PostRepository;
-use App\Model\Posts\PostPublishResponse;
-use App\Model\Posts\PostResponse;
-use App\Model\Posts\PostUnReqPublishRequest;
+use App\Model\Posts\PostRes;
+use App\Model\Posts\PostUnReqPublishReq;
 
 class UnReqPublishPostService
 {
@@ -20,7 +19,7 @@ class UnReqPublishPostService
         $this->postRepository = $postRepository;
     }
 
-    public function execute(PostUnReqPublishRequest $request): PostResponse
+    public function execute(PostUnReqPublishReq $request): PostRes
     {
         try {
             Database::beginTransaction();
@@ -36,7 +35,7 @@ class UnReqPublishPostService
 
             Database::commitTransaction();
             
-            return new PostResponse($post, "Post dipindah ke draft", 200);
+            return new PostRes($post, "Post dipindah ke draft", 200);
             
         } catch (\Exception $e) {
             Database::rollbackTransaction();

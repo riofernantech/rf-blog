@@ -4,12 +4,12 @@ namespace App\Service;
 
 use App\Domain\Comment;
 use App\Config\Database;
-use App\Exception\NotFoundException;
-use App\Repository\PostRepository;
-use App\Repository\CommentRepository;
-use App\Model\Comments\CommentCreateRequest;
-use App\Model\Comments\CommentCreateResponse;
 use App\Exception\DomainException;
+use App\Exception\NotFoundException;
+use App\Repository\CommentRepository;
+use App\Repository\PostRepository;
+use App\Model\Comments\CommentRes;
+use App\Model\Comments\CommentCreateReq;
 
 class CreateCommentService
 {
@@ -22,7 +22,7 @@ class CreateCommentService
         $this->postRepository = $postRepository;
     }
 
-    public function execute(CommentCreateRequest $request): CommentCreateResponse
+    public function execute(CommentCreateReq $request): CommentRes
     {
         $post = $this->postRepository->findById($request->postId);
         if (!$post) {
@@ -44,7 +44,7 @@ class CreateCommentService
             
             Database::commitTransaction();
             
-            return new CommentCreateResponse($comment, "Komentar berhasil dibuat", 201);
+            return new CommentRes($comment, "Komentar berhasil dibuat", 201);
 
           } catch (\Exception $e) {
             Database::rollbackTransaction();

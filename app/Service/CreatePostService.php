@@ -5,11 +5,11 @@ namespace App\Service;
 use App\Domain\Post;
 use App\Config\Database;
 use App\Helper\ImageHelper;
-use App\Repository\PostRepository;
 use App\Exception\ValidationException;
-use App\Model\Posts\PostCreateRequest;
+use App\Repository\PostRepository;
 use App\Repository\CategoryRepository;
-use App\Model\Posts\PostCreateResponse;
+use App\Model\Posts\PostRes;
+use App\Model\Posts\PostCreateReq;
 
 class CreatePostService
 {
@@ -25,7 +25,7 @@ class CreatePostService
         $this->categoryRepository = $categoryRepository;
     }
 
-    public function execute(PostCreateRequest $request): PostCreateResponse
+    public function execute(PostCreateReq $request): PostRes
     {    
         try {
             Database::beginTransaction();
@@ -60,7 +60,7 @@ class CreatePostService
                 ImageHelper::uploadImage($request->thumbnail, 'thumbnail', $thumbnail);
             }
             
-            return new PostCreateResponse($post, "Post berhasil dibuat", 201);
+            return new PostRes($post, "Post berhasil dibuat", 201);
 
         } catch (\Exception $e) {
             Database::rollbackTransaction();

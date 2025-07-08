@@ -3,13 +3,13 @@
 namespace App\Service;
 
 use App\Config\Database;
-use App\Repository\PostRepository;
-use App\Repository\CommentRepository;
-use App\Repository\UserRepository;
-use App\Model\Comments\CommentDeleteRequest;
-use App\Model\Comments\CommentDeleteResponse;
-use App\Exception\NotFoundException;
 use App\Exception\DomainException;
+use App\Exception\NotFoundException;
+use App\Repository\PostRepository;
+use App\Repository\UserRepository;
+use App\Repository\CommentRepository;
+use App\Model\Comments\CommentRes;
+use App\Model\Comments\CommentDeleteReq;
 
 class DeleteCommentService
 {
@@ -27,7 +27,7 @@ class DeleteCommentService
         $this->userRepository = $userRepository;
     }
 
-    public function execute(CommentDeleteRequest $request): CommentDeleteResponse
+    public function execute(CommentDeleteReq $request): CommentRes
     {
         try {
             Database::beginTransaction();
@@ -53,7 +53,7 @@ class DeleteCommentService
 
             Database::commitTransaction();
             
-            return new CommentDeleteResponse($comment, "Berhasil menghapus komentar");
+            return new CommentRes($comment, "Berhasil menghapus komentar");
 
           } catch (\Exception $e) {
             Database::rollbackTransaction();

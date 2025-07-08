@@ -9,8 +9,8 @@ use App\Helper\ImageHelper;
 use App\Exception\DomainException;
 use App\Exception\ValidationException;
 use App\Repository\UserRepository;
-use App\Model\Users\UserRegisterRequest;
-use App\Model\Users\UserRegisterResponse;
+use App\Model\Users\UserRegisterReq;
+use App\Model\Users\UserRes;
 
 class UserRegisterService
 {
@@ -21,7 +21,7 @@ class UserRegisterService
       $this->userRepository = $userRepository;
     }
 
-    public function execute(UserRegisterRequest $request): UserRegisterResponse
+    public function execute(UserRegisterReq $request): UserRes
     {
         if (strlen($request->password) < 8) {
             throw new DomainException("Password minimal 8 karakter");
@@ -64,7 +64,7 @@ class UserRegisterService
 
             Logger::log()->info('User Registered', ['username' => $user->getName()]);
 
-            return new UserRegisterResponse($user, "User berhasil terdaftar", 200);
+            return new UserRes($user, "User berhasil terdaftar", 200);
         } catch (\Exception $e) {
             Database::rollbackTransaction();
             throw $e;

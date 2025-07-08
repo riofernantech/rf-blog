@@ -3,12 +3,12 @@
 namespace App\Service;
 
 use App\Config\Database;
-use App\Model\Users\UserUpdateRequest;
-use App\Model\Users\UserUpdateResponse;
-use App\Repository\UserRepository;
-use App\Exception\ValidationException;
-use App\Exception\NotFoundException;
 use App\Helper\ImageHelper;
+use App\Model\Users\UserRes;
+use App\Model\Users\UserUpdateReq;
+use App\Repository\UserRepository;
+use App\Exception\NotFoundException;
+use App\Exception\ValidationException;
 
 class UserUpdateService
 {
@@ -34,7 +34,7 @@ class UserUpdateService
         return $avatar;
     }
 
-    public function execute(UserUpdateRequest $request): UserUpdateResponse
+    public function execute(UserUpdateReq $request): UserRes
     {
         try {
             Database::beginTransaction();
@@ -66,7 +66,7 @@ class UserUpdateService
             $this->userRepository->update($user);
             Database::commitTransaction();
 
-            return new UserUpdateResponse($user, "Berhasil memperbarui user", 200);
+            return new UserRes($user, "Berhasil memperbarui user", 200);
         } catch (\Exception $e) {
             Database::rollbackTransaction();
             throw $e;
