@@ -35,6 +35,25 @@
               <div class="card mb-3">
                 <div class="card-body">
 
+                  <?php if ($model["post"]["is_published"] == 0) : ?>
+                    <div class="d-flex justify-content-end mb-3">
+                      <div>
+                        <label class="form-label">
+                          Private
+                          <span
+                            class="form-help"
+                            data-bs-toggle="popover"
+                            data-bs-placement="top"
+                            data-bs-html="true"
+                            data-bs-content="<p>Postingan ini tidak dipublikasi, hanya kamu yang dapat melihat</p>"
+                            >?</span
+                          >
+                        </label>
+                      </div>
+                    </div>
+                  <?php endif; ?>
+
+
                   <?php if ($model["post"]["updated_at"] != $model["post"]["created_at"]) : ?>
 
                     <span class="badge bg-pink-lt mb-1">
@@ -97,15 +116,17 @@
                       </div> 
                     </div>
 
-                    <div class="post-meta-2 col-4 d-flex justify-content-end">
-                      <button style="font-size:13px;" type="button" class="my-auto btn bg-dark text-white px-2 py-1 rounded-5 d-flex gap-1" data-bs-toggle="modal" data-bs-target="#myModel" id="shareBtn" data-bs-placement="top" title="Click Me!" >
-                        <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <g id="Communication / Share_iOS_Export">
-                          <path id="Vector" d="M9 6L12 3M12 3L15 6M12 3V13M7.00023 10C6.06835 10 5.60241 10 5.23486 10.1522C4.74481 10.3552 4.35523 10.7448 4.15224 11.2349C4 11.6024 4 12.0681 4 13V17.8C4 18.9201 4 19.4798 4.21799 19.9076C4.40973 20.2839 4.71547 20.5905 5.0918 20.7822C5.5192 21 6.07899 21 7.19691 21H16.8036C17.9215 21 18.4805 21 18.9079 20.7822C19.2842 20.5905 19.5905 20.2839 19.7822 19.9076C20 19.4802 20 18.921 20 17.8031V13C20 12.0681 19.9999 11.6024 19.8477 11.2349C19.6447 10.7448 19.2554 10.3552 18.7654 10.1522C18.3978 10 17.9319 10 17 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                          </g>
-                        </svg> Bagikan
-                      </button>
-                    </div>
+                    <?php if ($model["post"]["is_published"] == 1) : ?>
+                      <div class="post-meta-2 col-4 d-flex justify-content-end">
+                        <button style="font-size:13px;" type="button" class="my-auto btn bg-dark text-white px-2 py-1 rounded-5 d-flex gap-1" data-bs-toggle="modal" data-bs-target="#myModel" id="shareBtn" data-bs-placement="top" title="Click Me!" >
+                          <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="Communication / Share_iOS_Export">
+                            <path id="Vector" d="M9 6L12 3M12 3L15 6M12 3V13M7.00023 10C6.06835 10 5.60241 10 5.23486 10.1522C4.74481 10.3552 4.35523 10.7448 4.15224 11.2349C4 11.6024 4 12.0681 4 13V17.8C4 18.9201 4 19.4798 4.21799 19.9076C4.40973 20.2839 4.71547 20.5905 5.0918 20.7822C5.5192 21 6.07899 21 7.19691 21H16.8036C17.9215 21 18.4805 21 18.9079 20.7822C19.2842 20.5905 19.5905 20.2839 19.7822 19.9076C20 19.4802 20 18.921 20 17.8031V13C20 12.0681 19.9999 11.6024 19.8477 11.2349C19.6447 10.7448 19.2554 10.3552 18.7654 10.1522C18.3978 10 17.9319 10 17 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                          </svg> Bagikan
+                        </button>
+                      </div>
+                    <?php endif; ?>
 
                   </div>
 

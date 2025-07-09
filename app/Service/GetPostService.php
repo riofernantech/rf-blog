@@ -9,8 +9,6 @@ use App\Model\Posts\PostGetAllReq;
 use App\Model\Posts\PostGetByUserReq;
 use App\Model\Posts\PostGetBySearchReq;
 use App\Model\Posts\PostGetByCategoryReq;
-use App\Model\Posts\PostGetByIdAndSlugReq;
-use App\Model\Posts\PostGetByIdAndSlugRes;
 use App\Model\Posts\PostPaginationRes;
 
 class GetPostService
@@ -208,25 +206,6 @@ class GetPostService
                 throw new NotFoundException("Post tidak ditemukan");
             }
             return $post;
-        } catch (\Exception $e) {
-            throw $e;
-        }
-    }
-    
-    public function getByIdAndSlug(PostGetByIdAndSlugReq $request): PostGetByIdAndSlugRes
-    {
-        try {
-            $post = $this->postRepository->findByIdAndSlug(
-                $request->postId,
-                $request->slug,
-                $request->include
-            );
-            
-            if ($post == null || $post["is_published"] == 0) { 
-                throw new NotFoundException("Post tidak ditemukan"); 
-            }
-            
-            return new PostGetByIdAndSlugRes($post, "Menampilkan data post berdasarkan id dan slug");
         } catch (\Exception $e) {
             throw $e;
         }

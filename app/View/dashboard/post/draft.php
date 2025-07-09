@@ -85,6 +85,7 @@
                               </button>
                               <ul class="dropdown-menu">
                                 <li><button class="dropdown-item" onclick="updatePublish(<?= $post["id"]; ?>)">Posting</button></li>
+                                <li><a class="dropdown-item" href="/show/<?= $post["id"]; ?>/<?= $post["slug"]; ?>">Preview</a></li>
                                 <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
                                 <li><button class="dropdown-item" style="color:red;" onclick="clickDelete(<?= $post["id"]; ?>)">Hapus</button></li>
                             </ul>

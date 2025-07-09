@@ -4,29 +4,29 @@ namespace App\Controller;
 
 use App\App\View;
 use App\Exception\AppException;
-use App\Factories\GetCategoryFactory;
-use App\Factories\GetCommentFactory;
-use App\Factories\GetPostFactory;
-use App\Factories\SessionFactory;
-use App\Service\GetCategoryService;
 use App\Service\SessionService;
+use App\Model\Posts\PostShowReq;
+use App\Factories\SessionFactory;
 use App\Service\GetCommentService;
-use App\Service\GetPostService;
-use App\Model\Posts\PostGetByIdAndSlugReq;
+use App\Service\GetCategoryService;
+use App\Factories\GetCommentFactory;
+use App\Factories\GetCategoryFactory;
+use App\Factories\ShowPostFactory;
+use App\Service\ShowPostService;
 
 class HomeController
 {
   private SessionService $sessionService;
-  private GetPostService $getPostService;
   private GetCommentService $getCommentService;
   private GetCategoryService $getCategoryService;
+  private ShowPostService $showPostService;
 
   public function __construct()
   {
     $this->sessionService = SessionFactory::create();
-    $this->getPostService = GetPostFactory::create();
     $this->getCommentService = GetCommentFactory::create();
     $this->getCategoryService = GetCategoryFactory::create();
+    $this->showPostService = ShowPostFactory::create();
   }
 
   public function index()
@@ -67,12 +67,13 @@ class HomeController
 
   public function show($post_id, $post_slug)
   {
-    $request = new PostGetByIdAndSlugReq($post_id, $post_slug);
+    $user = $this->sessionService->current();
+    $request = new PostShowReq($user, $post_id, $post_slug);
 
     try {
       $data["title"] = "Show";
-      $data["user"] = $this->sessionService->current();
-      $data["post"] = $this->getPostService->getByIdAndSlug($request)->toArray();
+      $data["user"] = $user;
+      $data["post"] = $this->showPostService->execute($request)->toArray();
       $data["categories"] = $this->getCategoryService->getAll()->toArray();
       $data["comments"] = $this->getCommentService->getByPost($data["post"]["id"])->toArray();
       $data["totalComments"] = count($data["comments"]);

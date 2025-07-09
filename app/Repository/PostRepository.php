@@ -409,7 +409,7 @@ class PostRepository
     }
   }
 
-  public function findByIdAndSlug(int $id, string $slug, $include = true): ?array
+  public function findByIdAndSlug(int $id, string $slug): ?array
   {
     $statement = $this->connection->prepare(
       "SELECT posts.*,
@@ -422,12 +422,6 @@ class PostRepository
        JOIN users ON posts.user_id = users.id 
        WHERE posts.id = ? AND slug LIKE ?"
       );
-
-    if (!$include) {
-      $statement = $this->connection->prepare(
-        "SELECT * FROM posts WHERE id = ? AND slug = ?" 
-      );
-    }
 
     $statement->execute([$id, "%$slug%"]);
 

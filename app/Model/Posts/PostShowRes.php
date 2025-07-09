@@ -4,7 +4,7 @@ namespace App\Model\Posts;
 
 use App\Model\Response;
 
-class PostGetByIdAndSlugRes extends Response
+class PostShowRes extends Response
 {
     public array $result;
 
