@@ -101,6 +101,11 @@ class GetCommentService
         }
     }
 
+    public function getTotal(): int
+    {
+        return $this->commentRepository->getTotal();
+    }
+
     public function getTotalByUserPosts(int $userId): int
     {
         return $this->commentRepository->getTotalByUserPosts($userId);

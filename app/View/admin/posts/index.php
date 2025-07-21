@@ -63,9 +63,8 @@
                               </button>
                               <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="/show/<?= $post["id"]; ?>/<?= $post["slug"]; ?>">Tinjau</a></li>
-                                <li><button class="dropdown-item" onclick="updateStatus(<?= $post["id"]; ?>)">Pindah ke Draft</button></li>
-                                <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $post["id"]; ?>">Edit</a></li>
-                                <li><button class="dropdown-item" style="color:red;" onclick="clickDelete(<?= $post["id"]; ?>)">Hapus</button></li>
+                                <li><button class="dropdown-item" style="color:orange;" onclick="showRejectModal(<?= $post["id"]; ?>)">Reject</button></li>
+                                <li><button class="dropdown-item" style="color:red;" onclick="showDeleteModal(<?= $post["id"]; ?>)">Hapus</button></li>
                               </ul>
                             </div>
                           </td>
@@ -124,6 +123,7 @@
         </div>
       </div>
 
+      <!-- Delete modal -->
       <div class="rf-alert modal" id="rf-alert">
         <div class="modal-dialog modal-sm col-8" role="document">
           <div class="modal-content">
@@ -148,6 +148,46 @@
                   <div class="col">
                     <button href="#" id="delete-confirm" class="btn btn-danger w-100" >
                       Hapus
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reject modal -->
+      <div class="rf-alert modal" id="rf-reject-alert">
+        <div class="modal-dialog modal-sm col-8" role="document">
+          <div class="modal-content">
+            <div class="modal-status bg-danger"></div>
+            <div class="modal-body text-center py-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon mb-2 text-danger icon-lg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M12 9v2m0 4v.01" />
+                <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+              </svg>
+              <h3>Tolak Postingan?</h3>
+              <div class="text-secondary">Postingan akan ditolak dan tidak dipublikasi! User bisa request publikasi kembali</div>
+              <div class="col-lg-12">
+              <div class="mt-3">
+                <label class="form-label reject-message">Masukan Pesan</label>
+                <textarea class="form-control" rows="3"></textarea>
+              </div>
+          </div>
+            </div>
+            <div class="modal-footer">
+              <div class="w-100">
+                <div class="row">
+                  <div class="col">
+                    <button href="#" id="reject-cancel" class="btn w-100" >
+                      Batal
+                    </button>
+                  </div>
+                  <div class="col">
+                    <button href="#" id="reject-confirm" class="btn btn-danger w-100" >
+                      Reject
                     </button>
                   </div>
                 </div>
@@ -213,87 +253,98 @@
             alertify.set('notifier','position', 'top-center');
             document.getElementById("rf-alert").style.display = "none";         
             
-            function updateStatus(postId) {
-                let draft = 0;
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", postId);
-                formData.append("status", draft);
+            async function rejectPost(postId, message, approval) {
+              const formData = new FormData();
+              formData.append("post_id", postId);
+              formData.append("message", message);
+              formData.append("approval", approval);
 
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/updatestatus", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Post Dipindah ke Draft');
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
-                        } else {
-                            console.log(response);
-                            alertify.error(response.data);
-                        }
-                        
-                    } else {
-                        //alert("error");
-                    }
-                };
-                xhr.send(formData);
-            }
-           
-            function deletePost(postId) {
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", postId);
+              try {
+                const response = await fetch("http://localhost:8000/api/post/approval", {
+                  method: "POST",
+                  body: formData
+                });
 
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/delete", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Post diHapus');
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
-                        } else {
-                            console.log(response);
-                            alertify.error(response.data);
-                        }
-                        
-                    } else {
-                        //alert("error");
-                    }
-                };
-                xhr.send(formData);
+                const data = await response.json();
+
+                if (response.ok) {
+                  alertify.success(data.message);
+                  setTimeout(() => { window.location.reload(); }, 1000);
+                } else if (response.status === 400) {
+                  alertify.error(data.message);
+                } else if (response.status === 500) {
+                  alertify.error("Terjadi kesalahan server (500)");
+                } else {
+                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                }
+              } catch (error) {
+                alertify.error("Gagal terhubung ke server");
+              }
+            }    
+
+            async function deletePost(postId) {
+              const formData = new FormData();
+              formData.append("id", postId);
+
+              try {
+                const response = await fetch("http://localhost:8000/api/post/delete", {
+                  method: "POST",
+                  body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                  alertify.success(data.message);
+                  setTimeout(() => { window.location.reload(); }, 1000);
+                } else if (response.status === 400) {
+                  alertify.error(data.message);
+                } else if (response.status === 500) {
+                  alertify.error("Terjadi kesalahan server (500)");
+                } else {
+                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                }
+              } catch (error) {
+                alertify.error("Gagal terhubung ke server");
+              }
             }
 
             document.addEventListener("DOMContentLoaded", function () {
                 let alert = document.getElementById("rf-alert");
-
                 alert.addEventListener("click", function (event) {
                     if (event.target.id === "delete-confirm") {
-                         deletePost(alert.dataset.id);
+                        deletePost(alert.dataset.id);
                         alert.style.display = "none";
                     }
-
                     if (event.target.id === "delete-cancel") {
                         alert.style.display = "none";
                     }
                 });
             });
 
-            function clickDelete(id) {
+            document.addEventListener("DOMContentLoaded", function () {
+                let alert = document.getElementById("rf-reject-alert");
+                alert.addEventListener("click", function (event) {
+                    if (event.target.id === "reject-confirm") {
+                        let message = alert.querySelector("textarea").value;
+                        let postId = alert.dataset.id;
+                        rejectPost(postId, message, "reject");
+                        alert.style.display = "none";
+                    }
+                    if (event.target.id === "reject-cancel") {
+                        alert.style.display = "none";
+                    }
+                });
+            });
+
+            function showDeleteModal(id) {
                 let alert = document.getElementById("rf-alert");
+                alert.dataset.id = id;
+                alert.style.display = "block";
+            }
+
+            function showRejectModal(id) {
+                let alert = document.getElementById("rf-reject-alert");
                 alert.dataset.id = id;
                 alert.style.display = "block";
             }

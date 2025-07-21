@@ -43,8 +43,8 @@ class AdminController
   {  
     $data["user"] = $this->sessionService->current();
     $data["title"] = "Admin Dashboard";
-    $data["totalposts"] = 100;
-    $data["totalcomments"] = 100;
+    $data["totalposts"] = $this->getPostService->getTotal();
+    $data["totalcomments"] = $this->getCommentService->getTotal();
     
     View::render("admin/header", $data);
     View::render("admin/index", $data);
@@ -150,7 +150,6 @@ class AdminController
     }
   }
 
- 
   public function viewAllComments(int $page)
   {
     $limit = $this->dataPerPage;

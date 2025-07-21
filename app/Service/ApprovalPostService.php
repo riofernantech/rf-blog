@@ -60,13 +60,15 @@ class ApprovalPostService
                     throw new ValidationException("Parameter tidak valid");
             }
 
-            $postMessage = PostMessage::create($post->getId(), $request->message);
-
             $this->postRepository->update($post);
 
-            if ($this->postMessageRepository->findByPostId($post->getId()) == null) {
+            $postMessage = $this->postMessageRepository->findByPostId($post->getId());
+
+            if ($postMessage == null) {
+                $postMessage = PostMessage::create($post->getId(), $request->message);
                 $this->postMessageRepository->save($postMessage);
             } else {
+                $postMessage->update($post->getId(), $request->message);
                 $this->postMessageRepository->update($postMessage);
             }
 
