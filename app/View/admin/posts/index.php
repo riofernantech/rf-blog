@@ -250,8 +250,7 @@
 
   <script type="text/javascript" charset="utf-8">
             
-            alertify.set('notifier','position', 'top-center');
-            document.getElementById("rf-alert").style.display = "none";         
+            alertify.set('notifier','position', 'top-center');        
             
             async function rejectPost(postId, message, approval) {
               const formData = new FormData();

@@ -82,7 +82,7 @@ class AdminController
     $limit = $this->dataPerPage;
 
     $data["user"] = $this->sessionService->current();
-    $data["title"] = "Users Posts";
+    $data["title"] = "Posts";
     $data["page"] = $page;
 
     $request = new PostGetAllReq($page, $limit);
@@ -109,7 +109,7 @@ class AdminController
     $limit = $this->dataPerPage;
 
     $data["user"] = $this->sessionService->current();
-    $data["title"] = "Users Posts";
+    $data["title"] = "Posts";
     $data["page"] = $page;
 
     $request = new PostGetAllReq($page, $limit);
