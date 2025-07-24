@@ -134,7 +134,7 @@ class AdminController
   public function viewAllCategories()
   {
     $data["user"] = $this->sessionService->current();
-    $data["title"] = "Users Posts";
+    $data["title"] = "Management";
     
     try {
       $data["categories"] = $this->getCategoryService->getAll()->toArray();

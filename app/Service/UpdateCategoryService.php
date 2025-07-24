@@ -36,7 +36,7 @@ class UpdateCategoryService
                 throw new NotFoundException("Kategori tidak ditemukan");
             }
 
-            if ($request->name == $category->getName()) {
+            if ($request->name == $category->getName() && $request->desc == $category->getDesc()) {
                 throw new DomainException("Tidak ada yang diubah");
             }
 

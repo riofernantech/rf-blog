@@ -35,6 +35,6 @@ class CategoryUpdateReq extends Request
 
     private function validateDesc($desc): void
     {
-        $this->desc = $this->validation->rules("Deskripsi", $desc, [ "required" => true, "mustnum" => true ]);
+        $this->desc = $this->validation->rules("Deskripsi", $desc, [ "required" => true ]);
     }
 }

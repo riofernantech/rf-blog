@@ -19,14 +19,20 @@
         <div class="container-xl">
           <div class="row row-cards">
 
+            <div class="col-12 d-flex justify-content-between align-items-center mb-3 flex-wrap">
+              <div><input type="text" style="width: 200px;" id="si-name-input" class="form-control font-weight-medium text-wrap" placeholder="Nama" name="si-category"/></div>
+              <div><input type="text" style="width: 200px;" id="si-desc-input" class="form-control font-weight-medium text-wrap" placeholder="Deskripsi" name="si-desc"/></div>
+              <div><button id="si-create-btn" class="btn btn-success">Tambah</button></div>
+            </div>
+
             <div class="col-12">
               <div class="card">
                 <div class="pb-8 table-responsive">
                   <table class="table table-vcenter text-nowrap card-table">
                     <thead>
                       <tr>
-                        <th>Tanggal</th>
                         <th>Kategori</th>
+                        <th>Deskripsi</th>
                         <th class="w-1">Pilihan</th>
                       </tr>
                     </thead>
@@ -35,24 +41,14 @@
                       <?php foreach ($model["categories"] as $category) : ?>
                         <tr>
                           <td data-label="Title">
-                            <div class="font-weight-medium text-wrap" style="width: 200px;">
-                              <?= $category["name"]; ?>
-                            </div>
+                            <input type="text" style="width: 200px;" class="form-control font-weight-medium text-wrap" name="category" value="<?= $category["name"]; ?>" />
                           </td>
                           <td data-label="Title">
-                              <?= $category["desc"]; ?>
+                              <input type="text" style="width: 200px;" class="form-control font-weight-medium text-wrap" name="desc" value="<?= $category["desc"]; ?>" />
                           </td>
                           <td>
-                            <div class="dropdown">
-                              <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">
-                                Pilihan
-                              </button>
-                              <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="/show/<?= $comment["post_id"]; ?>/<?= $comment["post_slug"]; ?>">Tinjau</a></li>
-                                <li><button class="dropdown-item" style="color:red;" onclick="deleteComment(<?= $comment["id"]; ?>)">Hapus</button></li>
-                              </ul>
-                            </div>
+                            <input type="hidden" class="form-control font-weight-medium text-wrap" name="category-id" value="<?= $category["id"]; ?>" />
+                            <button onclick="clickUbah(event)" class="si-update-btn btn btn-primary">Ubah</button>
                           </td>
                         </tr> 
                       <?php endforeach; ?>
@@ -127,33 +123,103 @@
   <script>
             alertify.set('notifier','position', 'top-center');
 
-            function deleteComment(commentId) {
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", commentId);
+            async function createCategory(request) {
+              const formData = new FormData();
+              formData.append("name", request.name);
+              formData.append("desc", request.desc);
 
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/comment/deletebypost", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200 ) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        if ( response["code"] == 200  ) {
-                            alertify.success('Komen dihapus');
-                            setTimeout(() => {
-                              location.reload();
-                              scrollToCommentSection();
-                            }, 500)
-                            console.log(response);
-                        } else {
-                            alertify.error(response.data);
-                            console.log(response);
-                        }
-                    } else {
-                     // alertify.error('Error');
-                    }
-                };
-                xhr.send(formData);
+              try {
+                const response = await fetch("http://localhost:8000//api/category/create", {
+                  method: "POST",
+                  body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                  alertify.success(data.message);
+                  setTimeout(() => { window.location.reload(); }, 1000);
+                } else if (response.status === 400) {
+                  alertify.error(data.message);
+                } else if (response.status === 500) {
+                  alertify.error("Terjadi kesalahan server (500)");
+                } else {
+                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                }
+              } catch (error) {
+                alertify.error("Gagal terhubung ke server");
+              }
+            }
+
+            async function updateCategory(request) {
+              const formData = new FormData();
+              formData.append("category_id", request.categoryId);
+              formData.append("name", request.name);
+              formData.append("desc", request.desc);
+
+              try {
+                const response = await fetch("http://localhost:8000//api/category/update", {
+                  method: "POST",
+                  body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                  alertify.success(data.message);
+                  setTimeout(() => { window.location.reload(); }, 1000);
+                } else if (response.status === 400) {
+                  alertify.error(data.message);
+                } else if (response.status === 500) {
+                  alertify.error("Terjadi kesalahan server (500)");
+                } else {
+                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                }
+              } catch (error) {
+                alertify.error("Gagal terhubung ke server");
+              }
+            }
+
+            document.getElementById("si-create-btn").addEventListener("click", function() {
+              const name = document.getElementById("si-name-input").value;
+              const desc = document.getElementById("si-desc-input").value;
+
+              if (!validateInput({name, desc})) {
+                return;
+              }
+
+              createCategory({ name, desc });
+            });
+
+            function clickUbah(e){
+              console.log("clicked");
+              
+              const categoryId = e.target.parentElement.querySelector('input[name="category-id"]').value;
+              const name = e.target.parentElement.parentElement.querySelector('input[name="category"]').value;
+              const desc = e.target.parentElement.parentElement.querySelector('input[name="desc"]').value;
+
+              if (!validateInput({name, desc})) {
+                return;
+              }
+
+              updateCategory({ categoryId, name, desc });
+            }
+
+            function validateInput(inputs) {
+              const { name, desc } = inputs;
+
+              if (!name || name.trim() === "" || !desc || desc.trim() === "") {
+                alertify.error("Input tidak boleh kosong");
+                return false;
+              }
+              if (name.length < 3 || desc.length < 6) {
+                alertify.error("Input tidak memenuhi minimal karakter");
+                return false;
+              }
+              if (/\s/.test(name)) {
+                alertify.error("nama tidak boleh mengandung spasi");
+                return false;
+              }
+              return true;
             }
   </script>

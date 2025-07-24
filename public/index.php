@@ -23,7 +23,7 @@ $dotenv->load();
 
 // public view guest 
 Router::get('/', HomeController::class, 'index', []);
-Router::get('/category/([0-9a-z\-]+)', HomeController::class, 'showByCategory', []);
+Router::get('/category/([0-9a-zA-Z]*)', HomeController::class, 'showByCategory', []);
 Router::get('/search/([0-9a-zA-Z]*)', HomeController::class, 'showBySearch', []);
 Router::get('/show/([0-9]+)/([0-9a-z\-]+)', HomeController::class, 'show', []);
 
@@ -56,7 +56,7 @@ Router::get('/notfound', HomeController::class, 'notFound', []);
 
 // API routes
 Router::get('/api/post/page/([1-9]+)', PostController::class, 'showAll', []);
-Router::get('/api/post/category/([0-9a-z\-]+)/page/([1-9]+)', PostController::class, 'showByCategory', []);
+Router::get('/api/post/category/([0-9a-zA-Z]*)/page/([1-9]+)', PostController::class, 'showByCategory', []);
 Router::get('/api/post/search/([0-9a-zA-Z]*)/page/([1-9]+)', PostController::class, 'showBySearch', []);
 Router::get('/api/post/user/([1-9]+)/page/([1-9]+)', PostController::class, 'showByUser', []);
 

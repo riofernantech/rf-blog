@@ -182,6 +182,8 @@
 
                 } catch (error) {
                     loader.style.display = "none";
+                    console.log(error);
+                    
                     console.error('Error:', error);
                     return [];
                 }
