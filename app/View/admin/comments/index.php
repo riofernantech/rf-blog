@@ -154,8 +154,8 @@
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
-                  <a href="." class="link-secondary">RFBlog</a>.
+                  Copyright &copy; <?= date('Y'); ?>
+                  <a href="<?= $baseUrl; ?>" class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
               </ul>
@@ -176,35 +176,34 @@
   <script src="/assets/alertify/alertify.min.js"></script>
 
   <script>
+            const baseUrl = <?= json_encode($baseUrl); ?>;
+
             alertify.set('notifier','position', 'top-center');
 
-            function deleteComment(commentId) {
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", commentId);
+            async function deleteComment(commentId) {
+              const formData = new FormData();
+              formData.append("comment_id", commentId);
 
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/comment/deletebypost", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200 ) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        if ( response["code"] == 200  ) {
-                            alertify.success('Komen dihapus');
-                            setTimeout(() => {
-                              location.reload();
-                              scrollToCommentSection();
-                            }, 500)
-                            console.log(response);
-                        } else {
-                            alertify.error(response.data);
-                            console.log(response);
-                        }
-                    } else {
-                     // alertify.error('Error');
-                    }
-                };
-                xhr.send(formData);
+              try {
+                const response = await fetch(`${baseUrl}/api/comment/delete`, {
+                  method: "POST",
+                  body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                  alertify.success(data.message);
+                  setTimeout(() => { window.location.reload(); }, 1000);
+                } else if (response.status === 400) {
+                  alertify.error(data.message);
+                } else if (response.status === 500) {
+                  alertify.error("Terjadi kesalahan server (500)");
+                } else {
+                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                }
+              } catch (error) {
+                alertify.error("Gagal terhubung ke server");
+              }
             }
   </script>

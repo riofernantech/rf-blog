@@ -57,8 +57,6 @@
                                 Pilihan
                               </button>
                               <ul class="dropdown-menu">
-                                <li><button class="dropdown-item" onclick="updateStatus(<?= $user["id"]; ?>)">Pindah ke Draft</button></li>
-                                <li><a class="dropdown-item" href="/dashboard/post/edit/<?= $user["id"]; ?>">Edit</a></li>
                                 <li><button class="dropdown-item" style="color:red;" onclick="clickDelete(<?= $user["id"]; ?>)">Hapus</button></li>
                               </ul>
                             </div>
@@ -118,7 +116,8 @@
         </div>
       </div>
 
-      <div class="rf-alert modal" id="rf-alert">
+      <!-- modal delete user -->
+      <div class="rf-alert modal" id="rf-delete-alert">
         <div class="modal-dialog modal-sm col-8" role="document">
           <div class="modal-content">
             <div class="modal-status bg-danger"></div>
@@ -128,8 +127,8 @@
                 <path d="M12 9v2m0 4v.01" />
                 <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
               </svg>
-              <h3>Hapus Postingan?</h3>
-              <div class="text-secondary">Postingan akan terhapus permanen! Pindah ke draft jika tidak ingin terhapus permanen.</div>
+              <h3>Hapus User?</h3>
+              <div class="text-secondary">User akan terhapus permanen! Semua data user akan terhapus dan tidak dapat dikembalikan.</div>
             </div>
             <div class="modal-footer">
               <div class="w-100">
@@ -181,8 +180,8 @@
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
-                  <a href="." class="link-secondary">RFBlog</a>.
+                  Copyright &copy; <?= date('Y'); ?>
+                  <a href="<?= $baseUrl; ?>" class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
               </ul>
@@ -203,83 +202,47 @@
   <script src="/assets/alertify/alertify.min.js"></script>
 
   <script type="text/javascript" charset="utf-8">
+             
+            const baseUrl = <?= json_encode($baseUrl); ?>;
             
-            alertify.set('notifier','position', 'top-center');
-            document.getElementById("rf-alert").style.display = "none";         
+            alertify.set('notifier','position', 'top-center');        
             
-            function updateStatus(postId) {
-                let draft = 0;
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", postId);
-                formData.append("status", draft);
+            async function deleteUser(request) {
+              const formData = new FormData();
+              formData.append("user_id", request.userId);
 
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/updatestatus", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Post Dipindah ke Draft');
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
-                        } else {
-                            console.log(response);
-                            alertify.error(response.data);
-                        }
-                        
-                    } else {
-                        //alert("error");
-                    }
-                };
-                xhr.send(formData);
-            }
-           
-            function deletePost(postId) {
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("id", postId);
+              try {
+                const response = await fetch(`${baseUrl}/api/user/delete`, {
+                  method: "POST",
+                  body: formData
+                });
 
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/delete", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
-                            console.log(response);
-                            alertify.success('Post diHapus');
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
-                        } else {
-                            console.log(response);
-                            alertify.error(response.data);
-                        }
-                        
-                    } else {
-                        //alert("error");
-                    }
-                };
-                xhr.send(formData);
+                const data = await response.json();
+
+                if (response.ok) {
+                  alertify.success(data.message);
+                  setTimeout(() => { window.location.reload(); }, 1000);
+                } else if (response.status === 400) {
+                  alertify.error(data.message);
+                } else if (response.status === 500) {
+                  alertify.error("Terjadi kesalahan server (500)");
+                } else {
+                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                }
+              } catch (error) {
+                alertify.error("Gagal terhubung ke server");
+              }
             }
+  
 
             document.addEventListener("DOMContentLoaded", function () {
-                let alert = document.getElementById("rf-alert");
+                let alert = document.getElementById("rf-delete-alert");
 
                 alert.addEventListener("click", function (event) {
                     if (event.target.id === "delete-confirm") {
-                         deletePost(alert.dataset.id);
+                        deleteUser({userId: alert.dataset.id});
                         alert.style.display = "none";
                     }
-
                     if (event.target.id === "delete-cancel") {
                         alert.style.display = "none";
                     }
@@ -287,7 +250,9 @@
             });
 
             function clickDelete(id) {
-                let alert = document.getElementById("rf-alert");
+                console.log(id);
+                
+                let alert = document.getElementById("rf-delete-alert");
                 alert.dataset.id = id;
                 alert.style.display = "block";
             }

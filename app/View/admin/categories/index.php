@@ -99,8 +99,8 @@
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
-                  <a href="." class="link-secondary">RFBlog</a>.
+                  Copyright &copy; <?= date('Y'); ?>
+                  <a href="<?= $baseUrl; ?>" class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
               </ul>
@@ -121,6 +121,8 @@
   <script src="/assets/alertify/alertify.min.js"></script>
 
   <script>
+            const baseUrl = <?= json_encode($baseUrl); ?>;
+
             alertify.set('notifier','position', 'top-center');
 
             async function createCategory(request) {
@@ -129,7 +131,7 @@
               formData.append("desc", request.desc);
 
               try {
-                const response = await fetch("http://localhost:8000//api/category/create", {
+                const response = await fetch(`${baseUrl}/api/category/create`, {
                   method: "POST",
                   body: formData
                 });
@@ -158,7 +160,7 @@
               formData.append("desc", request.desc);
 
               try {
-                const response = await fetch("http://localhost:8000//api/category/update", {
+                const response = await fetch(`${baseUrl}/api/category/update`, {
                   method: "POST",
                   body: formData
                 });
