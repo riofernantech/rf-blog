@@ -1,13 +1,13 @@
         <div class="page page-center">
             <div class="container container-tight py-4">
                 <div class="text-center mb-4">
-                  <div style="font-size:25px; font-weight:bold;"><span style="color:#4f7ccf;">RF</span>BloG</div>
+                  <div style="font-size:25px; font-weight:bold;"><span style="color:#4f7ccf;">RF</span>BlOG</div>
                 </div>
                 <div class="card card-md">
                     <div class="card-body">
                         <div class="row">
                           <div class="border-0 avatar avatar-xl mx-auto">
-                            <img src="/assets/image/avatar/login.gif" width="100">
+                            <img src="<?= $baseUrl; ?>/assets/image/avatar/login.gif" width="100">
                           </div>
                         </div>
                         <h2 class="h2 text-center mb-4">
@@ -82,51 +82,54 @@
                 </div>
                 <div class="text-center text-secondary mt-3">
                     Belum punya akun?
-                    <a href="/users/register" tabindex="-1">Daftar</a>
+                    <a href="<?= $baseUrl; ?>/user/register" tabindex="-1">Daftar</a>
                 </div>
             </div>
         </div>
+
         <!-- Libs JS -->
-        <script src="/assets/js/tabler.min.js?1692870487" defer></script>
-        <script src="/assets/alertify/alertify.min.js"></script>
+        <script src="<?= $baseUrl; ?>/assets/js/tabler.min.js" defer></script>
+        <script src="<?= $baseUrl; ?>/assets/alertify/alertify.min.js"></script>
         <script type="text/javascript" charset="utf-8">
-            const submitBtn = document.getElementById("submit");
+            const baseUrl = <?= json_encode($baseUrl); ?>;
             alertify.set('notifier','position', 'top-center');
             
-            function login() {
-               // alertException.style.display = "none";
-                // Ambil data dari input teks
-                let nameValue = document.getElementById("username").value;
-                let passwordValue = document.getElementById("password").value;
+            async function login(request) {
+              const formData = new FormData();
+              formData.append("name", request.name);
+              formData.append("password", request.password);
 
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("name", nameValue);
-                formData.append("password", passwordValue);
+              try {
+                const response = await fetch(`${baseUrl}/api/user/login`, {
+                  method: "POST",
+                  body: formData
+                });
 
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/user/login", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200 ) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        if ( response.code == 200 ) {
-                            alertify.success('Berhasil Login');
-                            console.log(response)
-                            window.location.href = "/";
-                        } else {
-                            alertify.error(response.data);
-                            console.log(response)
-                        }
-                    } 
-                };
-                xhr.send(formData);
+                const data = await response.json();
+
+                if (response.ok) {
+                  alertify.success(data.message);
+                  setTimeout(() => { window.location.reload(); }, 1000);
+                } else if (response.status === 400) {
+                  alertify.error(data.message);
+                } else if (response.status === 500) {
+                  alertify.error("Terjadi kesalahan server (500)");
+                } else {
+                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                }
+              } catch (error) {
+                alertify.error("Gagal terhubung ke server");
+              }
             }
 
             document.getElementById("form").addEventListener("submit", function (event) {
                 event.preventDefault();
-                login();
+                let nameValue = document.getElementById("username").value;
+                let passwordValue = document.getElementById("password").value;
+                login({
+                    name: nameValue,
+                    password: passwordValue
+                });
             });
         </script>
     </body>

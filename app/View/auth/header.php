@@ -6,8 +6,8 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title><?= $model["title"]; ?></title>
         <!-- CSS files -->
-        <link href="/assets/css/tabler.min.css?1692870487" rel="stylesheet" />
-        <link href="/assets/alertify/css/alertify.min.css" rel="stylesheet" />
+        <link href="<?= $baseUrl; ?>/assets/css/tabler.min.css" rel="stylesheet" />
+        <link href="<?= $baseUrl; ?>/assets/alertify/css/alertify.min.css" rel="stylesheet" />
         <style>
             @import url("https://rsms.me/inter/inter.css");
             :root {
@@ -21,4 +21,4 @@
         </style>
     </head>
     <body class="d-flex flex-column">
-        <script src="/assets/js/demo-theme.min.js?1692870487"></script>
+        <script src="<?= $baseUrl; ?>/assets/js/demo-theme.min.js"></script>

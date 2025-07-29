@@ -1,7 +1,7 @@
         <div class="page page-center">
             <div class="container container-tight py-4">
                 <div class="text-center mb-4">
-                  <div style="font-size:25px; font-weight:bold;"><span style="color:#4f7ccf;">RF</span>BloG</div>
+                  <div style="font-size:25px; font-weight:bold;"><span style="color:#4f7ccf;">RF</span>BlOG</div>
                 </div>
                 <div class="card card-md">
                     <div class="card-body">
@@ -12,7 +12,7 @@
                             <div class="mb-3">
                                 <div class="col-auto">
                                   <span class="avatar avatar-xl">
-                                    <img id="preview" src="/assets/image/avatar/default.png" alt="avatar" width="100%" height="100%">
+                                    <img id="preview" src="<?= $baseUrl; ?>/assets/image/avatar/default.png" alt="avatar" width="100%" height="100%">
                                   </span>
                                 </div>
                                 <label class="form-label">Avatar</label>
@@ -70,15 +70,17 @@
                 </div>
                 <div class="text-center text-secondary mt-3">
                     Sudah punya akun?
-                    <a href="/users/login" tabindex="-1">Masuk</a>
+                    <a href="<?= $baseUrl; ?>/user/login" tabindex="-1">Masuk</a>
                 </div>
             </div>
         </div>
+
         <!-- Libs JS -->
-        <script src="/assets/js/tabler.min.js?1692870487" defer></script>
-        <script src="/assets/alertify/alertify.min.js"></script>
+        <script src="<?= $baseUrl; ?>/assets/js/tabler.min.js" defer></script>
+        <script src="<?= $baseUrl; ?>/assets/alertify/alertify.min.js"></script>
         <script type="text/javascript" charset="utf-8">
-            const submitBtn = document.getElementById("submit");
+            const baseUrl = <?= json_encode($baseUrl); ?>;
+            
             let avatarInput = document.getElementById("avatar");
             let avatarPreview = document.getElementById("preview");
             
@@ -88,54 +90,50 @@
               const [file] = avatarInput.files;
               if (file) { avatarPreview.src = URL.createObjectURL(file) }
             }
-            
-            
-            function register() {
-                // Ambil data dari input teks
-                let avatarValue = document.getElementById("avatar");
-                let nameValue = document.getElementById("username").value;
-                let passwordValue = document.getElementById("password").value;
-                let confirmPasswordValue = document.getElementById("confirm-password").value;
 
-                // Buat objek FormData untuk mengirim data ke server
-                let formData = new FormData();
-                formData.append("avatar", avatarValue.files[0]);
-                formData.append("name", nameValue);
-                formData.append("password", passwordValue);
-                formData.append("confirm_password", confirmPasswordValue);
+            async function register(request) {
+                const formData = new FormData();
+                formData.append("avatar", request.avatar);
+                formData.append("name", request.name);
+                formData.append("password", request.password);
+                formData.append("confirm_password", request.confirmPassword);
 
-                //alertP.innerHTML = `<span class="loader mx-auto"></span>`;
+              try {
+                const response = await fetch(`${baseUrl}/api/user/register`, {
+                  method: "POST",
+                  body: formData
+                });
 
-                // Kirim permintaan Ajax
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/users/register", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                        // Permintaan Ajax selesai, tanggapi respons dari server
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 201 ) {
-                            console.log(response);
-                            alertify.success('Silahkan Login');
-                            alertify.success('Berhasil Register');
-                            setTimeout(() => {
-                              window.location.href = "/users/login";
-                            }, 3000)
-                            
-                        } else {
-                            console.log(response);
-                            alertify.error(response.data);
-                        }
-                    } else {
-                        //alert("error");
-                    }
-                };
-                xhr.send(formData);
+                const data = await response.json();
+
+                if (response.ok) {
+                  alertify.success('Silahkan Login');
+                  alertify.success(data.message);
+                  setTimeout(() => { window.location.href = `${baseUrl}/user/login`; }, 3000);
+                } else if (response.status === 400) {
+                  alertify.error(data.message);
+                } else if (response.status === 500) {
+                  alertify.error("Terjadi kesalahan server (500)");
+                } else {
+                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                }
+              } catch (error) {
+                alertify.error("Gagal terhubung ke server" + error.message);
+              }
             }
 
             document.getElementById("form").addEventListener("submit", function (event) {
                 event.preventDefault();
-                register();
+                const avatarValue = document.getElementById("avatar");
+                const nameValue = document.getElementById("username").value;
+                const passwordValue = document.getElementById("password").value;
+                const confirmPasswordValue = document.getElementById("confirm-password").value;
+                register({
+                    avatar: avatarValue.files[0],
+                    name: nameValue,
+                    password: passwordValue,
+                    confirmPassword: confirmPasswordValue
+                });
             });
         </script>
     </body>
