@@ -109,22 +109,17 @@
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="https://github.com/tabler/tabler" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://github.com/rio2904" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-github"></span>
                   </a>
                 </li>
-                <!-- <li class="list-inline-item">
-                  <a href="https://github.com/sponsors/codecalm" target="_blank" class="link-secondary" rel="noopener">
-                    riofernando.my.id
-                  </a>
-                </li> -->
               </ul>
             </div>
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
-                  <a href="." class="link-secondary">RFBlog</a>.
+                  Copyright &copy; <?= date('Y'); ?>
+                  <a href="<?= $baseUrl; ?>" class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
               </ul>
@@ -135,7 +130,7 @@
     </div>
   </div>
   
-  <script src="/assets/js/infinite-scroll.pkgd.min.js"></script>
+  <script src="<?= $baseUrl; ?>/assets/js/infinite-scroll.pkgd.min.js"></script>
   <script type="text/javascript" charset="utf-8"> 
            
             let containerPost = document.getElementById("container-post");
@@ -146,20 +141,22 @@
             let currentPage = 1;
             let isFetching = false;
 
+            const baseUrl = <?= json_encode($baseUrl); ?>;
+
             async function fetchPosts(page) {
                 
                 loader.style.display = "block";
                 let order = getOrder();
                 
                 try {
-                    let url = `http://localhost:8000/api/post/page/${page}?order=${order}`;
+                    let url = `${baseUrl}/api/post/page/${page}?order=${order}`;
 
                     if (category) {
-                      url = `http://localhost:8000/api/post/category/${category}/page/${page}?order=${order}`;
+                      url = `${baseUrl}/api/post/category/${category}/page/${page}?order=${order}`;
                     }
 
                     if (search) {
-                      url = `http://localhost:8000/api/post/search/${search}/page/${page}?order=${order}`;
+                      url = `${baseUrl}/api/post/search/${search}/page/${page}?order=${order}`;
                     } 
 
                     const response = await fetch(url);
@@ -282,9 +279,9 @@
             function searchPath() {
                 let searchValue = document.getElementById("search-input").value;
                 if(searchValue == ""){
-                  return `/`;
+                  return `${baseUrl}/`;
                 }
-                return `/search/${searchValue}`;
+                return `${baseUrl}/search/${searchValue}`;
             }
             
             document.getElementById("form").addEventListener("submit", function (event) {
@@ -314,8 +311,8 @@
 
 
   <!-- Tabler Core -->
-  <script src="/assets/js/tabler.min.js?1692870487" defer></script>
-  <script src="/assets/js/demo.min.js?1692870487" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/tabler.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/demo.min.js" defer></script>
 
 </body>
 

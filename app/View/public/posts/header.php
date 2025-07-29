@@ -7,13 +7,13 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
   <title id="title"><?= $model["title"]; ?></title>
   <!-- CSS files -->
-  <link href="/assets/css/mystyle.css" rel="stylesheet" />
-  <link href="/assets/css/tabler.min.css?1692870487" rel="stylesheet" />
-  <link href="/assets/css/tabler-vendors.min.css?1692870487" rel="stylesheet" />
-  <link href="/assets/css/demo.min.css?1692870487" rel="stylesheet" />
-  <link href="/assets/alertify/css/alertify.min.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/mystyle.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/tabler.min.css?1692870487" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/tabler-vendors.min.css?1692870487" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/demo.min.css?1692870487" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/alertify/css/alertify.min.css" rel="stylesheet" />
   <!-- <link href="/assets/highlight/styles/default.css" rel="stylesheet" /> -->
-  <link href="/assets/css/prism.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/prism.css" rel="stylesheet" />
   
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/css/tabler-socials.min.css">
 
@@ -30,7 +30,7 @@
 </head>
 
 <body>
-  <script src="/assets/js/demo-theme.min.js?1692870487"></script>
+  <script src="<?= $baseUrl; ?>/assets/js/demo-theme.min.js?1692870487"></script>
   <div class="page">
     <!-- Navbar -->
     <header class="navbar navbar-expand-md d-print-none">
@@ -40,7 +40,7 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
-          <a href="/">
+          <a href="<?= $baseUrl; ?>/">
               <div style="font-size:25px; font-weight:bold;"><span style="color:#4f7ccf;">RF</span>BLOG</div>
           </a>
         </h1>
@@ -70,25 +70,25 @@
           <!-- is user login  -->  
           <?php if($model["user"] == null) : ?>
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
-              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/default.png)"></span>
+              <span class="avatar avatar-sm" style="background-image: url(<?= $baseUrl; ?>/assets/image/avatar/default.png)"></span>
               <div class="d-none d-xl-block ps-2">
                 <div>Tamu</div>
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-              <a href="/user/login" class="dropdown-item">Login</a>
+              <a href="<?= $baseUrl; ?>/user/login" class="dropdown-item">Login</a>
             </div>
           <?php else: ?>
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
-              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>)"></span>
+              <span class="avatar avatar-sm" style="background-image: url(<?= $baseUrl; ?>/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>)"></span>
               <div class="d-none d-xl-block ps-2">
                 <div><?= $model["user"]->getName(); ?></div>
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-              <a href="/dashboard/profile/edit" class="dropdown-item">Profile</a>
-              <a href="/dashboard" class="dropdown-item">Dashboard</a>
-              <a href="/user/logout" class="dropdown-item">Log Out</a>
+              <a href="<?= $baseUrl; ?>/dashboard/profile/edit" class="dropdown-item">Profile</a>
+              <a href="<?= $baseUrl; ?>/dashboard" class="dropdown-item">Dashboard</a>
+              <a href="<?= $baseUrl; ?>/user/logout" class="dropdown-item">Log Out</a>
             </div>
           <?php endif; ?>
             
@@ -102,7 +102,7 @@
           <div class="container-xl">
             <ul class="navbar-nav">
               <li class="nav-item nav-home active" data-title="Home">
-                <a class="nav-link" href="/">
+                <a class="nav-link" href="<?= $baseUrl; ?>/">
                   <span
                     class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/home -->
                     <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
@@ -122,17 +122,8 @@
                 <a class="nav-link dropdown-toggle" href="#navbar-help" data-bs-toggle="dropdown"
                   data-bs-auto-close="outside" role="button" aria-expanded="false">
                   <span
-                    class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/lifebuoy -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                      stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M15 15l3.35 3.35" />
-                      <path d="M9 15l-3.35 3.35" />
-                      <path d="M5.65 5.65l3.35 3.35" />
-                      <path d="M18.35 5.65l-3.35 3.35" />
-                    </svg>
+                    class="nav-link-icon d-md-none d-lg-inline-block">
+                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-category"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 4h6v6h-6z" /><path d="M14 4h6v6h-6z" /><path d="M4 14h6v6h-6z" /><path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /></svg>
                   </span>
                   <span class="nav-link-title">
                     Category
@@ -140,7 +131,7 @@
                 </a>
                 <div class="dropdown-menu">
                   <?php foreach ($model["categories"] as $category) : ?>
-                    <a class="dropdown-item" href="/category/<?= $category['name']; ?>">
+                    <a class="dropdown-item" href="<?= $baseUrl; ?>/category/<?= $category['name']; ?>">
                       <?= $category['name']; ?>
                     </a>  
                   <?php endforeach; ?>
