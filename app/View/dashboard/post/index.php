@@ -14,7 +14,7 @@
             <!-- Page title actions -->
             <div class="col-auto ms-auto">
               <div class="btn-list">
-                <a href="/dashboard/post/create" class="btn btn-primary">
+                <a href="<?= $baseUrl; ?>/dashboard/post/create" class="btn btn-primary">
                   <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
                   <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
                     stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -43,6 +43,7 @@
                       <tr>
                         <th>Thumbnail</th>
                         <th>Judul</th>
+                        <th>Pesan</th>
                         <th>Tanggal</th>
                         <th class="w-1"></th>
                       </tr>
@@ -53,13 +54,22 @@
                         <tr>
                           <td data-label="Thumbnail">
                             <div class="d-flex py-1 align-items-center">
-                              <span class="avatar me-2" style="background-image: url(/assets/image/thumbnail/<?= $post["thumbnail"]; ?>)"></span>
+                              <span class="avatar me-2" style="background-image: url(<?= $baseUrl; ?>/assets/image/thumbnail/<?= $post["thumbnail"]; ?>)"></span>
                             </div>
                           </td>
                           <td data-label="Title">
                             <div class="font-weight-medium text-wrap" style="width: 200px;">
                               <?= $post["title"]; ?>
                             </div>
+                          </td>
+                          <td data-label="Message">
+                            <?php if ($post["post_message"]): ?>
+                              <button type="button" class="btn" onclick='clickMessage(<?= json_encode($post["post_message"]); ?>)'> Lihat pesan </button>
+                            <?php else: ?>
+                              <div class="font-weight-medium text-wrap" style="width: 200px;">
+                                 Tidak ada pesan
+                              </div>
+                            <?php endif; ?>
                           </td>
                           <td class="text-secondary" data-label="Role">
                             <?= date("d M Y", strtotime($post["created_at"])); ?>
@@ -71,7 +81,7 @@
                                 Pilihan
                               </button>
                               <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="/show/<?= $post["id"]; ?>/<?= $post["slug"]; ?>">Tinjau</a></li>
+                                <li><a class="dropdown-item" href="<?= $baseUrl; ?>/show/<?= $post["id"]; ?>/<?= $post["slug"]; ?>">Tinjau</a></li>
                                 <li><button class="dropdown-item" style="color:red;" onclick="clickUnpublish(<?= $post["id"]; ?>)">Unpublish</button></li>
                               </ul>
                             </div>
@@ -99,26 +109,26 @@
                       <!-- if page > 1 -->
                       <?php if($model["page"] > 1): ?>
                         <li class="page-item">
-                          <a class="page-link" href="/dashboard/post/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
+                          <a class="page-link" href="<?= $baseUrl; ?>/dashboard/post/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
                         </li>
-                        <li class="page-item"><a class="page-link" href="/dashboard/post/page/<?= $model["page"] - 1; ?> "><?= $model["page"] - 1; ?></a></li>
+                        <li class="page-item"><a class="page-link" href="<?= $baseUrl; ?>/dashboard/post/page/<?= $model["page"] - 1; ?> "><?= $model["page"] - 1; ?></a></li>
                       <?php else: ?>
                         <li class="page-item disabled">
-                          <a class="page-link" href="/dashboard/post/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
+                          <a class="page-link" href="<?= $baseUrl; ?>/dashboard/post/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
                         </li>
                       <?php endif; ?>
                      
-                      <li class="page-item active"><a class="page-link" href="/dashboard/post/page/<?= $model["page"]; ?> "><?= $model["page"]; ?></a></li>
+                      <li class="page-item active"><a class="page-link" href="<?= $baseUrl; ?>/dashboard/post/page/<?= $model["page"]; ?> "><?= $model["page"]; ?></a></li>
                      
                       <!-- if page < totalpages -->
                       <?php if($model["page"] < $model["totalpages"]): ?>
-                        <li class="page-item"><a class="page-link" href="/dashboard/post/page/<?= $model["page"] + 1; ?> "><?= $model["page"] + 1; ?></a></li>
+                        <li class="page-item"><a class="page-link" href="<?= $baseUrl; ?>/dashboard/post/page/<?= $model["page"] + 1; ?> "><?= $model["page"] + 1; ?></a></li>
                         <li class="page-item">
-                          <a class="page-link" href="/dashboard/post/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
+                          <a class="page-link" href="<?= $baseUrl; ?>/dashboard/post/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
                         </li>
                       <?php else: ?>
                         <li class="page-item disabled">
-                          <a class="page-link" href="/dashboard/post/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
+                          <a class="page-link" href="<?= $baseUrl; ?>/dashboard/post/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
                         </li>
                       <?php endif; ?>
                       
@@ -127,6 +137,20 @@
                 </div>
               </div>
             
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Pesan-->
+      <div class="modal" id="rf-message" tabindex="-1">
+        <div class="modal-dialog border-wide border-info rounded-2" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Admin Message</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeMessage()"></button>
+            </div>
+            <div class="modal-body">
+            </div>
           </div>
         </div>
       </div>
@@ -143,7 +167,7 @@
                 <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
               </svg>
               <h3>Unpublish Postingan?</h3>
-              <div class="text-secondary">Postingan akan terhapus permanen! Pindah ke draft jika tidak ingin terhapus permanen.</div>
+              <div class="text-secondary">Postingan akan ter-unpublish dan dipindah ke draft.</div>
             </div>
             <div class="modal-footer">
               <div class="w-100">
@@ -155,7 +179,7 @@
                   </div>
                   <div class="col">
                     <button href="#" id="delete-confirm" class="btn btn-danger w-100" >
-                      Hapus
+                      Unpublish
                     </button>
                   </div>
                 </div>
@@ -171,32 +195,27 @@
             <div class="col-lg-auto ms-lg-auto">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  <a href="https://tabler.io/docs" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://www.facebook.com/profile.php?id=100018635116359&mibextid=ZbWKwL" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-facebook"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="./license.html" class="link-secondary">
+                  <a href="https://www.instagram.com/rio.fernand0/" class="link-secondary">
                    <span style="height:25px;" class="social social-app-instagram"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="https://github.com/tabler/tabler" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://github.com/rio2904" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-github"></span>
                   </a>
                 </li>
-                <!-- <li class="list-inline-item">
-                  <a href="https://github.com/sponsors/codecalm" target="_blank" class="link-secondary" rel="noopener">
-                    riofernando.my.id
-                  </a>
-                </li> -->
               </ul>
             </div>
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
-                  <a href="." class="link-secondary">RFBlog</a>.
+                  Copyright &copy; <?= date('Y'); ?>
+                  <a href="<?= $baseUrl; ?>" class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
               </ul>
@@ -212,42 +231,41 @@
 
   <!-- Libs JS -->
   <!-- Tabler Core -->
-  <script src="/assets/js/tabler.min.js?1692870487" defer></script>
-  <script src="/assets/js/demo.min.js?1692870487" defer></script>
-  <script src="/assets/alertify/alertify.min.js"></script>
+  <script src="<?= $baseUrl; ?>/assets/js/tabler.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/demo.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/alertify/alertify.min.js"></script>
 
   <script type="text/javascript" charset="utf-8">
+            const baseUrl = <?= json_encode($baseUrl); ?>;
             
-            alertify.set('notifier','position', 'top-center');
-            document.getElementById("rf-alert").style.display = "none";         
-            
-            function handleUnpublish(postId) {
+            alertify.set('notifier','position', 'top-center');       
 
-                let formData = new FormData();
+            async function unPublish(postId) {
+                const formData = new FormData();
                 formData.append("post_id", postId);
                 formData.append("publication", "unpublish");
 
-                let xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://localhost:8000/api/post/publish", true);
-                xhr.onreadystatechange = function () {
-                    if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+              try {
+                const response = await fetch(`${baseUrl}/api/post/publish`, {
+                  method: "POST",
+                  body: formData
+                });
 
-                        let response = JSON.parse(xhr.responseText);
-                        
-                        if ( response.code == 200 ) {
-                            alertify.success(response.message);
-                            setTimeout(() => {
-                              window.location.reload();
-                            }, 1000)
-                        } else {
-                            alertify.error(response.message);
-                        }
-                        
-                    } else {
-                        //alert("error");
-                    }
-                };
-                xhr.send(formData);
+                const data = await response.json();
+
+                if (response.ok) {
+                  alertify.success(data.message);
+                  setTimeout(() => { window.location.reload(); }, 1000);
+                } else if (response.status === 400) {
+                  alertify.error(data.message);
+                } else if (response.status === 500) {
+                  alertify.error("Terjadi kesalahan server (500)");
+                } else {
+                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                }
+              } catch (error) {
+                alertify.error("Gagal terhubung ke server");
+              }
             }
 
             document.addEventListener("DOMContentLoaded", function () {
@@ -255,10 +273,9 @@
 
                 alert.addEventListener("click", function (event) {
                     if (event.target.id === "delete-confirm") {
-                         handleUnpublish(alert.dataset.id);
+                         unPublish(alert.dataset.id);
                         alert.style.display = "none";
                     }
-
                     if (event.target.id === "delete-cancel") {
                         alert.style.display = "none";
                     }
@@ -270,8 +287,17 @@
                 alert.dataset.id = postId;
                 alert.style.display = "block";
             }
-            
-          
+
+            function clickMessage(message) {
+                let alert = document.getElementById("rf-message");
+                alert.querySelector(".modal-body").innerText = message;
+                alert.style.display = "block";
+            }
+
+            function closeMessage() {
+                let alert = document.getElementById("rf-message");
+                alert.style.display = "none";
+            }
   </script>
 
 </body>

@@ -12,7 +12,6 @@ use App\Service\GetCommentService;
 use App\Service\GetCategoryService;
 use App\Factories\GetCommentFactory;
 use App\Factories\GetCategoryFactory;
-use App\Exception\ValidationException;
 use App\Model\Comments\CommentGetByUserPostsReq;
 use App\Model\Posts\PostGetByUserReq;
 
@@ -167,7 +166,7 @@ class DashboardController
 
       View::render("dashboard/header", $data);
       View::render("dashboard/comment/index", $data);
-    } catch (ValidationException $e) {
+    } catch (AppException $e) {
       $data["totalpages"] = 0;
       $data["comments"] = null;
       $data["error"] = $e->getMessage();
@@ -190,7 +189,7 @@ class DashboardController
     } catch (AppException $e) {
       $data["error"] = $e->getMessage();
       View::render("dashboard/header", $data);
-      View::render("dashboardt/post/create", $data);
+      View::render("dashboard/post/create", $data);
     }
   }
 
@@ -206,9 +205,7 @@ class DashboardController
       View::render("dashboard/header", $data);
       View::render("dashboard/post/edit", $data);
     } catch (AppException $e) {
-      $data["error"] = $e->getMessage();
-      View::render("dashboard/header", $data);
-      View::render("dashboardt/post/create", $data);
+      $this->index();
     }
   }
   

@@ -28,7 +28,7 @@
                 <div class="card-body">
                   <div class="col-auto ms-auto border bg-blue-lt">
                     <div class="btn-list p-4">
-                      <a href="/dashboard/post/create" class="btn btn-primary">
+                      <a href="<?= $baseUrl; ?>/dashboard/post/create" class="btn btn-primary">
                         <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
                           stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -93,32 +93,27 @@
             <div class="col-lg-auto ms-lg-auto">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  <a href="https://tabler.io/docs" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://www.facebook.com/profile.php?id=100018635116359&mibextid=ZbWKwL" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-facebook"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="./license.html" class="link-secondary">
+                  <a href="https://www.instagram.com/rio.fernand0/" class="link-secondary">
                    <span style="height:25px;" class="social social-app-instagram"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="https://github.com/tabler/tabler" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://github.com/rio2904" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-github"></span>
                   </a>
                 </li>
-                <!-- <li class="list-inline-item">
-                  <a href="https://github.com/sponsors/codecalm" target="_blank" class="link-secondary" rel="noopener">
-                    riofernando.my.id
-                  </a>
-                </li> -->
               </ul>
             </div>
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
-                  <a href="." class="link-secondary">RFBlog</a>.
+                  Copyright &copy; <?= date('Y'); ?>
+                  <a href="<?= $baseUrl; ?>" class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
               </ul>
@@ -130,8 +125,8 @@
   </div>
    
   <!-- Tabler Core -->
-  <script src="/assets/js/tabler.min.js?1692870487" defer></script>
-  <script src="/assets/js/demo.min.js?1692870487" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/tabler.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/demo.min.js" defer></script>
 
 </body>
 

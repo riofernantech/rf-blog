@@ -7,11 +7,12 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
   <title id="title"><?= $model["title"]; ?></title>
   <!-- CSS files -->
-  <link href="/assets/alertify/css/alertify.min.css" rel="stylesheet" />
-  <link href="/assets/css/tabler.min.css?1692870487" rel="stylesheet" />
-  <link href="/assets/css/tabler-vendors.min.css" rel="stylesheet" />
-  <link href="/assets/css/demo.min.css?1692870487" rel="stylesheet" />
-  <link href="/assets/css/loader.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/alertify/css/alertify.min.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/tabler.min.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/tabler-vendors.min.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/demo.min.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/loader.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/css/tabler-socials.min.css" rel="stylesheet" >
   <style>
     @import url('https://rsms.me/inter/inter.css');
 
@@ -26,7 +27,7 @@
 </head>
 
 <body>
-  <script src="/assets/js/demo-theme.min.js?1692870487"></script>
+  <script src="<?= $baseUrl; ?>/assets/js/demo-theme.min.js"></script>
   <div class="page">
     <!-- Navbar -->
     <header class="navbar navbar-expand-md d-print-none">
@@ -65,13 +66,13 @@
           <div class="nav-item dropdown">
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown"
               aria-label="Open user menu">
-              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>)"></span>
+              <span class="avatar avatar-sm" style="background-image: url(<?= $baseUrl; ?>/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>)"></span>
               <div class="d-none d-xl-block ps-2">
                 <div><?= $model["user"]->getName(); ?></div>
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-              <a href="/users/logout" class="dropdown-item">Logout</a>
+              <a href="<?= $baseUrl; ?>/user/logout" class="dropdown-item">Logout</a>
             </div>
           </div>
         </div>
@@ -83,7 +84,7 @@
           <div class="container-xl">
             <ul class="navbar-nav">
               <li class="nav-item nav-dashboard active" data-title="Dashboard">
-                <a class="nav-link" href="/dashboard">
+                <a class="nav-link" href="<?= $baseUrl; ?>/dashboard">
                   <span
                     class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/home -->
                     <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
@@ -120,19 +121,19 @@
                   </span>
                 </a>
                 <div class="dropdown-menu">
-                  <a class="dropdown-item" href="/dashboard/post/page/1">
+                  <a class="dropdown-item" href="<?= $baseUrl; ?>/dashboard/post/page/1">
                     Daftar Postingan
                   </a>
-                  <a class="dropdown-item" href="/dashboard/postrequest/page/1">
+                  <a class="dropdown-item" href="<?= $baseUrl; ?>/dashboard/postrequest/page/1">
                     Daftar Request
                   </a>
-                  <a class="dropdown-item" href="/dashboard/postdraft/page/1">
+                  <a class="dropdown-item" href="<?= $baseUrl; ?>/dashboard/postdraft/page/1">
                     Daftar Draft
                   </a>
                 </div>
               </li>
               <li class="nav-item nav-profile" data-title="Edit Profile">
-                <a class="nav-link" href="/dashboard/profile/edit">
+                <a class="nav-link" href="<?= $baseUrl; ?>/dashboard/profile/edit">
                   <span
                     class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/home -->
                     <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"

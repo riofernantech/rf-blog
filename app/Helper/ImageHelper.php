@@ -14,8 +14,8 @@ class ImageHelper
         // jika image kosong dan tidak boleh kosong
         if (!$request && $imageError == 4 && !$allowEmpty) {
             return [
-            "result" => false, 
-            "message" => "Tidak ada gambar"
+                "result" => false, 
+                "message" => "Tidak ada gambar"
             ];
         }
         
@@ -25,15 +25,15 @@ class ImageHelper
     
         if (!in_array($imageFormat, $imageValidFormat)) {
             return [
-            "result" => false, 
-            "message" => "Format gambar tidak valid"
+                "result" => false, 
+                "message" => "Format gambar tidak valid"
             ];
         }
 
         if ($imageSize > 5000000) {
             return [
-            "result" => false, 
-            "message" => "Ukuran gambar maksimal 5 MB"
+                "result" => false, 
+                "message" => "Ukuran gambar maksimal 5 MB"
             ];
         }
         

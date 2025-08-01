@@ -31,6 +31,7 @@ use App\Model\Posts\PostGetByUserReq;
 use App\Model\Posts\PostGetBySearchReq;
 use App\Model\Posts\PostUnReqPublishReq;
 use App\Model\Posts\PostGetByCategoryReq;
+use App\Service\TinymceImageService;
 
 class PostController
 {
@@ -42,6 +43,7 @@ class PostController
   private ApprovalPostService $approvalPostService;
   private UnReqPublishPostService $unReqPublishPostService;
   private GetPostService $getPostService;
+  private TinymceImageService $tinymceImageService;
   
   private $dataPerPage;
 
@@ -55,6 +57,7 @@ class PostController
     $this->approvalPostService = ApprovalPostFactory::create();
     $this->unReqPublishPostService = UnReqPublishPostFactory::create();
     $this->getPostService = GetPostFactory::create();
+    $this->tinymceImageService = new TinymceImageService();
     
     $this->dataPerPage = $_ENV["DATA_PER_PAGE"];
   }
@@ -322,10 +325,9 @@ class PostController
     
   }
   
-  
-  // public function tinymceImageUpload ()
-  // {
-  //   return $this->postService->tinymceImageUploadValidate();
-  // }
+  public function tinymceImageUpload ()
+  {
+    return $this->tinymceImageService->execute();
+  }
   
 }

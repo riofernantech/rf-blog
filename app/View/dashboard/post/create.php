@@ -19,7 +19,7 @@
             <div class="col-md-6 order-md-first">
               <div class="card">
                 <div class="card-body">
-                  <img id="thumbnail-preview" src="/assets/image/thumbnail/default.png" class="object-fit-contain border rounded mb-2" width="250" height="150">
+                  <img id="thumbnail-preview" src="<?= $baseUrl; ?>/assets/image/thumbnail/default.png" class="object-fit-contain border rounded mb-2" width="250" height="150">
                   <div class="mb-3">
                     <div class="form-label">Thumbnail</div>
                     <div class="markdown text-secondary">Kamu bisa memberi Thumbnail, jika tidak maka thumbnail akan
@@ -74,7 +74,7 @@
             <span class="mt-2" id="loader"></span>
 
             <div class="mt-5 d-flex col-11 justify-content-end gap-3 mx-auto">
-              <a href="" class="btn btn-primary">Batal</a>
+              <button id="cancel" type="submit" class="btn btn-primary">Batal</button>
               <button id="submit" type="submit" class="btn btn-success">Simpan</button>
             </div>
 
@@ -87,32 +87,27 @@
             <div class="col-lg-auto ms-lg-auto">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  <a href="https://tabler.io/docs" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://www.facebook.com/profile.php?id=100018635116359&mibextid=ZbWKwL" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-facebook"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="./license.html" class="link-secondary">
+                  <a href="https://www.instagram.com/rio.fernand0/" class="link-secondary">
                    <span style="height:25px;" class="social social-app-instagram"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="https://github.com/tabler/tabler" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://github.com/rio2904" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-github"></span>
                   </a>
                 </li>
-                <!-- <li class="list-inline-item">
-                  <a href="https://github.com/sponsors/codecalm" target="_blank" class="link-secondary" rel="noopener">
-                    riofernando.my.id
-                  </a>
-                </li> -->
               </ul>
             </div>
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
-                  <a href="." class="link-secondary">RFBlog</a>.
+                  Copyright &copy; <?= date('Y'); ?>
+                  <a href="<?= $baseUrl; ?>" class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
               </ul>
@@ -124,12 +119,12 @@
   </div>
 
   <!-- Tabler Core -->
-  <script src="/assets/alertify/alertify.min.js"></script>
-  <script src="/assets/tinymce/tinymce.min.js" type="text/javascript" charset="utf-8"></script>
-  <script src="/assets/js/tinymce.init.js"></script>
-  <script src="/assets/js/tabler.min.js?1692870487" defer></script>
-  <script src="/assets/js/demo.min.js?1692870487" defer></script>
-  <script src="/assets/js/tom-select.base.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/alertify/alertify.min.js"></script>
+  <script src="<?= $baseUrl; ?>/assets/tinymce/tinymce.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="<?= $baseUrl; ?>/assets/js/tinymce.init.js"></script>
+  <script src="<?= $baseUrl; ?>/assets/js/tabler.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/demo.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/tom-select.base.min.js" defer></script>
 
   <script>
     // @formatter:off
@@ -157,82 +152,96 @@
     });
     // @formatter:on
   </script>
+
   <script>
+    const baseUrl = <?= json_encode($baseUrl); ?>;
+
     let loader = document.getElementById("loader");
     loader.style.display = "none";
+
+    alertify.set('notifier','position', 'top-center');
+    
     let thumbInput = document.getElementById("thumbnail");
     let thumbPreview = document.getElementById("thumbnail-preview");
-   
    
     thumbInput.onchange = evt => { 
       const [file] = thumbInput.files;
       if (file) { thumbPreview.src = URL.createObjectURL(file) }
     }
     
-    document.getElementById("submit").addEventListener("click", () => { 
-      save(1);
+    document.getElementById("cancel").addEventListener("click", (e) => {
+      e.preventDefault();
+      changeLocation(`${baseUrl}/dashboard/`);
     });
-    
-    document.getElementById("submit-draft").addEventListener("click", () => { 
-      save(0);
+
+    document.getElementById("submit").addEventListener("click", async () => { 
+      loader.style.display = "inline-block";
+      try {
+        const params = await getAllValues();
+        await savePost(params);
+        loader.style.display = "none";
+      } catch (error) {
+        loader.style.display = "none";
+        alertify.error(error.message);
+        return;
+      }
     });
-    
-    async function save() {
-        loader.style.display = "inline-block";
-        tinymce.activeEditor.uploadImages();
-        alertify.set('notifier','position', 'top-center');
-       
-        // Ambil data dari input
+
+    async function savePost(request) {
+      tinymce.activeEditor.uploadImages();
+
+      const formData = new FormData();
+      formData.append("title", request.title);
+      formData.append("body", request.body);
+      formData.append("thumbnail", request.thumbnail);
+      formData.append("category_id", request.categoryId);
+      formData.append("tags", request.tags);
+
+      try {
+        const response = await fetch(`${baseUrl}/api/post/create`, {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (response.status === 201) {
+          alertify.success(data.message);
+          setTimeout(() => {
+            window.onbeforeunload = null;
+            changeLocation(`${baseUrl}/dashboard/postdraft/page/1`);
+          }, 1000);
+        } else if (response.status === 400) {
+          alertify.error(data.message);
+        } else if (response.status === 500) {
+          alertify.error("Terjadi kesalahan server (500)");
+        } else {
+          alertify.error("Terjadi kesalahan (" + response.status + ")");
+        }
+      } catch (error) {
+        alertify.error("Gagal terhubung ke server");
+      }
+    }
+
+    async function getAllValues() {
         let titleValue = document.getElementById("title-post").value;
         let thumbnailValue = document.getElementById("thumbnail");
         let categoryValue = document.querySelector(".category_id").value;
-        let tagsValue = handleTags();
-        if (!tagsValue) {
-          loader.style.display = "none";
-          return;
-        }
-        
-        
-        // Ambil konten dari TinyMCE secara async
+        let tagsValue = getTags();    
         let bodyContent = await new Promise(resolve => {
           resolve(tinymce.activeEditor.getContent());
         });
 
-        // Buat objek FormData untuk mengirim data ke server
-        let formData = new FormData();
-        formData.append("title", titleValue);
-        formData.append("body", bodyContent);
-        formData.append("thumbnail", thumbnailValue.files[0]);
-        formData.append("category_id", categoryValue);
-        formData.append("tags", JSON.stringify(tagsValue));
-
-        // Kirim permintaan Ajax
-        let xhr = new XMLHttpRequest();
-        xhr.open("POST", "http://localhost:8000/api/post/create", true);
-        xhr.onreadystatechange = function () {
-            if ( xhr.readyState === XMLHttpRequest.DONE && xhr.status === 201 ) {
-                // Permintaan Ajax selesai, tanggapi respons dari server
-                let response = JSON.parse(xhr.responseText);
-                if ( response.code == 201  ) {
-                  loader.style.display = "none";
-                  alertify.success(response.message);  
-                  console.log(response);
-                  setTimeout(() => {
-                    window.location.reload();
-                  }, 1000)
-                } else {
-                  loader.style.display = "none";
-                  alertify.error(response.message);
-                  console.log(response);
-                }
-            } else {
-              // alertify.error('Error');
-            }
+        return {
+          title: titleValue,
+          thumbnail: thumbnailValue.files[0] ? thumbnailValue.files[0] : null,
+          categoryId: categoryValue,
+          tags: JSON.stringify(tagsValue),
+          body: bodyContent
         };
-        xhr.send(formData);
     }
   
-    function handleTags(){
+    function getTags(){
       let tagsInput = document.querySelectorAll(".tag-post");
       let tmpValue = [];
       let result = [];
@@ -261,13 +270,19 @@
         return result;
         
       } catch (error) {
-        alertify.error(error.message);
-        return false;
+        throw new Error(error.message);
       }
       
     }
 
     function isNumeric(value) { return /^-?\d+$/.test(value); }
+
+    function changeLocation(url) {
+      window.onbeforeunload = null;
+      setTimeout(() => {
+        window.location.href = url;
+      }, 100);
+    }
 
   </script>
   
