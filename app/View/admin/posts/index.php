@@ -39,7 +39,7 @@
                         <tr>
                           <td data-label="Thumbnail">
                             <div class="d-flex py-1 align-items-center">
-                              <span class="avatar me-2" style="background-image: url(/assets/image/thumbnail/<?= $post["thumbnail"]; ?>)"></span>
+                              <span class="avatar me-2" style="background-image: url(<?= $baseUrl; ?>/assets/image/thumbnail/<?= $post["thumbnail"]; ?>)"></span>
                             </div>
                           </td>
                           <td data-label="Title">
@@ -62,7 +62,7 @@
                                 Pilihan
                               </button>
                               <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="/show/<?= $post["id"]; ?>/<?= $post["slug"]; ?>">Tinjau</a></li>
+                                <li><a class="dropdown-item" href="<?= $baseUrl; ?>/show/<?= $post["id"]; ?>/<?= $post["slug"]; ?>">Tinjau</a></li>
                                 <li><button class="dropdown-item" style="color:orange;" onclick="showRejectModal(<?= $post["id"]; ?>)">Reject</button></li>
                                 <li><button class="dropdown-item" style="color:red;" onclick="showDeleteModal(<?= $post["id"]; ?>)">Hapus</button></li>
                               </ul>
@@ -91,26 +91,26 @@
                       <!-- if page > 1 -->
                       <?php if($model["page"] > 1): ?>
                         <li class="page-item">
-                          <a class="page-link" href="/admin/management/posts/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
+                          <a class="page-link" href="<?= $baseUrl; ?>/admin/management/posts/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
                         </li>
-                        <li class="page-item"><a class="page-link" href="/admin/management/posts/page/<?= $model["page"] - 1; ?> "><?= $model["page"] - 1; ?></a></li>
+                        <li class="page-item"><a class="page-link" href="<?= $baseUrl; ?>/admin/management/posts/page/<?= $model["page"] - 1; ?> "><?= $model["page"] - 1; ?></a></li>
                       <?php else: ?>
                         <li class="page-item disabled">
-                          <a class="page-link" href="/admin/management/posts/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
+                          <a class="page-link" href="<?= $baseUrl; ?>/admin/management/posts/page/<?= $model["page"] - 1; ?> " tabindex="-1" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg></a>
                         </li>
                       <?php endif; ?>
                      
-                      <li class="page-item active"><a class="page-link" href="/admin/management/posts/page/<?= $model["page"]; ?> "><?= $model["page"]; ?></a></li>
+                      <li class="page-item active"><a class="page-link" href="<?= $baseUrl; ?>/admin/management/posts/page/<?= $model["page"]; ?> "><?= $model["page"]; ?></a></li>
                      
                       <!-- if page < totalpages -->
                       <?php if($model["page"] < $model["totalpages"]): ?>
-                        <li class="page-item"><a class="page-link" href="/admin/management/posts/page/<?= $model["page"] + 1; ?> "><?= $model["page"] + 1; ?></a></li>
+                        <li class="page-item"><a class="page-link" href="<?= $baseUrl; ?>/admin/management/posts/page/<?= $model["page"] + 1; ?> "><?= $model["page"] + 1; ?></a></li>
                         <li class="page-item">
-                          <a class="page-link" href="/admin/management/posts/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
+                          <a class="page-link" href="<?= $baseUrl; ?>/admin/management/posts/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
                         </li>
                       <?php else: ?>
                         <li class="page-item disabled">
-                          <a class="page-link" href="/admin/management/posts/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
+                          <a class="page-link" href="<?= $baseUrl; ?>/admin/management/posts/page/<?= $model["page"] + 1; ?> "><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
                         </li>
                       <?php endif; ?>
                       
@@ -203,32 +203,27 @@
             <div class="col-lg-auto ms-lg-auto">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  <a href="https://tabler.io/docs" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://www.facebook.com/profile.php?id=100018635116359&mibextid=ZbWKwL" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-facebook"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="./license.html" class="link-secondary">
+                  <a href="https://www.instagram.com/rio.fernand0/" class="link-secondary">
                    <span style="height:25px;" class="social social-app-instagram"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="https://github.com/tabler/tabler" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://github.com/rio2904" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-github"></span>
                   </a>
                 </li>
-                <!-- <li class="list-inline-item">
-                  <a href="https://github.com/sponsors/codecalm" target="_blank" class="link-secondary" rel="noopener">
-                    riofernando.my.id
-                  </a>
-                </li> -->
               </ul>
             </div>
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
-                  <a href="." class="link-secondary">RFBlog</a>.
+                  Copyright &copy; <?= date('Y'); ?>
+                  <a href="<?= $baseUrl; ?>" class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
               </ul>
@@ -244,22 +239,23 @@
 
   <!-- Libs JS -->
   <!-- Tabler Core -->
-  <script src="/assets/js/tabler.min.js?1692870487" defer></script>
-  <script src="/assets/js/demo.min.js?1692870487" defer></script>
-  <script src="/assets/alertify/alertify.min.js"></script>
+  <script src="<?= $baseUrl; ?>/assets/js/tabler.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/demo.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/alertify/alertify.min.js"></script>
 
   <script type="text/javascript" charset="utf-8">
+            const baseUrl = <?= json_encode($baseUrl); ?>;
             
             alertify.set('notifier','position', 'top-center');        
             
-            async function rejectPost(postId, message, approval) {
+            async function rejectPost(request) {
               const formData = new FormData();
-              formData.append("post_id", postId);
-              formData.append("message", message);
-              formData.append("approval", approval);
+              formData.append("post_id", request.postId);
+              formData.append("message", request.message);
+              formData.append("approval", request.approval);
 
               try {
-                const response = await fetch("http://localhost:8000/api/post/approval", {
+                const response = await fetch(`${baseUrl}/api/post/approval`, {
                   method: "POST",
                   body: formData
                 });
@@ -286,7 +282,7 @@
               formData.append("id", postId);
 
               try {
-                const response = await fetch("http://localhost:8000/api/post/delete", {
+                const response = await fetch(`${baseUrl}/api/post/delete`, {
                   method: "POST",
                   body: formData
                 });
@@ -325,9 +321,12 @@
                 let alert = document.getElementById("rf-reject-alert");
                 alert.addEventListener("click", function (event) {
                     if (event.target.id === "reject-confirm") {
-                        let message = alert.querySelector("textarea").value;
-                        let postId = alert.dataset.id;
-                        rejectPost(postId, message, "reject");
+                        let request = {
+                            postId: alert.dataset.id,
+                            message: alert.querySelector("textarea").value,
+                            approval: "reject"
+                        };
+                        rejectPost(request);
                         alert.style.display = "none";
                     }
                     if (event.target.id === "reject-cancel") {

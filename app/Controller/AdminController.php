@@ -55,7 +55,7 @@ class AdminController
     $limit = $this->dataPerPage;
     
     $data["user"] = $this->sessionService->current();
-    $data["title"] = "Users";
+    $data["title"] = "Management";
     $data["page"] = $page;
     
     $request = new UserGetAllReq($page, $limit);
@@ -155,7 +155,7 @@ class AdminController
     $limit = $this->dataPerPage;
     
     $data["user"] = $this->sessionService->current();
-    $data["title"] = "Users Comments";
+    $data["title"] = "Management";
     $data["page"] = $page;
     $request = new CommentGetAllReq($page, $limit);
     

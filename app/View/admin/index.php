@@ -24,7 +24,7 @@
 
             <!-- v1 -->
             <div class="col-sm-6 col-lg-3">
-              <div class="card" onclick="window.location.href = '<?= $baseUrl ?>/dashboard/post/page/1'">
+              <div class="card" onclick="window.location.href = '<?= $baseUrl ?>/admin/posts/page/1'">
                 <div class="card-body">
                   <div class="d-flex align-items-center">
                     <div class="subheader">Post</div>
@@ -41,7 +41,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-sm-6 col-lg-3">
+            <!-- <div class="col-sm-6 col-lg-3">
               <div class="card">
                 <div class="card-body">
                   <div class="d-flex align-items-center">
@@ -58,9 +58,9 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </div> -->
             <div class="col-sm-6 col-lg-3">
-              <div class="card" onclick="window.location.href = '<?= $baseUrl ?>/dashboard/comments/page/1'">
+              <div class="card" onclick="window.location.href = '<?= $baseUrl ?>/admin/comments/page/1'">
                 <div class="card-body">
                   <div class="d-flex align-items-center">
                     <div class="subheader">Comments</div>
@@ -89,32 +89,27 @@
             <div class="col-lg-auto ms-lg-auto">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  <a href="https://tabler.io/docs" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://www.facebook.com/profile.php?id=100018635116359&mibextid=ZbWKwL" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-facebook"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="./license.html" class="link-secondary">
+                  <a href="https://www.instagram.com/rio.fernand0/" class="link-secondary">
                    <span style="height:25px;" class="social social-app-instagram"></span>
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="https://github.com/tabler/tabler" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://github.com/rio2904" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-github"></span>
                   </a>
                 </li>
-                <!-- <li class="list-inline-item">
-                  <a href="https://github.com/sponsors/codecalm" target="_blank" class="link-secondary" rel="noopener">
-                    riofernando.my.id
-                  </a>
-                </li> -->
               </ul>
             </div>
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
               <ul class="list-inline list-inline-dots mb-0">
                 <li class="list-inline-item">
-                  Copyright &copy; 2023
-                  <a href="." class="link-secondary">RFBlog</a>.
+                  Copyright &copy; <?= date('Y'); ?>
+                  <a href="<?= $baseUrl; ?>" class="link-secondary">RFBlog</a>.
                   All rights reserved.
                 </li>
               </ul>
@@ -126,8 +121,8 @@
   </div>
    
   <!-- Tabler Core -->
-  <script src="/assets/js/tabler.min.js?1692870487" defer></script>
-  <script src="/assets/js/demo.min.js?1692870487" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/tabler.min.js" defer></script>
+  <script src="<?= $baseUrl; ?>/assets/js/demo.min.js" defer></script>
 
 </body>
 

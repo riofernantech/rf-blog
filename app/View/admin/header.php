@@ -7,11 +7,12 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
   <title id="title"><?= $model["title"]; ?></title>
   <!-- CSS files -->
-  <link href="/assets/alertify/css/alertify.min.css" rel="stylesheet" />
-  <link href="/assets/css/tabler.min.css?1692870487" rel="stylesheet" />
-  <link href="/assets/css/tabler-vendors.min.css" rel="stylesheet" />
-  <link href="/assets/css/demo.min.css?1692870487" rel="stylesheet" />
-  <link href="/assets/css/loader.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/alertify/css/alertify.min.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/tabler.min.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/tabler-vendors.min.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/demo.min.css" rel="stylesheet" />
+  <link href="<?= $baseUrl; ?>/assets/css/loader.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/css/tabler-socials.min.css" rel="stylesheet" >
   <style>
     @import url('https://rsms.me/inter/inter.css');
 
@@ -26,7 +27,7 @@
 </head>
 
 <body>
-  <script src="/assets/js/demo-theme.min.js?1692870487"></script>
+  <script src="<?= $baseUrl; ?>/assets/js/demo-theme.min.js"></script>
   <div class="page">
     <!-- Navbar -->
     <header class="navbar navbar-expand-md d-print-none">
@@ -65,13 +66,13 @@
           <div class="nav-item dropdown">
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown"
               aria-label="Open user menu">
-              <span class="avatar avatar-sm" style="background-image: url(/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>)"></span>
+              <span class="avatar avatar-sm" style="background-image: url(<?= $baseUrl; ?>/assets/image/avatar/<?= $model["user"]->getAvatar(); ?>)"></span>
               <div class="d-none d-xl-block ps-2">
                 <div><?= $model["user"]->getName(); ?></div>
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-              <a href="/users/logout" class="dropdown-item">Logout</a>
+              <a href="<?= $baseUrl; ?>/user/logout" class="dropdown-item">Logout</a>
             </div>
           </div>
         </div>
@@ -82,7 +83,7 @@
         <div class="navbar">
           <div class="container-xl">
             <ul class="navbar-nav">
-              <li class="nav-item nav-dashboard active" data-title="Dashboard">
+              <li class="nav-item nav-dashboard active" data-title="Admin Dashboard">
                 <a class="nav-link" href="/admin/dashboard">
                   <span
                     class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/home -->
@@ -102,34 +103,24 @@
               <li class="nav-item nav-post dropdown" data-title="Posts">
                 <a class="nav-link dropdown-toggle" href="#navbar-help" data-bs-toggle="dropdown"
                   data-bs-auto-close="outside" role="button" aria-expanded="false">
-                  <span
-                    class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler-icons.io/i/lifebuoy -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
-                      stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M15 15l3.35 3.35" />
-                      <path d="M9 15l-3.35 3.35" />
-                      <path d="M5.65 5.65l3.35 3.35" />
-                      <path d="M18.35 5.65l-3.35 3.35" />
-                    </svg>
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-notes"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" /><path d="M9 7l6 0" /><path d="M9 11l6 0" /><path d="M9 15l4 0" /></svg>
                   </span>
                   <span class="nav-link-title">
                     Postingan
                   </span>
                 </a>
                 <div class="dropdown-menu">
-                  <a class="dropdown-item" href="/admin/posts/page/1">
+                  <a class="dropdown-item" href="<?= $baseUrl; ?>/admin/posts/page/1">
                     Semua Postingan
                   </a>
-                  <a class="dropdown-item" href="/admin/reqpublish/page/1">
+                  <a class="dropdown-item" href="<?= $baseUrl; ?>/admin/reqpublish/page/1">
                     Menunggu Persetujuan
                   </a>
                 </div>
               </li>
 
-              <li class="nav-item nav-post dropdown" data-title="Management">
+              <li class="nav-item nav-management dropdown" data-title="Management">
                 <a class="nav-link dropdown-toggle" href="#navbar-help" data-bs-toggle="dropdown"
                   data-bs-auto-close="outside" role="button" aria-expanded="false">
                   <span
@@ -150,13 +141,13 @@
                   </span>
                 </a>
                 <div class="dropdown-menu">
-                  <a class="dropdown-item" href="/admin/categories">
+                  <a class="dropdown-item" href="<?= $baseUrl; ?>/admin/categories">
                     Categories
                   </a>
-                  <a class="dropdown-item" href="/admin/users/page/1">
+                  <a class="dropdown-item" href="<?= $baseUrl; ?>/admin/users/page/1">
                     Users
                   </a>
-                  <a class="dropdown-item" href="/admin/comments/page/1">
+                  <a class="dropdown-item" href="<?= $baseUrl; ?>/admin/comments/page/1">
                     Comments
                   </a>
                 </div>
@@ -174,7 +165,7 @@
 
       let navDash = document.querySelector(".nav-dashboard");
       let navpost = document.querySelector(".nav-post");
-      let navProfile = document.querySelector(".nav-profile");
+      let navProfile = document.querySelector(".nav-management");
 
       let navs = [navDash, navpost, navProfile];
 
