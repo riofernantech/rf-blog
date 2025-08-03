@@ -13,6 +13,7 @@ use App\Controller\CommentController;
 use App\Controller\CategoryController;
 use App\Middleware\MustLoginMiddleware;
 use App\Middleware\MustNotLoginMiddleware;
+use App\Middleware\MustAdminMiddleware;
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
@@ -42,12 +43,12 @@ Router::get('/user/register', AuthController::class, 'register', [MustNotLoginMi
 Router::get('/user/login', AuthController::class, 'login', [MustNotLoginMiddleware::class]);
 Router::get('/user/logout', AuthController::class, 'logout', []);
 
-Router::get('/admin/dashboard', AdminController::class, 'index', []); 
-Router::get('/admin/posts/page/([1-9]+)', AdminController::class, 'viewAllPosts', []); 
-Router::get('/admin/reqpublish/page/([1-9]+)', AdminController::class, 'viewReqPublish', []); 
-Router::get('/admin/users/page/([1-9]+)', AdminController::class, 'viewAllUsers', []);
-Router::get('/admin/comments/page/([1-9]+)', AdminController::class, 'viewAllComments', []);
-Router::get('/admin/categories', AdminController::class, 'viewAllCategories', []);
+Router::get('/admin/dashboard', AdminController::class, 'index', [MustAdminMiddleware::class]); 
+Router::get('/admin/posts/page/([1-9]+)', AdminController::class, 'viewAllPosts', [MustAdminMiddleware::class]); 
+Router::get('/admin/reqpublish/page/([1-9]+)', AdminController::class, 'viewReqPublish', [MustAdminMiddleware::class]); 
+Router::get('/admin/users/page/([1-9]+)', AdminController::class, 'viewAllUsers', [MustAdminMiddleware::class]);
+Router::get('/admin/comments/page/([1-9]+)', AdminController::class, 'viewAllComments', [MustAdminMiddleware::class]);
+Router::get('/admin/categories', AdminController::class, 'viewAllCategories', [MustAdminMiddleware::class]);
 
 // notfound page
 Router::get('/notfound', HomeController::class, 'notFound', []);

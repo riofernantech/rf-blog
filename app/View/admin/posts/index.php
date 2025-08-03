@@ -270,7 +270,7 @@
                 } else if (response.status === 500) {
                   alertify.error("Terjadi kesalahan server (500)");
                 } else {
-                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                  alertify.error("Terjadi kesalahan (" + data.message + ")");
                 }
               } catch (error) {
                 alertify.error("Gagal terhubung ke server");
@@ -279,7 +279,7 @@
 
             async function deletePost(postId) {
               const formData = new FormData();
-              formData.append("id", postId);
+              formData.append("post_id", postId);
 
               try {
                 const response = await fetch(`${baseUrl}/api/post/delete`, {
@@ -297,7 +297,7 @@
                 } else if (response.status === 500) {
                   alertify.error("Terjadi kesalahan server (500)");
                 } else {
-                  alertify.error("Terjadi kesalahan (" + response.status + ")");
+                  alertify.error("Terjadi kesalahan (" + data.message + ")");
                 }
               } catch (error) {
                 alertify.error("Gagal terhubung ke server");
