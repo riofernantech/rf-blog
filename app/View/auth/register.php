@@ -27,7 +27,7 @@
                                 <div class="input-group input-group-flat">
                                     <input id="password" type="password" class="form-control" placeholder="Your password" autocomplete="off" required/>
                                     <span class="input-group-text">
-                                        <a href="#" class="link-secondary" title="Show password" data-bs-toggle="tooltip"><!-- Download SVG icon from http://tabler-icons.io/i/eye -->
+                                        <a href="#" class="link-secondary rf-show-password" title="Show password" data-bs-toggle="tooltip"><!-- Download SVG icon from http://tabler-icons.io/i/eye -->
                                             <svg
                                                 xmlns="http://www.w3.org/2000/svg"
                                                 class="icon"
@@ -134,6 +134,19 @@
                     password: passwordValue,
                     confirmPassword: confirmPasswordValue
                 });
+            });
+
+            document.querySelector('.rf-show-password').addEventListener('click', function (e) {
+                e.preventDefault();
+                const passwordField = document.getElementById('password');
+                const confirmPasswordField = document.getElementById('confirm-password');
+                if (passwordField.type === 'password') {
+                    passwordField.type = 'text';
+                    confirmPasswordField.type = 'text';
+                } else {
+                    passwordField.type = 'password';
+                    confirmPasswordField.type = 'password';
+                }
             });
         </script>
     </body>

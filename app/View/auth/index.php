@@ -22,24 +22,15 @@
                                 <label class="form-label">
                                     Password
                                     <span class="form-label-description">
-                                        <a href="./forgot-password.html"
+                                        <a href="https://wa.me/6289520316261"
                                             >Lupa password</a
                                         >
                                     </span>
                                 </label>
                                 <div class="input-group input-group-flat">
-                                    <input
-                                        id="password"
-                                        type="password"
-                                        class="form-control"
-                                        placeholder="Password mu"
-                                        required />
+                                    <input id="password" type="password" class="form-control" placeholder="Password mu" required />
                                     <span class="input-group-text">
-                                        <a
-                                            href="#"
-                                            class="link-secondary"
-                                            title="Show password"
-                                            data-bs-toggle="tooltip"
+                                        <a href="#" class="link-secondary rf-show-password" title="Show password" data-bs-toggle="tooltip"
                                             ><!-- Download SVG icon from http://tabler-icons.io/i/eye -->
                                             <svg
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -130,6 +121,16 @@
                     name: nameValue,
                     password: passwordValue
                 });
+            });
+
+            document.querySelector('.rf-show-password').addEventListener('click', function (e) {
+                e.preventDefault();
+                const passwordField = document.getElementById('password');
+                if (passwordField.type === 'password') {
+                    passwordField.type = 'text';
+                } else {
+                    passwordField.type = 'password';
+                }
             });
         </script>
     </body>

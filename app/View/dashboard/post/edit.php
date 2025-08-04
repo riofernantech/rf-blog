@@ -165,6 +165,11 @@
   </script>
   
   <script>
+    window.onbeforeunload = function (e) {
+      e.preventDefault();
+      e.returnValue = ""; 
+    };
+
     const baseUrl = <?= json_encode($baseUrl); ?>;
 
     let loader = document.getElementById("loader");
@@ -191,6 +196,7 @@
         const params = await getAllValues();
         await updatePost(params);
         loader.style.display = "none";
+        return;
       } catch (error) {
         loader.style.display = "none";
         alertify.error(error.message);
@@ -219,7 +225,9 @@
 
         if (response.status === 200) {
           alertify.success(data.message);
-          setTimeout(() => { window.location.reload(); }, 1000);
+          setTimeout(() => {
+            changeLocation(`${baseUrl}/dashboard/postdraft/page/1`);
+          }, 1000);
         } else if (response.status === 400) {
           alertify.error(data.message);
         } else if (response.status === 500) {

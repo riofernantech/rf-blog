@@ -322,6 +322,13 @@
                   body: formData
                 });
 
+                // Check if redirected
+                if (response.redirected) {
+                  alertify.error("Login untuk berkomentar");
+                  setTimeout(() => { window.location.href = response.url; }, 1000);
+                  return;
+                }
+
                 const data = await response.json();
 
                 if (response.ok) {

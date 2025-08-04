@@ -154,6 +154,11 @@
   </script>
 
   <script>
+    window.onbeforeunload = function (e) {
+      e.preventDefault();
+      e.returnValue = ""; 
+    };
+
     const baseUrl = <?= json_encode($baseUrl); ?>;
 
     let loader = document.getElementById("loader");
@@ -208,7 +213,6 @@
         if (response.status === 201) {
           alertify.success(data.message);
           setTimeout(() => {
-            window.onbeforeunload = null;
             changeLocation(`${baseUrl}/dashboard/postdraft/page/1`);
           }, 1000);
         } else if (response.status === 400) {
