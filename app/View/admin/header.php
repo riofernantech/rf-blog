@@ -5,6 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="icon" href="<?= $baseUrl; ?>/assets/image/favicon.png"/>
   <title id="title"><?= $model["title"]; ?></title>
   <!-- CSS files -->
   <link href="<?= $baseUrl; ?>/assets/alertify/css/alertify.min.css" rel="stylesheet" />
@@ -38,7 +39,7 @@
         </button>
         <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
            <a href="/">
-              <div style="font-size:25px; font-weight:bold;"><span style="color:#4f7ccf;">RF</span>ADMIN</div>
+              <div style="font-size:26px; font-weight:bold; font-family: Gill Sans, Gill Sans MT, Calibri, Trebuchet MS, sans-serif;"><span style="color:#4f7ccf;">RF</span>Admin</div>
           </a>
         </h1>
         <div class="navbar-nav flex-row order-md-last">

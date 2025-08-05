@@ -205,7 +205,7 @@
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="https://github.com/rio2904" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://github.com/riofernantech" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-github"></span>
                   </a>
                 </li>

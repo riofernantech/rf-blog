@@ -1,7 +1,7 @@
         <div class="page page-center">
             <div class="container container-tight py-4">
                 <div class="text-center mb-4">
-                  <div style="font-size:25px; font-weight:bold;"><span style="color:#4f7ccf;">RF</span>BlOG</div>
+                    <div style="font-size:26px; font-weight:bold; font-family: Gill Sans, Gill Sans MT, Calibri, Trebuchet MS, sans-serif;"><span style="color:#4f7ccf;">RF</span>Blog</div>
                 </div>
                 <div class="card card-md">
                     <div class="card-body">
@@ -23,7 +23,7 @@
                                 <input id="username" type="text" class="form-control" placeholder="nama mu" autocomplete="off" required/>
                             </div>
                             <div class="mb-2">
-                                <label class="form-label"> Password <span class="form-label-description"> <a href="./forgot-password.html">Lupa password</a> </span> </label>
+                                <label class="form-label">Password</label>
                                 <div class="input-group input-group-flat">
                                     <input id="password" type="password" class="form-control" placeholder="Your password" autocomplete="off" required/>
                                     <span class="input-group-text">

@@ -1,7 +1,7 @@
         <div class="page page-center">
             <div class="container container-tight py-4">
                 <div class="text-center mb-4">
-                  <div style="font-size:25px; font-weight:bold;"><span style="color:#4f7ccf;">RF</span>BlOG</div>
+                    <div style="font-size:26px; font-weight:bold; font-family: Gill Sans, Gill Sans MT, Calibri, Trebuchet MS, sans-serif;"><span style="color:#4f7ccf;">RF</span>Blog</div>
                 </div>
                 <div class="card card-md">
                     <div class="card-body">

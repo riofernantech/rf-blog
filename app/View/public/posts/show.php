@@ -125,6 +125,11 @@
 
                   <hr class="my-3" />
                   <img style="width:100%;" src="<?= $baseUrl; ?>/assets/image/thumbnail/<?= $model["post"]["thumbnail"]; ?>" class="img-fluid mb-2 rounded-4" />
+                  
+                  <!-- <br/>
+                  <br/>
+                  <br/> -->
+                  <div class="my-4"></div>
 
                   <div class="markdown">
                     <?= $model["post"]["body"]; ?>
@@ -279,7 +284,7 @@
                   </a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="https://github.com/rio2904" target="_blank" class="link-secondary" rel="noopener">
+                  <a href="https://github.com/riofernantech" target="_blank" class="link-secondary" rel="noopener">
                    <span style="height:25px;" class="social social-app-github"></span>
                   </a>
                 </li>
