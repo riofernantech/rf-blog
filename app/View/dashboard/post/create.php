@@ -118,6 +118,12 @@
     </div>
   </div>
 
+  <script>
+    window.env = {
+      BASE_URL: <?= json_encode($baseUrl); ?>
+    };
+  </script>
+
   <!-- Tabler Core -->
   <script src="<?= $baseUrl; ?>/assets/alertify/alertify.min.js"></script>
   <script src="<?= $baseUrl; ?>/assets/tinymce/tinymce.min.js" type="text/javascript" charset="utf-8"></script>
@@ -158,6 +164,8 @@
       e.preventDefault();
       e.returnValue = ""; 
     };
+
+    window.onbeforeunload = null;
 
     const baseUrl = <?= json_encode($baseUrl); ?>;
 

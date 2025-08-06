@@ -5,7 +5,7 @@ tinymce.init({
   menubar: 'file edit view insert format tools table help',
   toolbar: 'undo redo | bold italic underline strikethrough | fontfamily fontsize blocks | alignleft aligncenter alignright alignjustify | outdent indent |  numlist bullist | forecolor backcolor removeformat | pagebreak | charmap emoticons | fullscreen  preview save print | insertfile image media template link anchor codesample | ltr rtl',
   toolbar_sticky: true,
-  images_upload_url: 'http://localhost:8000/api/tinymce/upload/image',
+  images_upload_url: `${window.env.BASE_URL}/api/tinymce/upload/image`,
   autosave_ask_before_unload: false,
   autosave_interval: "30s",
   autosave_prefix: "{path}{query}-{id}-",
